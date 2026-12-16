@@ -1,0 +1,202 @@
+{
+  "ohis": "0.1.0",
+  "kind": "glossary",
+  "name": "OHIS Glossary",
+  "terms": [
+    {
+      "term": "OHIS",
+      "definition": "Open Humanoid Interoperability Standard, a public-draft motion-layer standard maintained in this repository.",
+      "chinese": "开放人形互操作标准；开放人形互通标准"
+    },
+    {
+      "term": "OHIS 0.1.0",
+      "definition": "The version of this public draft, dated 2026-12-16.",
+      "chinese": "公开草案"
+    },
+    {
+      "term": "OHIS-CF",
+      "definition": "The OHIS coordinate frame: right-handed, +X forward, +Y left, +Z up, metres/radians/seconds, unit quaternions [x,y,z,w].",
+      "chinese": "OHIS 坐标系"
+    },
+    {
+      "term": "OHIS-H15",
+      "definition": "The 15 core OHIS humanoid slots, aligned with the VRM 1.0 required humanoid bones.",
+      "chinese": "15 个核心骨骼槽"
+    },
+    {
+      "term": "Slot",
+      "definition": "A named semantic body part in the OHIS vocabulary (e.g. leftUpperArm). A slot is not a specific source bone name or axis.",
+      "chinese": "语义槽；槽位"
+    },
+    {
+      "term": "Core slot",
+      "definition": "One of the 15 OHIS-H15 slots required in every human motion and declared by every robot profile.",
+      "chinese": "核心槽"
+    },
+    {
+      "term": "Optional slot",
+      "definition": "One of chest, upperChest, neck, leftShoulder, rightShoulder, leftToes, rightToes, leftEye, rightEye, jaw.",
+      "chinese": "可选槽"
+    },
+    {
+      "term": "Robot profile",
+      "definition": "A JSON document (kind: \"robotProfile\") binding a robot source description to OHIS slots and joint mappings.",
+      "chinese": "机器人档案；robot profile"
+    },
+    {
+      "term": "Source description",
+      "definition": "The URDF, MJCF or USD file referenced by a robot profile's source.",
+      "chinese": "机器人源描述"
+    },
+    {
+      "term": "Motion document",
+      "definition": "A JSON document (kind: \"motion\") containing human poses or robot joint trajectories.",
+      "chinese": "动作文档"
+    },
+    {
+      "term": "Human motion",
+      "definition": "The OHIS motion representation with representation: \"human\", containing OHIS-H15 positions and T-pose-relative global rotations.",
+      "chinese": "人形动作"
+    },
+    {
+      "term": "Robot motion",
+      "definition": "The OHIS motion representation with representation: \"robot\", containing root pose and ordered joint values bound to a profile.",
+      "chinese": "机器人动作"
+    },
+    {
+      "term": "Bridge",
+      "definition": "An implementation that consumes OHIS human motion + robot profile and produces OHIS robot motion.",
+      "chinese": "桥；桥接器"
+    },
+    {
+      "term": "Robot profile binding",
+      "definition": "The {id, version, sha256} reference in a robot motion that must match the profile file.",
+      "chinese": "档案绑定"
+    },
+    {
+      "term": "Joint order",
+      "definition": "The ordered list of actuated robot joints; defines the order of joint_values.",
+      "chinese": "关节顺序"
+    },
+    {
+      "term": "DOF",
+      "definition": "Degrees of freedom, equal to the number of actuated joints in joint_order in 0.1.0.",
+      "chinese": "自由度"
+    },
+    {
+      "term": "Limits",
+      "definition": "Declared lower/upper bounds for each robot joint.",
+      "chinese": "关节限位"
+    },
+    {
+      "term": "Direct mapping",
+      "definition": "A slot maps to exactly one actuated robot joint.",
+      "chinese": "直接映射"
+    },
+    {
+      "term": "Chain mapping",
+      "definition": "A slot maps to an ordered root-to-tip chain of joints.",
+      "chinese": "关节链映射"
+    },
+    {
+      "term": "IK mapping",
+      "definition": "A slot maps to an ik target frame, optionally with a joint subset.",
+      "chinese": "IK 目标映射"
+    },
+    {
+      "term": "Root mapping",
+      "definition": "For hips only: maps the pelvis transform to the robot root/base (floating base).",
+      "chinese": "根/浮动基座映射"
+    },
+    {
+      "term": "Ignore mapping",
+      "definition": "A slot is explicitly declared unused/unsupported for a robot.",
+      "chinese": "忽略"
+    },
+    {
+      "term": "Contact",
+      "definition": "A declared contact frame and 0–1 contact value hint. Not a physical force.",
+      "chinese": "接触"
+    },
+    {
+      "term": "Provenance",
+      "definition": "Metadata naming the bridge/inputs/hashes and timestamp of a generated motion.",
+      "chinese": "来源信息"
+    },
+    {
+      "term": "Diagnostics",
+      "definition": "Machine-readable warnings/errors attached to a motion (e.g. LIMIT_CLAMPED, TARGET_UNREACHABLE).",
+      "chinese": "诊断"
+    },
+    {
+      "term": "profile-valid",
+      "definition": "Self-declared conformance level for a semantically valid robot profile.",
+      "chinese": "档案有效"
+    },
+    {
+      "term": "motion-valid",
+      "definition": "Self-declared conformance level for a valid human/robot motion.",
+      "chinese": "动作有效"
+    },
+    {
+      "term": "bridge-conformant",
+      "definition": "Self-declared conformance level for a bridge that passes the declared contract-level test set.",
+      "chinese": "桥接一致"
+    },
+    {
+      "term": "dynamic-verified",
+      "definition": "Reserved level, not defined in 0.1.0 and not claimable.",
+      "chinese": "动态验证（预留）"
+    },
+    {
+      "term": "T-pose",
+      "definition": "Reference pose: arms abducted 90°, elbows straight, legs straight, feet forward, palms down.",
+      "chinese": "T 姿态"
+    },
+    {
+      "term": "OHIS reference T-pose",
+      "definition": "T-pose in which every human slot rotation is identity.",
+      "chinese": "OHIS 参考 T-pose"
+    },
+    {
+      "term": "Y-up right-handed frame",
+      "definition": "Common glTF 2.0/VRM 1.0/SOMA character frame (+X left, +Y up, +Z forward); converted to OHIS-CF by a fixed cyclic permutation.",
+      "chinese": "Y-up 右手系"
+    },
+    {
+      "term": "Source adapter",
+      "definition": "Code that converts a rig, human body model or motion source into OHIS slot/coordinate conventions.",
+      "chinese": "适配器"
+    },
+    {
+      "term": "SOMA",
+      "definition": "NVIDIA's unified parametric human body model/retargeting ecosystem; not OHIS.",
+      "chinese": "SOMA（NVIDIA 生态）"
+    },
+    {
+      "term": "HIS",
+      "definition": "Humanoid Interop Standard, a separate capability/tool-orchestration draft.",
+      "chinese": "人形互操作标准（另一项目）"
+    },
+    {
+      "term": "RoIS",
+      "definition": "OMG Robotic Interaction Service Framework, an HRI service interface standard.",
+      "chinese": "机器人交互服务框架"
+    },
+    {
+      "term": "HRI",
+      "definition": "Human-robot interaction.",
+      "chinese": "人机交互"
+    },
+    {
+      "term": "Retargeting",
+      "definition": "Converting motion from a human/source skeleton to a robot/source skeleton while preserving intent under target constraints.",
+      "chinese": "重定向"
+    },
+    {
+      "term": "Sim-to-real",
+      "definition": "Transferring a policy or motion from simulation to a physical robot.",
+      "chinese": "仿真到真机"
+    }
+  ]
+}

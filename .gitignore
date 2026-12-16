@@ -1,0 +1,20 @@
+# Python / build environments
+__pycache__/
+*.pyc
+.venv/
+.builddeps/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local editor/OS files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Generated or local-only content
+_site/
+.ohis-local/

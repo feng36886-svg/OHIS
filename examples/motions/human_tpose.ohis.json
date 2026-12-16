@@ -1,0 +1,232 @@
+{
+  "ohis": "0.1.0",
+  "kind": "motion",
+  "id": "org.ohis.examples.human.tpose",
+  "version": "1.0.0",
+  "title": "OHIS human T-pose sample",
+  "description": "One-frame synthetic human T-pose. OHIS-CF is +X forward, +Y left, +Z up; rotations are identity in the OHIS reference T-pose.",
+  "license": "CC0-1.0",
+  "created": "2026-12-16T00:00:00Z",
+  "representation": "human",
+  "coordinate_frame": "OHIS-CF",
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "time": "s"
+  },
+  "fps": 30.0,
+  "actor": {
+    "height_m": 1.7
+  },
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "frames": [
+    {
+      "t": 0.0,
+      "joints": {
+        "hips": {
+          "position": [
+            0.0,
+            0.0,
+            0.92
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "spine": {
+          "position": [
+            0.0,
+            0.0,
+            1.02
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "head": {
+          "position": [
+            0.0,
+            0.0,
+            1.62
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "leftUpperArm": {
+          "position": [
+            0.0,
+            0.2,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "leftLowerArm": {
+          "position": [
+            0.0,
+            0.5,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "leftHand": {
+          "position": [
+            0.0,
+            0.82,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "leftUpperLeg": {
+          "position": [
+            0.0,
+            0.1,
+            0.88
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "leftLowerLeg": {
+          "position": [
+            0.0,
+            0.1,
+            0.48
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "leftFoot": {
+          "position": [
+            0.0,
+            0.1,
+            0.08
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rightUpperArm": {
+          "position": [
+            0.0,
+            -0.2,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rightLowerArm": {
+          "position": [
+            0.0,
+            -0.5,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rightHand": {
+          "position": [
+            0.0,
+            -0.82,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rightUpperLeg": {
+          "position": [
+            0.0,
+            -0.1,
+            0.88
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rightLowerLeg": {
+          "position": [
+            0.0,
+            -0.1,
+            0.48
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rightFoot": {
+          "position": [
+            0.0,
+            -0.1,
+            0.08
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "contacts": {
+        "leftFoot": 1.0,
+        "rightFoot": 1.0
+      }
+    }
+  ],
+  "extensions": {}
+}

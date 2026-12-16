@@ -1,0 +1,255 @@
+<?xml version="1.0"?>
+<!--
+  OHIS Toy 12 — a deliberately small, synthetic humanoid used only for
+  OHIS 0.1.0 examples and conformance tests. It is not a real robot design.
+  Coordinate convention: +X forward, +Y left, +Z up, metres.
+  The arm joints use X-axis lift/flexion so the arms-down human example is
+  representable; leg joints use Y-axis hip/knee/ankle pitch. Leg lengths
+  are shortened so the foot soles sit on z=0 (the support plane).
+-->
+<robot name="ohis_toy12">
+  <material name="blue"><color rgba="0.2 0.4 0.8 1.0"/></material>
+  <material name="grey"><color rgba="0.5 0.5 0.5 1.0"/></material>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry><box size="0.30 0.24 0.10"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <inertial>
+      <mass value="4.0"/>
+      <inertia ixx="0.04" ixy="0" ixz="0" iyy="0.04" iyz="0" izz="0.04"/>
+    </inertial>
+  </link>
+
+  <joint name="torso_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="torso_link"/>
+    <origin xyz="0 0 0.75" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0" upper="1.0" effort="100.0" velocity="2.0"/>
+  </joint>
+
+  <link name="torso_link">
+    <visual>
+      <origin xyz="0 0 0.23" rpy="0 0 0"/>
+      <geometry><box size="0.28 0.24 0.42"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <inertial>
+      <mass value="8.0"/>
+      <inertia ixx="0.12" ixy="0" ixz="0" iyy="0.12" iyz="0" izz="0.08"/>
+    </inertial>
+  </link>
+
+  <joint name="neck_yaw" type="revolute">
+    <parent link="torso_link"/>
+    <child link="head_link"/>
+    <origin xyz="0 0 0.50" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.9" upper="0.9" effort="30.0" velocity="2.0"/>
+  </joint>
+
+  <link name="head_link">
+    <visual>
+      <origin xyz="0 0 0.11" rpy="0 0 0"/>
+      <geometry><box size="0.20 0.20 0.22"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <inertial>
+      <mass value="1.5"/>
+      <inertia ixx="0.008" ixy="0" ixz="0" iyy="0.008" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+
+  <joint name="left_shoulder_lift" type="revolute">
+    <parent link="torso_link"/>
+    <child link="l_upper_arm"/>
+    <origin xyz="0 0.19 0.42" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.6" upper="2.6" effort="80.0" velocity="4.0"/>
+  </joint>
+  <link name="l_upper_arm">
+    <visual>
+      <origin xyz="0 0.14 0" rpy="0 0 0"/>
+      <geometry><box size="0.08 0.28 0.08"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <inertial>
+      <mass value="1.2"/>
+      <inertia ixx="0.006" ixy="0" ixz="0" iyy="0.006" iyz="0" izz="0.006"/>
+    </inertial>
+  </link>
+
+  <joint name="left_elbow" type="revolute">
+    <parent link="l_upper_arm"/>
+    <child link="l_lower_arm"/>
+    <origin xyz="0 0.28 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.6" upper="2.6" effort="60.0" velocity="4.0"/>
+  </joint>
+  <link name="l_lower_arm">
+    <visual>
+      <origin xyz="0 0.15 0" rpy="0 0 0"/>
+      <geometry><box size="0.07 0.30 0.07"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <inertial>
+      <mass value="0.9"/>
+      <inertia ixx="0.004" ixy="0" ixz="0" iyy="0.004" iyz="0" izz="0.004"/>
+    </inertial>
+  </link>
+
+  <joint name="right_shoulder_lift" type="revolute">
+    <parent link="torso_link"/>
+    <child link="r_upper_arm"/>
+    <origin xyz="0 -0.19 0.42" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.6" upper="2.6" effort="80.0" velocity="4.0"/>
+  </joint>
+  <link name="r_upper_arm">
+    <visual>
+      <origin xyz="0 -0.14 0" rpy="0 0 0"/>
+      <geometry><box size="0.08 0.28 0.08"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <inertial>
+      <mass value="1.2"/>
+      <inertia ixx="0.006" ixy="0" ixz="0" iyy="0.006" iyz="0" izz="0.006"/>
+    </inertial>
+  </link>
+
+  <joint name="right_elbow" type="revolute">
+    <parent link="r_upper_arm"/>
+    <child link="r_lower_arm"/>
+    <origin xyz="0 -0.28 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.6" upper="2.6" effort="60.0" velocity="4.0"/>
+  </joint>
+  <link name="r_lower_arm">
+    <visual>
+      <origin xyz="0 -0.15 0" rpy="0 0 0"/>
+      <geometry><box size="0.07 0.30 0.07"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <inertial>
+      <mass value="0.9"/>
+      <inertia ixx="0.004" ixy="0" ixz="0" iyy="0.004" iyz="0" izz="0.004"/>
+    </inertial>
+  </link>
+
+  <joint name="left_hip_pitch" type="revolute">
+    <parent link="base_link"/>
+    <child link="l_thigh"/>
+    <origin xyz="0 0.10 0.78" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.0" upper="2.0" effort="120.0" velocity="4.0"/>
+  </joint>
+  <link name="l_thigh">
+    <visual>
+      <origin xyz="0 0 -0.185" rpy="0 0 0"/>
+      <geometry><box size="0.11 0.11 0.37"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <inertial>
+      <mass value="3.0"/>
+      <inertia ixx="0.02" ixy="0" ixz="0" iyy="0.02" iyz="0" izz="0.01"/>
+    </inertial>
+  </link>
+
+  <joint name="left_knee" type="revolute">
+    <parent link="l_thigh"/>
+    <child link="l_shin"/>
+    <origin xyz="0 0 -0.37" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.2" upper="2.3" effort="120.0" velocity="4.0"/>
+  </joint>
+  <link name="l_shin">
+    <visual>
+      <origin xyz="0 0 -0.175" rpy="0 0 0"/>
+      <geometry><box size="0.09 0.09 0.35"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.012" ixy="0" ixz="0" iyy="0.012" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+
+  <joint name="left_ankle" type="revolute">
+    <parent link="l_shin"/>
+    <child link="l_foot"/>
+    <origin xyz="0 0 -0.35" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.8" upper="0.8" effort="60.0" velocity="4.0"/>
+  </joint>
+  <link name="l_foot">
+    <visual>
+      <origin xyz="0.06 0 -0.03" rpy="0 0 0"/>
+      <geometry><box size="0.24 0.11 0.06"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <inertial>
+      <mass value="0.8"/>
+      <inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.002"/>
+    </inertial>
+  </link>
+
+  <joint name="right_hip_pitch" type="revolute">
+    <parent link="base_link"/>
+    <child link="r_thigh"/>
+    <origin xyz="0 -0.10 0.78" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.0" upper="2.0" effort="120.0" velocity="4.0"/>
+  </joint>
+  <link name="r_thigh">
+    <visual>
+      <origin xyz="0 0 -0.185" rpy="0 0 0"/>
+      <geometry><box size="0.11 0.11 0.37"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <inertial>
+      <mass value="3.0"/>
+      <inertia ixx="0.02" ixy="0" ixz="0" iyy="0.02" iyz="0" izz="0.01"/>
+    </inertial>
+  </link>
+
+  <joint name="right_knee" type="revolute">
+    <parent link="r_thigh"/>
+    <child link="r_shin"/>
+    <origin xyz="0 0 -0.37" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.2" upper="2.3" effort="120.0" velocity="4.0"/>
+  </joint>
+  <link name="r_shin">
+    <visual>
+      <origin xyz="0 0 -0.175" rpy="0 0 0"/>
+      <geometry><box size="0.09 0.09 0.35"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.012" ixy="0" ixz="0" iyy="0.012" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+
+  <joint name="right_ankle" type="revolute">
+    <parent link="r_shin"/>
+    <child link="r_foot"/>
+    <origin xyz="0 0 -0.35" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.8" upper="0.8" effort="60.0" velocity="4.0"/>
+  </joint>
+  <link name="r_foot">
+    <visual>
+      <origin xyz="0.06 0 -0.03" rpy="0 0 0"/>
+      <geometry><box size="0.24 0.11 0.06"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <inertial>
+      <mass value="0.8"/>
+      <inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.002"/>
+    </inertial>
+  </link>
+</robot>

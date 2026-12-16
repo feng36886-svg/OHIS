@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ohis:0.1.0:schema:motion",
+  "title": "OHIS Motion 0.1.0",
+  "description": "A sequence of human poses on OHIS slots, or a sequence of robot joint trajectories bound to an OHIS robot profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ohis",
+    "kind",
+    "id",
+    "version",
+    "representation",
+    "license",
+    "coordinate_frame",
+    "units",
+    "fps",
+    "frames"
+  ],
+  "properties": {
+    "ohis": { "const": "0.1.0" },
+    "kind": { "const": "motion" },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "$ref": "#/$defs/version" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "license": { "type": "string", "minLength": 1 },
+    "created": { "type": "string", "format": "date-time" },
+    "representation": { "enum": ["human", "robot"] },
+    "coordinate_frame": { "const": "OHIS-CF" },
+    "units": { "$ref": "#/$defs/units" },
+    "fps": { "type": "number", "exclusiveMinimum": 0 },
+    "frames": { "type": "array", "minItems": 1 },
+    "robot_profile": { "$ref": "#/$defs/profileRef" },
+    "source": { "$ref": "#/$defs/source" },
+    "actor": { "$ref": "#/$defs/actor" },
+    "provenance": { "type": "object" },
+    "diagnostics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/diagnostic" }
+    },
+    "notes": { "type": "string" },
+    "extensions": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "representation": { "const": "human" } },
+        "required": ["representation"]
+      },
+      "then": {
+        "properties": {
+          "frames": { "items": { "$ref": "#/$defs/humanFrame" } }
+        },
+        "not": { "required": ["robot_profile"] }
+      }
+    },
+    {
+      "if": {
+        "properties": { "representation": { "const": "robot" } },
+        "required": ["representation"]
+      },
+      "then": {
+        "properties": {
+          "frames": { "items": { "$ref": "#/$defs/robotFrame" } }
+        },
+        "required": ["robot_profile"]
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "quaternion": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit quaternion in [x, y, z, w] order."
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "angle", "time"],
+      "properties": {
+        "length": { "const": "m" },
+        "angle": { "const": "rad" },
+        "time": { "const": "s" }
+      }
+    },
+    "profileRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "sha256"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/version" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["synthetic", "video", "mocap", "animation", "generated", "teleoperation", "other"]
+        },
+        "uri": { "type": "string" },
+        "license": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "height_m": { "type": "number", "exclusiveMinimum": 0 },
+        "mass_kg": { "type": "number", "exclusiveMinimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "slotName": {
+      "enum": [
+        "hips",
+        "spine",
+        "chest",
+        "upperChest",
+        "neck",
+        "head",
+        "leftShoulder",
+        "leftUpperArm",
+        "leftLowerArm",
+        "leftHand",
+        "leftUpperLeg",
+        "leftLowerLeg",
+        "leftFoot",
+        "leftToes",
+        "rightShoulder",
+        "rightUpperArm",
+        "rightLowerArm",
+        "rightHand",
+        "rightUpperLeg",
+        "rightLowerLeg",
+        "rightFoot",
+        "rightToes",
+        "leftEye",
+        "rightEye",
+        "jaw"
+      ]
+    },
+    "humanJoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "rotation"],
+      "properties": {
+        "position": { "$ref": "#/$defs/vec3" },
+        "rotation": { "$ref": "#/$defs/quaternion" }
+      }
+    },
+    "humanFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t", "joints"],
+      "properties": {
+        "t": { "type": "number" },
+        "joints": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/humanJoint" },
+          "propertyNames": {
+            "enum": [
+              "hips",
+              "spine",
+              "chest",
+              "upperChest",
+              "neck",
+              "head",
+              "leftShoulder",
+              "leftUpperArm",
+              "leftLowerArm",
+              "leftHand",
+              "leftUpperLeg",
+              "leftLowerLeg",
+              "leftFoot",
+              "leftToes",
+              "rightShoulder",
+              "rightUpperArm",
+              "rightLowerArm",
+              "rightHand",
+              "rightUpperLeg",
+              "rightLowerLeg",
+              "rightFoot",
+              "rightToes",
+              "leftEye",
+              "rightEye",
+              "jaw"
+            ]
+          },
+          "required": [
+            "hips",
+            "spine",
+            "head",
+            "leftUpperArm",
+            "leftLowerArm",
+            "leftHand",
+            "leftUpperLeg",
+            "leftLowerLeg",
+            "leftFoot",
+            "rightUpperArm",
+            "rightLowerArm",
+            "rightHand",
+            "rightUpperLeg",
+            "rightLowerLeg",
+            "rightFoot"
+          ]
+        },
+        "contacts": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/slotName" },
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "robotRoot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "rotation"],
+      "properties": {
+        "position": { "$ref": "#/$defs/vec3" },
+        "rotation": { "$ref": "#/$defs/quaternion" }
+      }
+    },
+    "robotFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t", "root", "joint_values"],
+      "properties": {
+        "t": { "type": "number" },
+        "root": { "$ref": "#/$defs/robotRoot" },
+        "joint_values": {
+          "type": "array",
+          "items": { "type": "number" }
+        },
+        "contacts": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "code", "message"],
+      "properties": {
+        "severity": { "enum": ["info", "warning", "error"] },
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "effect": { "enum": ["clamped", "dropped", "ignored", "none"] },
+        "frame": { "type": "integer", "minimum": 0 },
+        "slot": { "$ref": "#/$defs/slotName" },
+        "joint": { "type": "string" }
+      }
+    }
+  }
+}

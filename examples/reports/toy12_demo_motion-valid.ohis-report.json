@@ -1,0 +1,53 @@
+{
+  "ohis": "0.1.0",
+  "kind": "conformanceReport",
+  "id": "org.ohis.examples.toy12.demo.motion-valid",
+  "subject": {
+    "type": "motion",
+    "id": "org.ohis.examples.toy12.demo",
+    "version": "1.0.0",
+    "sha256": "1be89b1cffc91096bc8a5ee2e92974ef378a801bf073acdc248f3573fbd8fbca"
+  },
+  "level": "motion-valid",
+  "result": "pass",
+  "timestamp": "2026-12-16T00:00:00Z",
+  "scope": "Schema and semantic checks of the toy robot motion example; no dynamic or safety verification.",
+  "tests": [
+    {
+      "name": "json-schema",
+      "status": "pass",
+      "details": "Validates against schemas/motion.schema.json."
+    },
+    {
+      "name": "profile-binding",
+      "status": "pass",
+      "details": "robot_profile id/version/sha256 match the toy profile."
+    },
+    {
+      "name": "joint-order-and-count",
+      "status": "pass",
+      "details": "joint_values count and order match profile joint_order."
+    },
+    {
+      "name": "limits",
+      "status": "pass",
+      "details": "All joint values are within profile limits."
+    },
+    {
+      "name": "quaternions",
+      "status": "pass",
+      "details": "All quaternions are unit length."
+    },
+    {
+      "name": "contacts",
+      "status": "pass",
+      "details": "Contact names are declared by the profile."
+    }
+  ],
+  "implementation": {
+    "name": "OHIS reference validator",
+    "version": "0.1.0"
+  },
+  "notes": "Self-declared example. This is not a safety certificate and does not imply that a robot can execute a motion.",
+  "extensions": {}
+}

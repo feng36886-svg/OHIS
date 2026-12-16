@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ohis:0.1.0:schema:robot-profile",
+  "title": "OHIS Robot Profile 0.1.0",
+  "description": "Machine-readable mapping from the OHIS humanoid slot vocabulary to the actuated joints of a humanoid robot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ohis",
+    "kind",
+    "id",
+    "name",
+    "version",
+    "license",
+    "description",
+    "coordinate_frame",
+    "units",
+    "source",
+    "root_link",
+    "dof",
+    "joint_order",
+    "joints",
+    "slots",
+    "contacts"
+  ],
+  "properties": {
+    "ohis": { "const": "0.1.0" },
+    "kind": { "const": "robotProfile" },
+    "id": { "$ref": "#/$defs/id" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "$ref": "#/$defs/version" },
+    "license": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "created": { "type": "string", "format": "date" },
+    "notes": { "type": "string" },
+    "coordinate_frame": { "const": "OHIS-CF" },
+    "units": { "$ref": "#/$defs/units" },
+    "source": { "$ref": "#/$defs/source" },
+    "root_link": { "type": "string", "minLength": 1 },
+    "dof": { "type": "integer", "minimum": 1 },
+    "joint_order": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "joints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/joint" },
+      "minItems": 1
+    },
+    "slots": { "$ref": "#/$defs/slots" },
+    "contacts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/contact" }
+    },
+    "capabilities": { "$ref": "#/$defs/capabilities" },
+    "provenance": { "type": "object" },
+    "extensions": { "type": "object" }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "quaternion": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit quaternion in [x, y, z, w] order."
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "angle", "time"],
+      "properties": {
+        "length": { "const": "m" },
+        "angle": { "const": "rad" },
+        "time": { "const": "s" }
+      }
+    },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rotation_xyzw", "translation_m"],
+      "properties": {
+        "rotation_xyzw": { "$ref": "#/$defs/quaternion" },
+        "translation_m": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "uri", "sha256", "units"],
+      "properties": {
+        "format": { "enum": ["urdf", "mjcf", "usd"] },
+        "uri": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "units": { "const": "m" },
+        "source_to_ohis": { "$ref": "#/$defs/transform" },
+        "notes": { "type": "string" }
+      }
+    },
+    "joint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "axis", "parent_link", "child_link", "limits"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["revolute", "prismatic"] },
+        "axis": { "$ref": "#/$defs/vec3" },
+        "parent_link": { "type": "string", "minLength": 1 },
+        "child_link": { "type": "string", "minLength": 1 },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lower", "upper"],
+          "properties": {
+            "lower": { "type": "number" },
+            "upper": { "type": "number" },
+            "velocity": { "type": "number", "minimum": 0 },
+            "effort": { "type": "number", "minimum": 0 }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+    "slotMapping": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "joints"],
+          "properties": {
+            "mode": { "const": "direct" },
+            "joints": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "weight": { "$ref": "#/$defs/weight" },
+            "notes": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "joints"],
+          "properties": {
+            "mode": { "const": "chain" },
+            "joints": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "minItems": 1
+            },
+            "weight": { "$ref": "#/$defs/weight" },
+            "notes": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "target_frame"],
+          "properties": {
+            "mode": { "const": "ik" },
+            "target_frame": { "type": "string", "minLength": 1 },
+            "joints": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "weight": { "$ref": "#/$defs/weight" },
+            "notes": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": { "const": "root" },
+            "weight": { "$ref": "#/$defs/weight" },
+            "notes": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": { "const": "ignore" },
+            "notes": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/slotMapping" },
+      "propertyNames": {
+        "enum": [
+          "hips",
+          "spine",
+          "chest",
+          "upperChest",
+          "neck",
+          "head",
+          "leftShoulder",
+          "leftUpperArm",
+          "leftLowerArm",
+          "leftHand",
+          "leftUpperLeg",
+          "leftLowerLeg",
+          "leftFoot",
+          "leftToes",
+          "rightShoulder",
+          "rightUpperArm",
+          "rightLowerArm",
+          "rightHand",
+          "rightUpperLeg",
+          "rightLowerLeg",
+          "rightFoot",
+          "rightToes",
+          "leftEye",
+          "rightEye",
+          "jaw"
+        ]
+      },
+      "required": [
+        "hips",
+        "spine",
+        "head",
+        "leftUpperArm",
+        "leftLowerArm",
+        "leftHand",
+        "leftUpperLeg",
+        "leftLowerLeg",
+        "leftFoot",
+        "rightUpperArm",
+        "rightLowerArm",
+        "rightHand",
+        "rightUpperLeg",
+        "rightLowerLeg",
+        "rightFoot"
+      ]
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "slot", "frame"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "slot": {
+          "enum": [
+            "leftFoot",
+            "rightFoot",
+            "leftToes",
+            "rightToes",
+            "leftHand",
+            "rightHand",
+            "hips",
+            "spine",
+            "chest",
+            "upperChest",
+            "neck",
+            "head",
+            "leftShoulder",
+            "leftUpperArm",
+            "leftLowerArm",
+            "leftUpperLeg",
+            "leftLowerLeg",
+            "rightShoulder",
+            "rightUpperArm",
+            "rightLowerArm",
+            "rightUpperLeg",
+            "rightLowerLeg",
+            "leftEye",
+            "rightEye",
+            "jaw"
+          ]
+        },
+        "frame": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "height_m": { "type": "number", "exclusiveMinimum": 0 },
+        "mass_kg": { "type": "number", "exclusiveMinimum": 0 },
+        "form_factor": { "enum": ["biped", "wheeled", "hybrid", "fixed-base", "other"] },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

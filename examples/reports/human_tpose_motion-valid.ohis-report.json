@@ -1,0 +1,48 @@
+{
+  "ohis": "0.1.0",
+  "kind": "conformanceReport",
+  "id": "org.ohis.examples.human_tpose.motion-valid",
+  "subject": {
+    "type": "motion",
+    "id": "org.ohis.examples.human.tpose",
+    "version": "1.0.0",
+    "sha256": "f4f402b76cf88ba9cacd6ad1a1f0ca67167194b3b337dafc0ff6beb468fe0010"
+  },
+  "level": "motion-valid",
+  "result": "pass",
+  "timestamp": "2026-12-16T00:00:00Z",
+  "scope": "Schema and semantic checks of the human T-pose example; no retargeting or safety verification.",
+  "tests": [
+    {
+      "name": "json-schema",
+      "status": "pass",
+      "details": "Validates against schemas/motion.schema.json."
+    },
+    {
+      "name": "frames-and-time",
+      "status": "pass",
+      "details": "One frame; time and fps checks pass."
+    },
+    {
+      "name": "quaternions",
+      "status": "pass",
+      "details": "All quaternions are unit length."
+    },
+    {
+      "name": "core-slots",
+      "status": "pass",
+      "details": "All 15 OHIS-H15 slots are present."
+    },
+    {
+      "name": "optional-slot-set",
+      "status": "pass",
+      "details": "Optional slot set is constant across frames."
+    }
+  ],
+  "implementation": {
+    "name": "OHIS reference validator",
+    "version": "0.1.0"
+  },
+  "notes": "Self-declared example. This is not a safety certificate and does not imply that a robot can execute a motion.",
+  "extensions": {}
+}

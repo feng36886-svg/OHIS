@@ -1,0 +1,17 @@
+OHIS — Open Humanoid Interoperability Standard
+Version 0.1.0 (Public Draft), 2026-12-16
+
+Copyright 2026 OHIS Contributors.
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The OHIS specification is an independent public draft. It is not affiliated with
+or endorsed by ISO, IEC, IEEE, Khronos, the VRM Consortium, NVIDIA, ROS/Open
+Robotics, Unity, or any robot vendor. References to other standards and projects
+are for interoperability and attribution; their names and marks belong to their
+respective owners.
+
+The synthetic example robot "OHIS Toy 12" and the synthetic example motions are
+original examples. Example motion data is released under CC0-1.0 as stated in
+each document. The Apache-2.0 license applies to the repository's code and
+documentation except where a file says otherwise.

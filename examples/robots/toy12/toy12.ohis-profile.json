@@ -1,0 +1,363 @@
+{
+  "ohis": "0.1.0",
+  "kind": "robotProfile",
+  "id": "org.ohis.examples.toy12",
+  "name": "OHIS Toy 12",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Synthetic 12-joint humanoid used for OHIS 0.1.0 examples and conformance tests. It is not a real robot design.",
+  "created": "2026-12-16",
+  "coordinate_frame": "OHIS-CF",
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "time": "s"
+  },
+  "source": {
+    "format": "urdf",
+    "uri": "toy12.urdf",
+    "sha256": "8c25199147f9d2c538cb521c4eb993c6834abede1b34c165254f8f07c2a1c60d",
+    "units": "m",
+    "source_to_ohis": {
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "root_link": "base_link",
+  "dof": 12,
+  "joint_order": [
+    "torso_yaw",
+    "neck_yaw",
+    "left_shoulder_lift",
+    "left_elbow",
+    "right_shoulder_lift",
+    "right_elbow",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "joints": [
+    {
+      "name": "torso_yaw",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent_link": "base_link",
+      "child_link": "torso_link",
+      "limits": {
+        "lower": -1.0,
+        "upper": 1.0,
+        "velocity": 2.0,
+        "effort": 100.0
+      }
+    },
+    {
+      "name": "neck_yaw",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent_link": "torso_link",
+      "child_link": "head_link",
+      "limits": {
+        "lower": -0.9,
+        "upper": 0.9,
+        "velocity": 2.0,
+        "effort": 30.0
+      }
+    },
+    {
+      "name": "left_shoulder_lift",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "parent_link": "torso_link",
+      "child_link": "l_upper_arm",
+      "limits": {
+        "lower": -2.6,
+        "upper": 2.6,
+        "velocity": 4.0,
+        "effort": 80.0
+      }
+    },
+    {
+      "name": "left_elbow",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "parent_link": "l_upper_arm",
+      "child_link": "l_lower_arm",
+      "limits": {
+        "lower": -2.6,
+        "upper": 2.6,
+        "velocity": 4.0,
+        "effort": 60.0
+      }
+    },
+    {
+      "name": "right_shoulder_lift",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "parent_link": "torso_link",
+      "child_link": "r_upper_arm",
+      "limits": {
+        "lower": -2.6,
+        "upper": 2.6,
+        "velocity": 4.0,
+        "effort": 80.0
+      }
+    },
+    {
+      "name": "right_elbow",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "parent_link": "r_upper_arm",
+      "child_link": "r_lower_arm",
+      "limits": {
+        "lower": -2.6,
+        "upper": 2.6,
+        "velocity": 4.0,
+        "effort": 60.0
+      }
+    },
+    {
+      "name": "left_hip_pitch",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "parent_link": "base_link",
+      "child_link": "l_thigh",
+      "limits": {
+        "lower": -2.0,
+        "upper": 2.0,
+        "velocity": 4.0,
+        "effort": 120.0
+      }
+    },
+    {
+      "name": "left_knee",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "parent_link": "l_thigh",
+      "child_link": "l_shin",
+      "limits": {
+        "lower": -0.2,
+        "upper": 2.3,
+        "velocity": 4.0,
+        "effort": 120.0
+      }
+    },
+    {
+      "name": "left_ankle",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "parent_link": "l_shin",
+      "child_link": "l_foot",
+      "limits": {
+        "lower": -0.8,
+        "upper": 0.8,
+        "velocity": 4.0,
+        "effort": 60.0
+      }
+    },
+    {
+      "name": "right_hip_pitch",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "parent_link": "base_link",
+      "child_link": "r_thigh",
+      "limits": {
+        "lower": -2.0,
+        "upper": 2.0,
+        "velocity": 4.0,
+        "effort": 120.0
+      }
+    },
+    {
+      "name": "right_knee",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "parent_link": "r_thigh",
+      "child_link": "r_shin",
+      "limits": {
+        "lower": -0.2,
+        "upper": 2.3,
+        "velocity": 4.0,
+        "effort": 120.0
+      }
+    },
+    {
+      "name": "right_ankle",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "parent_link": "r_shin",
+      "child_link": "r_foot",
+      "limits": {
+        "lower": -0.8,
+        "upper": 0.8,
+        "velocity": 4.0,
+        "effort": 60.0
+      }
+    }
+  ],
+  "slots": {
+    "hips": {
+      "mode": "ignore",
+      "notes": "The example robot has a fixed base."
+    },
+    "spine": {
+      "mode": "chain",
+      "joints": [
+        "torso_yaw"
+      ],
+      "notes": "A single yaw joint stands in for the spine in this toy."
+    },
+    "head": {
+      "mode": "direct",
+      "joints": [
+        "neck_yaw"
+      ]
+    },
+    "leftUpperArm": {
+      "mode": "direct",
+      "joints": [
+        "left_shoulder_lift"
+      ]
+    },
+    "leftLowerArm": {
+      "mode": "direct",
+      "joints": [
+        "left_elbow"
+      ]
+    },
+    "leftHand": {
+      "mode": "ignore"
+    },
+    "leftUpperLeg": {
+      "mode": "direct",
+      "joints": [
+        "left_hip_pitch"
+      ]
+    },
+    "leftLowerLeg": {
+      "mode": "direct",
+      "joints": [
+        "left_knee"
+      ]
+    },
+    "leftFoot": {
+      "mode": "direct",
+      "joints": [
+        "left_ankle"
+      ]
+    },
+    "rightUpperArm": {
+      "mode": "direct",
+      "joints": [
+        "right_shoulder_lift"
+      ]
+    },
+    "rightLowerArm": {
+      "mode": "direct",
+      "joints": [
+        "right_elbow"
+      ]
+    },
+    "rightHand": {
+      "mode": "ignore"
+    },
+    "rightUpperLeg": {
+      "mode": "direct",
+      "joints": [
+        "right_hip_pitch"
+      ]
+    },
+    "rightLowerLeg": {
+      "mode": "direct",
+      "joints": [
+        "right_knee"
+      ]
+    },
+    "rightFoot": {
+      "mode": "direct",
+      "joints": [
+        "right_ankle"
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "name": "left_foot",
+      "slot": "leftFoot",
+      "frame": "l_foot",
+      "notes": "Foot sole frame of the toy robot."
+    },
+    {
+      "name": "right_foot",
+      "slot": "rightFoot",
+      "frame": "r_foot",
+      "notes": "Foot sole frame of the toy robot."
+    }
+  ],
+  "capabilities": {
+    "height_m": 1.48,
+    "mass_kg": 29.3,
+    "form_factor": "fixed-base",
+    "notes": "Synthetic fixed-base test body."
+  },
+  "extensions": {}
+}

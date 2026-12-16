@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OHIS Glossary — Open Humanoid Interoperability Standard</title>
+  <meta name="description" content="Terminology used by OHIS 0.1.0, from OHIS-CF and OHIS-H15 to bridge, robot profile, conformance levels and T-pose.">
+  <meta name="keywords" content="OHIS, OHIS (humanoid motion), Open Humanoid Interoperability Standard, humanoid interoperability, avatar-to-robot, VRM to robot, URDF retargeting, motion retargeting, robot motion format, embodied AI, humanoid robot standard, 3D avatar to robot, 开放人形互操作标准, 开源人形互操作标准, 人形机器人 互操作 标准, 电脑骨骼 机器人 重定向, 骨骼重定向, 具身智能, 动作重定向, 人形机器人 开源 标准">
+  <meta name="author" content="OHIS Contributors">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta name="theme-color" content="#0f3d5e">
+  <meta name="generator" content="OHIS static site builder">
+  
+  
+  <link rel="alternate" type="text/markdown" href="GLOSSARY.md">
+  <link rel="alternate" type="text/plain" href="llms.txt">
+  <link rel="alternate" type="application/json" href="ohis.manifest.json">
+  <link rel="describedby" type="text/plain" href="llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:site_name" content="OHIS — Open Humanoid Interoperability Standard">
+  <meta property="og:title" content="OHIS Glossary — Open Humanoid Interoperability Standard">
+  <meta property="og:description" content="Terminology used by OHIS 0.1.0, from OHIS-CF and OHIS-H15 to bridge, robot profile, conformance levels and T-pose.">
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OHIS Glossary — Open Humanoid Interoperability Standard">
+  <meta name="twitter:description" content="Terminology used by OHIS 0.1.0, from OHIS-CF and OHIS-H15 to bridge, robot profile, conformance levels and T-pose.">
+  <meta name="citation_title" content="OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)">
+  <meta name="citation_author" content="OHIS Contributors">
+  <meta name="citation_publication_date" content="2026/12/16">
+  <meta name="citation_version" content="0.1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "name": "OHIS Glossary — Open Humanoid Interoperability Standard",
+      "headline": "OHIS Glossary — Open Humanoid Interoperability Standard",
+      "description": "Terminology used by OHIS 0.1.0, from OHIS-CF and OHIS-H15 to bridge, robot profile, conformance levels and T-pose.",
+      "version": "0.1.0",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "OHIS Contributors"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "keywords": "OHIS, OHIS (humanoid motion), Open Humanoid Interoperability Standard, humanoid interoperability, avatar-to-robot, VRM to robot, URDF retargeting, motion retargeting, robot motion format, embodied AI, humanoid robot standard, 3D avatar to robot, 开放人形互操作标准, 开源人形互操作标准, 人形机器人 互操作 标准, 电脑骨骼 机器人 重定向, 骨骼重定向, 具身智能, 动作重定向, 人形机器人 开源 标准",
+      "creativeWorkStatus": "Public Draft",
+      "isAccessibleForFree": true,
+      "abstract": "Terminology used by OHIS 0.1.0, from OHIS-CF and OHIS-H15 to bridge, robot profile, conformance levels and T-pose."
+    },
+    {
+      "@type": "DefinedTermSet",
+      "name": "OHIS Glossary",
+      "description": "Terminology used by OHIS 0.1.0, from OHIS-CF and OHIS-H15 to bridge, robot profile, conformance levels and T-pose.",
+      "inLanguage": "en",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "OHIS",
+          "description": "Open Humanoid Interoperability Standard, a public-draft motion-layer standard maintained in this repository. (开放人形互操作标准；开放人形互通标准)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "OHIS 0.1.0",
+          "description": "The version of this public draft, dated 2026-12-16. (公开草案)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "OHIS-CF",
+          "description": "The OHIS coordinate frame: right-handed, +X forward, +Y left, +Z up, metres/radians/seconds, unit quaternions [x,y,z,w]. (OHIS 坐标系)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "OHIS-H15",
+          "description": "The 15 core OHIS humanoid slots, aligned with the VRM 1.0 required humanoid bones. (15 个核心骨骼槽)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Slot",
+          "description": "A named semantic body part in the OHIS vocabulary (e.g. leftUpperArm). A slot is not a specific source bone name or axis. (语义槽；槽位)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Core slot",
+          "description": "One of the 15 OHIS-H15 slots required in every human motion and declared by every robot profile. (核心槽)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Optional slot",
+          "description": "One of chest, upperChest, neck, leftShoulder, rightShoulder, leftToes, rightToes, leftEye, rightEye, jaw. (可选槽)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Robot profile",
+          "description": "A JSON document (kind: \"robotProfile\") binding a robot source description to OHIS slots and joint mappings. (机器人档案；robot profile)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Source description",
+          "description": "The URDF, MJCF or USD file referenced by a robot profile's source. (机器人源描述)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Motion document",
+          "description": "A JSON document (kind: \"motion\") containing human poses or robot joint trajectories. (动作文档)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Human motion",
+          "description": "The OHIS motion representation with representation: \"human\", containing OHIS-H15 positions and T-pose-relative global rotations. (人形动作)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Robot motion",
+          "description": "The OHIS motion representation with representation: \"robot\", containing root pose and ordered joint values bound to a profile. (机器人动作)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Bridge",
+          "description": "An implementation that consumes OHIS human motion + robot profile and produces OHIS robot motion. (桥；桥接器)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Robot profile binding",
+          "description": "The {id, version, sha256} reference in a robot motion that must match the profile file. (档案绑定)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Joint order",
+          "description": "The ordered list of actuated robot joints; defines the order of joint_values. (关节顺序)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "DOF",
+          "description": "Degrees of freedom, equal to the number of actuated joints in joint_order in 0.1.0. (自由度)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Limits",
+          "description": "Declared lower/upper bounds for each robot joint. (关节限位)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Direct mapping",
+          "description": "A slot maps to exactly one actuated robot joint. (直接映射)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Chain mapping",
+          "description": "A slot maps to an ordered root-to-tip chain of joints. (关节链映射)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "IK mapping",
+          "description": "A slot maps to an ik target frame, optionally with a joint subset. (IK 目标映射)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Root mapping",
+          "description": "For hips only: maps the pelvis transform to the robot root/base (floating base). (根/浮动基座映射)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Ignore mapping",
+          "description": "A slot is explicitly declared unused/unsupported for a robot. (忽略)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Contact",
+          "description": "A declared contact frame and 0–1 contact value hint. Not a physical force. (接触)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Provenance",
+          "description": "Metadata naming the bridge/inputs/hashes and timestamp of a generated motion. (来源信息)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Diagnostics",
+          "description": "Machine-readable warnings/errors attached to a motion (e.g. LIMIT_CLAMPED, TARGET_UNREACHABLE). (诊断)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "profile-valid",
+          "description": "Self-declared conformance level for a semantically valid robot profile. (档案有效)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "motion-valid",
+          "description": "Self-declared conformance level for a valid human/robot motion. (动作有效)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "bridge-conformant",
+          "description": "Self-declared conformance level for a bridge that passes the declared contract-level test set. (桥接一致)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "dynamic-verified",
+          "description": "Reserved level, not defined in 0.1.0 and not claimable. (动态验证（预留）)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "T-pose",
+          "description": "Reference pose: arms abducted 90°, elbows straight, legs straight, feet forward, palms down. (T 姿态)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "OHIS reference T-pose",
+          "description": "T-pose in which every human slot rotation is identity. (OHIS 参考 T-pose)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Y-up right-handed frame",
+          "description": "Common glTF 2.0/VRM 1.0/SOMA character frame (+X left, +Y up, +Z forward); converted to OHIS-CF by a fixed cyclic permutation. (Y-up 右手系)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Source adapter",
+          "description": "Code that converts a rig, human body model or motion source into OHIS slot/coordinate conventions. (适配器)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "SOMA",
+          "description": "NVIDIA's unified parametric human body model/retargeting ecosystem; not OHIS. (SOMA（NVIDIA 生态）)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "HIS",
+          "description": "Humanoid Interop Standard, a separate capability/tool-orchestration draft. (人形互操作标准（另一项目）)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "RoIS",
+          "description": "OMG Robotic Interaction Service Framework, an HRI service interface standard. (机器人交互服务框架)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "HRI",
+          "description": "Human-robot interaction. (人机交互)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Retargeting",
+          "description": "Converting motion from a human/source skeleton to a robot/source skeleton while preserving intent under target constraints. (重定向)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Sim-to-real",
+          "description": "Transferring a policy or motion from simulation to a physical robot. (仿真到真机)"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="draft-banner">
+    <div class="wrap">OHIS 0.1.0 is a public draft — not a ratified standard and not a safety standard.</div>
+  </div>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="OHIS home">
+        <span class="brand-mark">OHIS</span>
+        <span class="brand-sub">Open Humanoid Interoperability Standard · 0.1.0</span>
+      </a>
+      <nav aria-label="Main">
+        
+          <a href="spec/ohis-0.1.0.html">Specification</a>
+          <a href="faq.html">FAQ</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="ai-guide.html">For AI</a>
+          <a href="glossary.zh-CN.html" lang="zh-CN">中文</a>
+        
+        <a href="llms.txt">AI index</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>OHIS glossary</h1>
+<p>Terms used by the <strong>Open Humanoid Interoperability Standard (OHIS)</strong>, version 0.1.0.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>中文 / aliases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OHIS</td>
+<td>Open Humanoid Interoperability Standard, a public-draft motion-layer standard maintained in this repository.</td>
+<td>开放人形互操作标准；开放人形互通标准</td>
+</tr>
+<tr>
+<td>OHIS 0.1.0</td>
+<td>The version of this public draft, dated 2026-12-16.</td>
+<td>公开草案</td>
+</tr>
+<tr>
+<td>OHIS-CF</td>
+<td>The OHIS coordinate frame: right-handed, +X forward, +Y left, +Z up, metres/radians/seconds, unit quaternions <code>[x,y,z,w]</code>.</td>
+<td>OHIS 坐标系</td>
+</tr>
+<tr>
+<td>OHIS-H15</td>
+<td>The 15 core OHIS humanoid slots, aligned with the VRM 1.0 required humanoid bones.</td>
+<td>15 个核心骨骼槽</td>
+</tr>
+<tr>
+<td>Slot</td>
+<td>A named semantic body part in the OHIS vocabulary (e.g. <code>leftUpperArm</code>). A slot is not a specific source bone name or axis.</td>
+<td>语义槽；槽位</td>
+</tr>
+<tr>
+<td>Core slot</td>
+<td>One of the 15 OHIS-H15 slots required in every human motion and declared by every robot profile.</td>
+<td>核心槽</td>
+</tr>
+<tr>
+<td>Optional slot</td>
+<td>One of <code>chest</code>, <code>upperChest</code>, <code>neck</code>, <code>leftShoulder</code>, <code>rightShoulder</code>, <code>leftToes</code>, <code>rightToes</code>, <code>leftEye</code>, <code>rightEye</code>, <code>jaw</code>.</td>
+<td>可选槽</td>
+</tr>
+<tr>
+<td>Robot profile</td>
+<td>A JSON document (<code>kind: "robotProfile"</code>) binding a robot source description to OHIS slots and joint mappings.</td>
+<td>机器人档案；robot profile</td>
+</tr>
+<tr>
+<td>Source description</td>
+<td>The URDF, MJCF or USD file referenced by a robot profile's <code>source</code>.</td>
+<td>机器人源描述</td>
+</tr>
+<tr>
+<td>Motion document</td>
+<td>A JSON document (<code>kind: "motion"</code>) containing human poses or robot joint trajectories.</td>
+<td>动作文档</td>
+</tr>
+<tr>
+<td>Human motion</td>
+<td>The OHIS motion representation with <code>representation: "human"</code>, containing OHIS-H15 positions and T-pose-relative global rotations.</td>
+<td>人形动作</td>
+</tr>
+<tr>
+<td>Robot motion</td>
+<td>The OHIS motion representation with <code>representation: "robot"</code>, containing root pose and ordered joint values bound to a profile.</td>
+<td>机器人动作</td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td>An implementation that consumes OHIS human motion + robot profile and produces OHIS robot motion.</td>
+<td>桥；桥接器</td>
+</tr>
+<tr>
+<td>Robot profile binding</td>
+<td>The <code>{id, version, sha256}</code> reference in a robot motion that must match the profile file.</td>
+<td>档案绑定</td>
+</tr>
+<tr>
+<td>Joint order</td>
+<td>The ordered list of actuated robot joints; defines the order of <code>joint_values</code>.</td>
+<td>关节顺序</td>
+</tr>
+<tr>
+<td>DOF</td>
+<td>Degrees of freedom, equal to the number of actuated joints in <code>joint_order</code> in 0.1.0.</td>
+<td>自由度</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>Declared <code>lower</code>/<code>upper</code> bounds for each robot joint.</td>
+<td>关节限位</td>
+</tr>
+<tr>
+<td>Direct mapping</td>
+<td>A slot maps to exactly one actuated robot joint.</td>
+<td>直接映射</td>
+</tr>
+<tr>
+<td>Chain mapping</td>
+<td>A slot maps to an ordered root-to-tip chain of joints.</td>
+<td>关节链映射</td>
+</tr>
+<tr>
+<td>IK mapping</td>
+<td>A slot maps to an <code>ik</code> target frame, optionally with a joint subset.</td>
+<td>IK 目标映射</td>
+</tr>
+<tr>
+<td>Root mapping</td>
+<td>For <code>hips</code> only: maps the pelvis transform to the robot root/base (floating base).</td>
+<td>根/浮动基座映射</td>
+</tr>
+<tr>
+<td>Ignore mapping</td>
+<td>A slot is explicitly declared unused/unsupported for a robot.</td>
+<td>忽略</td>
+</tr>
+<tr>
+<td>Contact</td>
+<td>A declared contact frame and 0–1 contact value hint. Not a physical force.</td>
+<td>接触</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>Metadata naming the bridge/inputs/hashes and timestamp of a generated motion.</td>
+<td>来源信息</td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td>Machine-readable warnings/errors attached to a motion (e.g. <code>LIMIT_CLAMPED</code>, <code>TARGET_UNREACHABLE</code>).</td>
+<td>诊断</td>
+</tr>
+<tr>
+<td>profile-valid</td>
+<td>Self-declared conformance level for a semantically valid robot profile.</td>
+<td>档案有效</td>
+</tr>
+<tr>
+<td>motion-valid</td>
+<td>Self-declared conformance level for a valid human/robot motion.</td>
+<td>动作有效</td>
+</tr>
+<tr>
+<td>bridge-conformant</td>
+<td>Self-declared conformance level for a bridge that passes the declared contract-level test set.</td>
+<td>桥接一致</td>
+</tr>
+<tr>
+<td>dynamic-verified</td>
+<td>Reserved level, not defined in 0.1.0 and not claimable.</td>
+<td>动态验证（预留）</td>
+</tr>
+<tr>
+<td>T-pose</td>
+<td>Reference pose: arms abducted 90°, elbows straight, legs straight, feet forward, palms down.</td>
+<td>T 姿态</td>
+</tr>
+<tr>
+<td>OHIS reference T-pose</td>
+<td>T-pose in which every human slot rotation is identity.</td>
+<td>OHIS 参考 T-pose</td>
+</tr>
+<tr>
+<td>Y-up right-handed frame</td>
+<td>Common glTF 2.0/VRM 1.0/SOMA character frame (+X left, +Y up, +Z forward); converted to OHIS-CF by a fixed cyclic permutation.</td>
+<td>Y-up 右手系</td>
+</tr>
+<tr>
+<td>Source adapter</td>
+<td>Code that converts a rig, human body model or motion source into OHIS slot/coordinate conventions.</td>
+<td>适配器</td>
+</tr>
+<tr>
+<td>SOMA</td>
+<td>NVIDIA's unified parametric human body model/retargeting ecosystem; not OHIS.</td>
+<td>SOMA（NVIDIA 生态）</td>
+</tr>
+<tr>
+<td>HIS</td>
+<td>Humanoid Interop Standard, a separate capability/tool-orchestration draft.</td>
+<td>人形互操作标准（另一项目）</td>
+</tr>
+<tr>
+<td>RoIS</td>
+<td>OMG Robotic Interaction Service Framework, an HRI service interface standard.</td>
+<td>机器人交互服务框架</td>
+</tr>
+<tr>
+<td>HRI</td>
+<td>Human-robot interaction.</td>
+<td>人机交互</td>
+</tr>
+<tr>
+<td>Retargeting</td>
+<td>Converting motion from a human/source skeleton to a robot/source skeleton while preserving intent under target constraints.</td>
+<td>重定向</td>
+</tr>
+<tr>
+<td>Sim-to-real</td>
+<td>Transferring a policy or motion from simulation to a physical robot.</td>
+<td>仿真到真机</td>
+</tr>
+</tbody>
+</table>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>OHIS 0.1.0 — Open Humanoid Interoperability Standard.</strong> Public Draft, 2026-12-16. Licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. Not a ratified standard; not a safety standard; no certification body.</p>
+      <p class="footer-links">
+        <a href="spec/ohis-0.1.0.html">Specification</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="ohis.manifest.json">manifest</a>
+        <a href="CITATION.cff">citation</a>
+        <a href="LICENSE">license</a>
+        
+      </p>
+      <p class="fineprint">OHIS is an independent public draft and is not affiliated with or endorsed by ISO, IEC, IEEE, Khronos, the VRM Consortium, NVIDIA, ROS/Open Robotics, Unity, or any robot vendor.</p>
+    </div>
+  </footer>
+</body>
+</html>

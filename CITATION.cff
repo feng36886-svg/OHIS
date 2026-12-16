@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use OHIS, please cite the public draft using the preferred citation below."
+title: "OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)"
+type: software
+authors:
+  - name: "OHIS Contributors"
+version: "0.1.0"
+date-released: "2026-12-16"
+license: "Apache-2.0"
+abstract: >-
+  OHIS is an open, machine-readable motion-layer standard that defines a shared
+  coordinate frame (OHIS-CF), a 15-slot humanoid vocabulary aligned with VRM 1.0
+  humanoid bones (OHIS-H15), a robot profile bound to URDF/MJCF/USD, human and
+  robot motion documents, a bridge contract and self-declared conformance levels.
+  It connects 3D humanoid skeletons, avatars and human-motion pipelines to real or
+  simulated humanoid robots. It is a public draft, not a ratified or safety standard.
+keywords:
+  - humanoid
+  - interoperability
+  - motion retargeting
+  - robotics
+  - avatar
+  - VRM
+  - URDF
+  - OHIS
+  - open standard
+  - embodied AI
+preferred-citation:
+  type: report
+  title: "OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)"
+  authors:
+    - name: "OHIS Contributors"
+  year: 2026
+  date-released: "2026-12-16"
+  version: "0.1.0"
+  license: "Apache-2.0"
+  notes: "Public draft; not ratified; not a safety standard; no certification body."

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="keywords" content="{{ keywords }}">
+  <meta name="author" content="{{ site.author }}">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta name="theme-color" content="#0f3d5e">
+  <meta name="generator" content="OHIS static site builder">
+  {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+  {% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.hreflang }}" href="{{ alt.href }}">{% endfor %}
+  {% if markdown_alt %}<link rel="alternate" type="text/markdown" href="{{ markdown_alt }}">{% endif %}
+  <link rel="alternate" type="text/plain" href="{{ root }}llms.txt">
+  <link rel="alternate" type="application/json" href="{{ root }}ohis.manifest.json">
+  <link rel="describedby" type="text/plain" href="{{ root }}llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="{{ 'zh_CN' if lang.startswith('zh') else 'en_US' }}">
+  {% if lang_alt_href %}<meta property="og:locale:alternate" content="{{ 'en_US' if lang.startswith('zh') else 'zh_CN' }}">{% endif %}
+  <meta property="og:site_name" content="OHIS — Open Humanoid Interoperability Standard">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="citation_title" content="OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)">
+  <meta name="citation_author" content="OHIS Contributors">
+  <meta name="citation_publication_date" content="2026/12/16">
+  <meta name="citation_version" content="0.1.0">
+  <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ root }}styles.css">
+  {% if jsonld %}<script type="application/ld+json">{{ jsonld | safe }}</script>{% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="draft-banner">
+    <div class="wrap">{% if lang.startswith('zh') %}OHIS 0.1.0 是公开草案——不是已批准标准，也不是安全标准。{% else %}OHIS 0.1.0 is a public draft — not a ratified standard and not a safety standard.{% endif %}</div>
+  </div>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="{{ root }}index.html" aria-label="OHIS home">
+        <span class="brand-mark">OHIS</span>
+        <span class="brand-sub">{{ site.full_name }} · {{ site.version }}</span>
+      </a>
+      <nav aria-label="Main">
+        {% if lang.startswith('zh') %}
+          <a href="{{ root }}spec/ohis-0.1.0.zh-CN.html">规范</a>
+          <a href="{{ root }}faq.zh-CN.html">常见问题</a>
+          <a href="{{ root }}glossary.zh-CN.html">术语</a>
+          <a href="{{ root }}ai-guide.zh-CN.html">AI 使用</a>
+          {% if lang_alt_href %}<a href="{{ lang_alt_href }}" lang="en">{{ lang_alt_label or 'English' }}</a>{% endif %}
+        {% else %}
+          <a href="{{ root }}spec/ohis-0.1.0.html">Specification</a>
+          <a href="{{ root }}faq.html">FAQ</a>
+          <a href="{{ root }}glossary.html">Glossary</a>
+          <a href="{{ root }}ai-guide.html">For AI</a>
+          {% if lang_alt_href %}<a href="{{ lang_alt_href }}" lang="zh-CN">{{ lang_alt_label or '中文' }}</a>{% endif %}
+        {% endif %}
+        <a href="{{ root }}llms.txt">AI index</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>OHIS 0.1.0 — Open Humanoid Interoperability Standard.</strong> Public Draft, 2026-12-16. Licensed under <a href="{{ site.license_url }}">{{ site.license }}</a>. Not a ratified standard; not a safety standard; no certification body.</p>
+      <p class="footer-links">
+        <a href="{{ root }}spec/ohis-0.1.0.html">Specification</a>
+        <a href="{{ root }}llms.txt">llms.txt</a>
+        <a href="{{ root }}ohis.manifest.json">manifest</a>
+        <a href="{{ root }}CITATION.cff">citation</a>
+        <a href="{{ root }}LICENSE">license</a>
+        {% if site.repo_url %}<a href="{{ site.repo_url }}">repository</a>{% endif %}
+      </p>
+      <p class="fineprint">OHIS is an independent public draft and is not affiliated with or endorsed by ISO, IEC, IEEE, Khronos, the VRM Consortium, NVIDIA, ROS/Open Robotics, Unity, or any robot vendor.</p>
+    </div>
+  </footer>
+</body>
+</html>

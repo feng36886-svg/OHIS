@@ -1,0 +1,6 @@
+# OHIS — Open Humanoid Interoperability Standard
+# AI search/retrieval crawlers are welcome.
+User-agent: *
+Allow: /
+
+# Set site.config.json site_url and regenerate to publish an absolute sitemap.

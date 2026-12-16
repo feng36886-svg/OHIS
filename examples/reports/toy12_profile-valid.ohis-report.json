@@ -1,0 +1,48 @@
+{
+  "ohis": "0.1.0",
+  "kind": "conformanceReport",
+  "id": "org.ohis.examples.toy12.profile-valid",
+  "subject": {
+    "type": "robotProfile",
+    "id": "org.ohis.examples.toy12",
+    "version": "1.0.0",
+    "sha256": "f6a35e6f3f16b08d09476fd96ec981d15f85bf98a6b77ea45ea9285a900e8f86"
+  },
+  "level": "profile-valid",
+  "result": "pass",
+  "timestamp": "2026-12-16T00:00:00Z",
+  "scope": "Schema validity and semantic checks of the example profile; no dynamic or safety verification.",
+  "tests": [
+    {
+      "name": "json-schema",
+      "status": "pass",
+      "details": "Validates against schemas/robot-profile.schema.json."
+    },
+    {
+      "name": "source-hash",
+      "status": "pass",
+      "details": "examples/robots/toy12/toy12.urdf has the declared SHA-256."
+    },
+    {
+      "name": "core-slots-declared",
+      "status": "pass",
+      "details": "All 15 OHIS-H15 core slots are present."
+    },
+    {
+      "name": "joint-order-and-names",
+      "status": "pass",
+      "details": "dof, joint_order, and joints agree and all slot references resolve."
+    },
+    {
+      "name": "limits-and-axis",
+      "status": "pass",
+      "details": "All limits are ordered and all axes are unit length."
+    }
+  ],
+  "implementation": {
+    "name": "OHIS reference validator",
+    "version": "0.1.0"
+  },
+  "notes": "Self-declared example. This is not a safety certificate and does not imply that a robot can execute a motion.",
+  "extensions": {}
+}

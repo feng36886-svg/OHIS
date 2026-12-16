@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OHIS">
+  <rect width="64" height="64" rx="14" fill="#0f3d5e"/>
+  <path d="M18 22h28v20H18z" fill="none" stroke="#79c7ef" stroke-width="3"/>
+  <circle cx="32" cy="32" r="5" fill="#ffffff"/>
+  <path d="M32 17v6M32 41v6M13 32h6M45 32h6" stroke="#79c7ef" stroke-width="3" stroke-linecap="round"/>
+</svg>
