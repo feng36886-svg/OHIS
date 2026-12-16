@@ -1,76 +1,55 @@
 # Publishing OHIS 0.1.0
 
-This document explains how to take the local repository from this workspace to a public open-source platform and make the AI/retrieval pack work on the real URL.
+The [project site](https://feng36886-svg.github.io/OHIS/) is built from the
+[OHIS repository](https://github.com/feng36886-svg/OHIS). Changes to the draft
+follow [governance](GOVERNANCE.md). A deployment of the working draft does
+not move a release tag.
 
-## Current state
+## 1. Prepare the revision
 
-- The repository contains the full specification, schemas, examples, validator, generated static site and AI/retrieval pack.
-- Generated HTML, `llms.txt`, `llms-full.txt`, `faq.json`, `glossary.json`, `ohis.manifest.json`, `robots.txt`, `ai.txt` and conformance artifacts are tracked.
-- `site.config.json` starts with empty `site_url` and `repo_url` because no public repository URL has been assigned yet.
-- Publishing requires an authenticated account/token in your environment. No remote is configured by default; verify that a push succeeded before announcing a public URL.
+- Check the target repository, current branch, review decision and version.
+- Read the diff, including example licenses, hash bindings and generated text.
+  For a first public release, also review history and any visible CI logs or artifacts.
+- Keep local reports, credentials, unlicensed assets and private recordings out of Git.
+- Record compatibility and conformance impact in the changelog. Use a new tag
+  for each release and preserve earlier tags.
 
-## 1. Choose the canonical location
+## 2. Build with the publication URLs
 
-Suggested repository name: **OHIS** (or `ohis`). The canonical site can be:
+Keep `site.config.json`, README links, `CITATION.cff` and `CITATION.bib` in sync.
+Include the trailing slash in `site_url`. For a mirror, use the project's
+canonical location unless the project actually migrates. Edit citations
+before the build because the full text pack embeds them.
 
-- GitHub Pages: `https://<owner>.github.io/OHIS/`
-- A custom domain: `https://<your-domain>/` (set DNS/CNAME separately)
-- Gitee Pages, GitLab Pages, Codeberg Pages, or any static host.
-
-Choose one canonical URL and keep it stable. AI/retrieval systems need a consistent canonical source.
-
-Suggested repository description:
-
-> OHIS 0.1.0 — Open Humanoid Interoperability Standard. An open, machine-readable motion-layer contract connecting 3D humanoid skeletons and avatars to humanoid robots (OHIS-CF, OHIS-H15, robot profile, motion documents, bridge contract, conformance).
-
-Suggested topics:
-
-`humanoid`, `humanoid-robot`, `robotics`, `open-standard`, `interoperability`, `motion-retargeting`, `avatar`, `vrm`, `urdf`, `mjcf`, `soma`, `embodied-ai`, `robotics-standard`, `3d-animation`, `motion-capture`.
-
-## 2. Set the canonical URLs
-
-Edit `site.config.json`:
-
-```json
-{
-  "site_url": "https://<owner>.github.io/OHIS/",
-  "repo_url": "https://github.com/<owner>/OHIS"
-}
-```
-
-Keep the trailing slash on `site_url`. Rebuild and check:
+Run from the repository root with Python 3.10+.
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python tools/build_site.py
+python -m unittest discover -s tests -v
+python -m ohis validate-examples
 python tools/build_site.py --check
+git diff --check
 ```
 
-This regenerates:
+The build includes HTML, JSON-LD, the FAQ, glossary, manifest and retrieval
+packs. With a site URL it also generates a sitemap, absolute links, language
+alternates and canonical URLs. Review source changes and regenerated files
+together.
 
-- canonical/og:url/hreflang tags;
-- `robots.txt` with `Sitemap:`;
-- `sitemap.xml`;
-- `llms.txt` with absolute links;
-- `ohis.manifest.json` with `canonicalUrl` and `repositoryUrl`;
-- footer/repository links in the site.
+## 3. Submit the change
 
-Then add the URL to `CITATION.cff` (`url` and `repository-code`) and `CITATION.bib` (`url`) if you want URL-bearing citations. The build script does not rewrite CFF/Bib automatically. CFF 1.2.0 allows only `software` or `dataset` as the root `type`; this repository therefore keeps `type: software` and uses a `preferred-citation` of type `report` for the specification.
-
-## 3. Push
-
-Example with GitHub (PowerShell or bash):
+Use a focused branch in an existing clone. Stage only reviewed paths and
+check the staged diff before signing off. Push to your own fork or an
+authorized topic branch. Follow the [contribution guide](CONTRIBUTING.md)
+for the pull request and the maintainer review. Confirm the remote commit
+and CI result before announcing a deployment.
 
 ```bash
-git init
-git branch -M main
-git add .
-git commit -m "OHIS 0.1.0 public draft"
-git remote add origin https://github.com/<owner>/OHIS.git
-git push -u origin main
+git diff --cached --check
+git diff --cached --stat
+git commit -s -m "Describe the reviewed change"
 ```
-
-For Gitee/GitLab, use the corresponding remote URL. Do not force-push into an unrelated repository.
 
 ## 4. Enable the static site
 
@@ -110,7 +89,7 @@ The repository is already prepared; this is the post-publish checklist:
 - [ ] The repository is cited from relevant community pages, documentation or lists (not spam); backlinks help AI/search systems discover and trust the canonical source.
 - [ ] Submit the sitemap to Google Search Console and Bing Webmaster Tools; optionally submit to IndexNow and other webmaster services.
 - [ ] Verify JSON-LD with the Schema Markup Validator and Google Rich Results Test.
-- [ ] Create a `v0.1.0` release with notes. If you attach a zip, make sure it does not include `.venv`, `.builddeps`, local screenshots or secrets.
+- [ ] When tagging a new release, include release notes. If you attach a zip, make sure it does not include `.venv`, `.builddeps`, local screenshots or secrets.
 
 There is **no guarantee of being the first search result**. Ranking is influenced by indexing, crawl access, time, backlinks, query wording and the model/engine. This repository maximizes legitimate signals: a consistent canonical name, a clear canonical answer, structured data, raw Markdown, machine schemas, a stable manifest and bilingual content.
 
