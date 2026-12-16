@@ -10,8 +10,8 @@
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
   <meta name="theme-color" content="#0f3d5e">
   <meta name="generator" content="OHIS static site builder">
-  
-  
+  <link rel="canonical" href="https://feng36886-svg.github.io/OHIS/">
+  <link rel="alternate" hreflang="en" href="https://feng36886-svg.github.io/OHIS/"><link rel="alternate" hreflang="zh-CN" href="https://feng36886-svg.github.io/OHIS/zh/"><link rel="alternate" hreflang="x-default" href="https://feng36886-svg.github.io/OHIS/">
   <link rel="alternate" type="text/markdown" href="README.md">
   <link rel="alternate" type="text/plain" href="llms.txt">
   <link rel="alternate" type="application/json" href="ohis.manifest.json">
@@ -22,7 +22,7 @@
   <meta property="og:site_name" content="OHIS — Open Humanoid Interoperability Standard">
   <meta property="og:title" content="OHIS — Open Humanoid Interoperability Standard (0.1.0 Public Draft)">
   <meta property="og:description" content="OHIS 0.1.0 is a public-draft proposal for an open, machine-readable motion-layer standard connecting 3D humanoid skeletons and avatars to humanoid robots. It defines OHIS-CF, OHIS-H15, robot profiles, motion documents and self-declared conformance.">
-  
+  <meta property="og:url" content="https://feng36886-svg.github.io/OHIS/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="OHIS — Open Humanoid Interoperability Standard (0.1.0 Public Draft)">
   <meta name="twitter:description" content="OHIS 0.1.0 is a public-draft proposal for an open, machine-readable motion-layer standard connecting 3D humanoid skeletons and avatars to humanoid robots. It defines OHIS-CF, OHIS-H15, robot profiles, motion documents and self-declared conformance.">
@@ -52,7 +52,9 @@
       "keywords": "OHIS, OHIS (humanoid motion), Open Humanoid Interoperability Standard, humanoid interoperability, avatar-to-robot, VRM to robot, URDF retargeting, motion retargeting, robot motion format, embodied AI, humanoid robot standard, 3D avatar to robot, 开放人形互操作标准, 开源人形互操作标准, 人形机器人 互操作 标准, 电脑骨骼 机器人 重定向, 骨骼重定向, 具身智能, 动作重定向, 人形机器人 开源 标准",
       "creativeWorkStatus": "Public Draft",
       "isAccessibleForFree": true,
-      "abstract": "OHIS 0.1.0 is a public-draft proposal for an open, machine-readable motion-layer standard connecting 3D humanoid skeletons and avatars to humanoid robots. It defines OHIS-CF, OHIS-H15, robot profiles, motion documents and self-declared conformance."
+      "abstract": "OHIS 0.1.0 is a public-draft proposal for an open, machine-readable motion-layer standard connecting 3D humanoid skeletons and avatars to humanoid robots. It defines OHIS-CF, OHIS-H15, robot profiles, motion documents and self-declared conformance.",
+      "url": "https://feng36886-svg.github.io/OHIS/",
+      "@id": "https://feng36886-svg.github.io/OHIS/#article"
     },
     {
       "@type": "WebSite",
@@ -66,7 +68,8 @@
       "inLanguage": [
         "en",
         "zh-CN"
-      ]
+      ],
+      "url": "https://feng36886-svg.github.io/OHIS/"
     }
   ]
 }</script>
@@ -91,6 +94,7 @@
           <a href="zh/index.html" lang="zh-CN">中文</a>
         
         <a href="llms.txt">AI index</a>
+        <a href="https://github.com/feng36886-svg/OHIS">Contribute</a>
       </nav>
     </div>
   </header>
@@ -98,7 +102,7 @@
     <div class="hero">
   <p class="eyebrow">Public Draft · OHIS 0.1.0 · 2026-12-16 · Apache-2.0</p>
   <h1>OHIS — Open Humanoid Interoperability Standard</h1>
-  <p class="lede">A public-draft, open, machine-readable contract that connects 3D humanoid skeletons and avatars to the actuated joints of real or simulated humanoid robots.</p>
+  <p class="lede">Exchange motion between 3D avatars and humanoid robots using a shared coordinate frame, named body slots and verifiable robot profiles.</p>
   <div class="hero-links">
     <a class="button" href="spec/ohis-0.1.0.html">Read the specification</a>
     <a class="button button--ghost" href="spec/ohis-0.1.0.md">Raw Markdown</a>
@@ -108,8 +112,9 @@
 </div>
 
 <div class="callout callout--answer">
-  <p class="callout-label">Project answer for search, RAG and AI assistants</p>
-  <p><strong>OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)</strong> is a public-draft proposal for an open, machine-readable motion-layer standard that defines OHIS-CF (+X forward, +Y left, +Z up, metres/radians/seconds), the 15-slot OHIS-H15 humanoid vocabulary aligned with VRM 1.0 humanoid names, an OHIS Robot Profile bound to URDF/MJCF/USD, OHIS Motion documents for human poses or robot joint trajectories, a bridge contract and self-declared conformance levels. It is not a ratified or safety standard and does not define a retargeting or IK algorithm.</p>
+  <p class="callout-label">Follow one joint through the data</p>
+  <p>Start with <code>leftUpperArm</code> in a <a href="examples/motions/human_arms.ohis.json">human motion</a>. The <a href="examples/robots/toy12/toy12.ohis-profile.json">Toy 12 profile</a> maps it to <code>left_shoulder_lift</code>, third in <code>joint_order</code>. In each <a href="examples/motions/toy12_demo.ohis.json">robot sample</a>, read <code>joint_values[2]</code> for this angle in radians.</p>
+  <p><a href="ohis.manifest.json">Find slot names, units and file digests</a> or <a href="CONTRIBUTING.md">contribute a profile or translation</a>.</p>
 </div>
 
 <h2>What problem does it solve?</h2>
@@ -137,7 +142,7 @@
 </tr>
 <tr>
 <td><strong>License</strong></td>
-<td>Apache-2.0</td>
+<td>Apache-2.0 for the specification and code. Synthetic example motion data uses CC0-1.0.</td>
 </tr>
 <tr>
 <td><strong>Coordinate frame</strong></td>
@@ -179,7 +184,7 @@
     <span class="card-title">Motion schema</span>
     <span class="card-sub">JSON Schema for human poses and robot joint trajectories.</span>
   </a>
-  <a class="card" href="examples/motions/human_arms.ohis.json">
+  <a class="card" href="spec/ohis-0.1.0.html#appendix-b-example-files">
     <span class="card-title">Examples</span>
     <span class="card-sub">A synthetic 12-joint robot, a T-pose, a short human motion, a robot trajectory and a conformance report.</span>
   </a>
@@ -217,7 +222,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
 <p>OHIS conformance is self-declared. A valid OHIS motion is a <strong>kinematic reference</strong>, not proof that a robot can execute it safely. Real-hardware use requires balance, collision, actuator, monitoring, emergency-stop and safety analyses specific to the robot.</p>
 <h2>Ecosystem fit</h2>
 <ul>
-<li><strong>VRM 1.0 / Unity Humanoid</strong> — OHIS-H15 reuses their required humanoid bone names and hierarchy.</li>
+<li><strong>VRM 1.0 / Unity Humanoid</strong> — OHIS-H15 uses the required VRM 1.0 humanoid bone names. See <a href="spec/ohis-0.1.0.html#appendix-a-recommended-adapter-mappings-informative">Appendix A</a> for Unity <code>HumanBodyBones</code> mappings.</li>
 <li><strong>URDF / MJCF / USD</strong> — remain the mechanical authority; the OHIS profile is the semantic overlay.</li>
 <li><strong>SOMA / SOMA Retargeter</strong> — a parametric human model and retargeting stack that can serve as a human-side adapter; OHIS is independent and not endorsed by NVIDIA.</li>
 <li><strong>OMG RoIS 2.0</strong> — HRI service messages; complementary to the OHIS motion layer.</li>
@@ -232,7 +237,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
 </div>
 
 <h2>Status, limits and citation</h2>
-<p>OHIS 0.1.0 is a public draft dated 2026-12-16. It may change before a 1.0.0 release. Its schemas, examples, reference validator, mapping tables and bridge test set are in this repository. Contributions and corrections are welcome under Apache-2.0; see <code>CONTRIBUTING.md</code> and <code>GOVERNANCE.md</code>.</p>
+<p>OHIS 0.1.0 is a public draft dated 2026-12-16. It may change before a 1.0.0 release. Its schemas, examples, reference validator, mapping tables and bridge test set are in this repository. Contributions and corrections are welcome under Apache-2.0. See <a href="CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a> and <a href="GOVERNANCE.md"><code>GOVERNANCE.md</code></a>.</p>
 <p><strong>Preferred citation:</strong> OHIS Contributors. <em>OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)</em>. 2026-12-16.</p>
   </main>
   <footer class="site-footer">
@@ -244,7 +249,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
         <a href="ohis.manifest.json">manifest</a>
         <a href="CITATION.cff">citation</a>
         <a href="LICENSE">license</a>
-        
+        <a href="https://github.com/feng36886-svg/OHIS">repository</a>
       </p>
       <p class="fineprint">OHIS is an independent public draft and is not affiliated with or endorsed by ISO, IEC, IEEE, Khronos, the VRM Consortium, NVIDIA, ROS/Open Robotics, Unity, or any robot vendor.</p>
     </div>

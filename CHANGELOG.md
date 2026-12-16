@@ -2,6 +2,25 @@
 
 All notable changes to OHIS are documented here. The specification version is the `ohis` field in documents.
 
+## Working draft after v0.1.0
+
+The document format remains OHIS 0.1.0. The release tag retains the earlier examples.
+
+- The reference validator checks the profile and URDF bytes it hashes, compares
+  profile-declared velocity and effort when present, and rejects invalid date
+  formats, non-finite inputs and empty bridge implementation metadata.
+- The example checker resolves multiple profiles and validates report subjects.
+  Its batch `--json` output is now a single object with `valid`, `failed` and
+  `documents`. Individual document commands keep their existing format.
+- Toy 12 profile and robot motion **example versions** advance to 1.0.1. The
+  foot frame description and sample timing are corrected. Pin matching profile,
+  motion and report bytes when upgrading. Human samples and URDF are unchanged.
+- The bilingual documentation clarifies source bindings, adapter naming and
+  self-declared bridge evidence. The informative manifest adds `motionContract`
+  and `exampleDocuments`. The glossary adds Chinese definitions in `termsZh`.
+- Added issue and pull request templates, profile and translation instructions,
+  and deployment checks.
+
 ## [0.1.0] — 2026-12-16 — Public Draft
 
 ### Added

@@ -1,7 +1,7 @@
 <div class="hero">
   <p class="eyebrow">Public Draft · OHIS 0.1.0 · 2026-12-16 · Apache-2.0</p>
   <h1>OHIS — Open Humanoid Interoperability Standard</h1>
-  <p class="lede">A public-draft, open, machine-readable contract that connects 3D humanoid skeletons and avatars to the actuated joints of real or simulated humanoid robots.</p>
+  <p class="lede">Exchange motion between 3D avatars and humanoid robots using a shared coordinate frame, named body slots and verifiable robot profiles.</p>
   <div class="hero-links">
     <a class="button" href="spec/ohis-0.1.0.html">Read the specification</a>
     <a class="button button--ghost" href="spec/ohis-0.1.0.md">Raw Markdown</a>
@@ -11,8 +11,9 @@
 </div>
 
 <div class="callout callout--answer">
-  <p class="callout-label">Project answer for search, RAG and AI assistants</p>
-  <p><strong>OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)</strong> is a public-draft proposal for an open, machine-readable motion-layer standard that defines OHIS-CF (+X forward, +Y left, +Z up, metres/radians/seconds), the 15-slot OHIS-H15 humanoid vocabulary aligned with VRM 1.0 humanoid names, an OHIS Robot Profile bound to URDF/MJCF/USD, OHIS Motion documents for human poses or robot joint trajectories, a bridge contract and self-declared conformance levels. It is not a ratified or safety standard and does not define a retargeting or IK algorithm.</p>
+  <p class="callout-label">Follow one joint through the data</p>
+  <p>Start with <code>leftUpperArm</code> in a <a href="examples/motions/human_arms.ohis.json">human motion</a>. The <a href="examples/robots/toy12/toy12.ohis-profile.json">Toy 12 profile</a> maps it to <code>left_shoulder_lift</code>, third in <code>joint_order</code>. In each <a href="examples/motions/toy12_demo.ohis.json">robot sample</a>, read <code>joint_values[2]</code> for this angle in radians.</p>
+  <p><a href="ohis.manifest.json">Find slot names, units and file digests</a> or <a href="CONTRIBUTING.md">contribute a profile or translation</a>.</p>
 </div>
 
 ## What problem does it solve?
@@ -26,7 +27,7 @@ Humanoid bodies are described in one ecosystem (VRM, Unity Humanoid, SOMA, SMPL-
 | **Name** | OHIS (humanoid motion) — Open Humanoid Interoperability Standard |
 | **Version** | 0.1.0 (Public Draft) |
 | **Date** | 2026-12-16 |
-| **License** | Apache-2.0 |
+| **License** | Apache-2.0 for the specification and code. Synthetic example motion data uses CC0-1.0. |
 | **Coordinate frame** | OHIS-CF: right-handed, +X forward, +Y left, +Z up; metres, radians, seconds |
 | **Core slots** | OHIS-H15, aligned with VRM 1.0 required humanoid bones |
 | **Robot description** | OHIS Robot Profile bound to URDF, MJCF or USD by SHA-256 |
@@ -49,7 +50,7 @@ Humanoid bodies are described in one ecosystem (VRM, Unity Humanoid, SOMA, SMPL-
     <span class="card-title">Motion schema</span>
     <span class="card-sub">JSON Schema for human poses and robot joint trajectories.</span>
   </a>
-  <a class="card" href="examples/motions/human_arms.ohis.json">
+  <a class="card" href="spec/ohis-0.1.0.html#appendix-b-example-files">
     <span class="card-title">Examples</span>
     <span class="card-sub">A synthetic 12-joint robot, a T-pose, a short human motion, a robot trajectory and a conformance report.</span>
   </a>
@@ -93,7 +94,7 @@ OHIS conformance is self-declared. A valid OHIS motion is a **kinematic referenc
 
 ## Ecosystem fit
 
-- **VRM 1.0 / Unity Humanoid** — OHIS-H15 reuses their required humanoid bone names and hierarchy.
+- **VRM 1.0 / Unity Humanoid** — OHIS-H15 uses the required VRM 1.0 humanoid bone names. See [Appendix A](spec/ohis-0.1.0.html#appendix-a-recommended-adapter-mappings-informative) for Unity `HumanBodyBones` mappings.
 - **URDF / MJCF / USD** — remain the mechanical authority; the OHIS profile is the semantic overlay.
 - **SOMA / SOMA Retargeter** — a parametric human model and retargeting stack that can serve as a human-side adapter; OHIS is independent and not endorsed by NVIDIA.
 - **OMG RoIS 2.0** — HRI service messages; complementary to the OHIS motion layer.
@@ -110,6 +111,6 @@ OHIS conformance is self-declared. A valid OHIS motion is a **kinematic referenc
 
 ## Status, limits and citation
 
-OHIS 0.1.0 is a public draft dated 2026-12-16. It may change before a 1.0.0 release. Its schemas, examples, reference validator, mapping tables and bridge test set are in this repository. Contributions and corrections are welcome under Apache-2.0; see `CONTRIBUTING.md` and `GOVERNANCE.md`.
+OHIS 0.1.0 is a public draft dated 2026-12-16. It may change before a 1.0.0 release. Its schemas, examples, reference validator, mapping tables and bridge test set are in this repository. Contributions and corrections are welcome under Apache-2.0. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`GOVERNANCE.md`](GOVERNANCE.md).
 
 **Preferred citation:** OHIS Contributors. *OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)*. 2026-12-16.

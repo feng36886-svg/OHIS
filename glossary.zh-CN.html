@@ -10,8 +10,8 @@
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
   <meta name="theme-color" content="#0f3d5e">
   <meta name="generator" content="OHIS static site builder">
-  
-  
+  <link rel="canonical" href="https://feng36886-svg.github.io/OHIS/glossary.zh-CN.html">
+  <link rel="alternate" hreflang="en" href="https://feng36886-svg.github.io/OHIS/glossary.html"><link rel="alternate" hreflang="zh-CN" href="https://feng36886-svg.github.io/OHIS/glossary.zh-CN.html"><link rel="alternate" hreflang="x-default" href="https://feng36886-svg.github.io/OHIS/glossary.html">
   <link rel="alternate" type="text/markdown" href="GLOSSARY.zh-CN.md">
   <link rel="alternate" type="text/plain" href="llms.txt">
   <link rel="alternate" type="application/json" href="ohis.manifest.json">
@@ -22,7 +22,7 @@
   <meta property="og:site_name" content="OHIS — Open Humanoid Interoperability Standard">
   <meta property="og:title" content="OHIS 术语表 — 开放人形互操作标准">
   <meta property="og:description" content="OHIS 0.1.0 术语表：从 OHIS-CF、OHIS-H15 到桥、机器人档案、一致性等级和 T-pose。">
-  
+  <meta property="og:url" content="https://feng36886-svg.github.io/OHIS/glossary.zh-CN.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="OHIS 术语表 — 开放人形互操作标准">
   <meta name="twitter:description" content="OHIS 0.1.0 术语表：从 OHIS-CF、OHIS-H15 到桥、机器人档案、一致性等级和 T-pose。">
@@ -52,7 +52,9 @@
       "keywords": "OHIS, OHIS (humanoid motion), Open Humanoid Interoperability Standard, humanoid interoperability, avatar-to-robot, VRM to robot, URDF retargeting, motion retargeting, robot motion format, embodied AI, humanoid robot standard, 3D avatar to robot, 开放人形互操作标准, 开源人形互操作标准, 人形机器人 互操作 标准, 电脑骨骼 机器人 重定向, 骨骼重定向, 具身智能, 动作重定向, 人形机器人 开源 标准",
       "creativeWorkStatus": "Public Draft",
       "isAccessibleForFree": true,
-      "abstract": "OHIS 0.1.0 术语表：从 OHIS-CF、OHIS-H15 到桥、机器人档案、一致性等级和 T-pose。"
+      "abstract": "OHIS 0.1.0 术语表：从 OHIS-CF、OHIS-H15 到桥、机器人档案、一致性等级和 T-pose。",
+      "url": "https://feng36886-svg.github.io/OHIS/glossary.zh-CN.html",
+      "@id": "https://feng36886-svg.github.io/OHIS/glossary.zh-CN.html#article"
     },
     {
       "@type": "DefinedTermSet",
@@ -198,7 +200,7 @@
         {
           "@type": "DefinedTerm",
           "name": "bridge-conformant",
-          "description": "桥接器通过声明的合约级测试集时的自声明一致性等级。"
+          "description": "桥接器实现者针对所声明的档案和合约级测试集作出的一致性自声明。0.1.0 不提供自动化桥接测试器。"
         },
         {
           "@type": "DefinedTerm",
@@ -213,7 +215,7 @@
         {
           "@type": "DefinedTerm",
           "name": "OHIS 参考 T-pose",
-          "description": "所有人类槽旋转都为单位四元数的 T-pose。"
+          "description": "每个人形槽的旋转均为恒等旋转 [0, 0, 0, 1] 的 T-pose。"
         },
         {
           "@type": "DefinedTerm",
@@ -255,13 +257,14 @@
           "name": "Sim-to-real",
           "description": "把策略或动作从仿真迁移到实体机器人。"
         }
-      ]
+      ],
+      "url": "https://feng36886-svg.github.io/OHIS/glossary.zh-CN.html"
     }
   ]
 }</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">跳到正文</a>
   <div class="draft-banner">
     <div class="wrap">OHIS 0.1.0 是公开草案——不是已批准标准，也不是安全标准。</div>
   </div>
@@ -279,13 +282,14 @@
           <a href="ai-guide.zh-CN.html">AI 使用</a>
           <a href="glossary.html" lang="en">English</a>
         
-        <a href="llms.txt">AI index</a>
+        <a href="llms.txt">AI 索引</a>
+        <a href="https://github.com/feng36886-svg/OHIS">参与贡献</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap">
     <h1>OHIS 术语表</h1>
-<p><strong>Open Humanoid Interoperability Standard（OHIS，开放人形互操作标准）0.1.0</strong> 使用的术语。</p>
+<p><strong>Open Humanoid Interoperability Standard（OHIS，开放人形互操作标准）0.1.0</strong> 使用的术语。本表仅供参考，以<a href="spec/ohis-0.1.0.md">英文规范</a>为准。</p>
 <table>
 <thead>
 <tr>
@@ -404,7 +408,7 @@
 </tr>
 <tr>
 <td>bridge-conformant</td>
-<td>桥接器通过声明的合约级测试集时的自声明一致性等级。</td>
+<td>桥接器实现者针对所声明的档案和合约级测试集作出的一致性自声明。0.1.0 不提供自动化桥接测试器。</td>
 </tr>
 <tr>
 <td>dynamic-verified</td>
@@ -416,7 +420,7 @@
 </tr>
 <tr>
 <td>OHIS 参考 T-pose</td>
-<td>所有人类槽旋转都为单位四元数的 T-pose。</td>
+<td>每个人形槽的旋转均为恒等旋转 <code>[0, 0, 0, 1]</code> 的 T-pose。</td>
 </tr>
 <tr>
 <td>Y-up 右手系</td>
@@ -462,7 +466,7 @@
         <a href="ohis.manifest.json">manifest</a>
         <a href="CITATION.cff">citation</a>
         <a href="LICENSE">license</a>
-        
+        <a href="https://github.com/feng36886-svg/OHIS">repository</a>
       </p>
       <p class="fineprint">OHIS is an independent public draft and is not affiliated with or endorsed by ISO, IEC, IEEE, Khronos, the VRM Consortium, NVIDIA, ROS/Open Robotics, Unity, or any robot vendor.</p>
     </div>

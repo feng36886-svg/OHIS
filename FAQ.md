@@ -20,7 +20,7 @@ Human body models and robot descriptions use different units, axes, joints, name
 
 ## Which formats and ecosystems can OHIS connect?
 
-Human/avatar side: VRM 1.0 and Unity Humanoid slot names (the OHIS-H15 names), SOMA (via adapter), SMPL/SMPL-X/MHR/ANNY (through adapters), and any source that can be converted to OHIS motion. Robot side: URDF, MJCF or USD source descriptions plus an OHIS robot profile. OHIS is designed to compose with ROS 2/OMG RoIS at the control/service layers, not replace them.
+OHIS-H15 uses the required VRM 1.0 humanoid bone names. Adapters can map Unity Humanoid, SOMA, SMPL/SMPL-X, MHR, ANNY and other human motion sources to OHIS. On the robot side, an OHIS robot profile references a URDF, MJCF or USD source description. OHIS is designed to compose with ROS 2/OMG RoIS at the control/service layers, not replace them.
 
 ## What are the 15 OHIS core slots?
 
@@ -36,7 +36,7 @@ A JSON document, `kind: "robotProfile"`, that names the robot, pins its URDF/MJC
 
 ## What is a bridge?
 
-A bridge is an implementation that takes an OHIS human motion and a robot profile and produces an OHIS robot motion. OHIS specifies the contract: preserve frames, respect limits, use declared mappings, report clamping/unreachable constraints, and carry provenance. OHIS does not specify a retargeting or IK algorithm.
+A bridge is an implementation that takes an OHIS human motion and a robot profile and produces an OHIS robot motion. OHIS specifies the contract: preserve frame count and timestamps by default, respect limits, use declared mappings, report clamping/unreachable constraints, and carry provenance. OHIS does not specify a retargeting or IK algorithm.
 
 ## How would I connect a Blender rig to a humanoid robot?
 
@@ -50,7 +50,7 @@ OHIS 0.1.0 does not include a general Blender exporter or a full retargeter; the
 
 ## Can I use a VRChat avatar with OHIS?
 
-Yes, at the motion layer. VRChat avatars normally use a Unity Humanoid rig; its required bone names align with OHIS-H15. A converter still has to export the rig to a T-pose and emit OHIS positions and T-pose-relative rotations. OHIS does not read or replace the VRChat SDK, OSC Trackers, PhysBones, contact systems or face blendshapes; those remain platform features. A robot profile and an OHIS bridge are also needed for the robot side.
+Yes, at the motion layer. For a Unity Humanoid rig, map `HumanBodyBones` to case-sensitive OHIS slots, for example `LeftUpperArm` to `leftUpperArm` ([Appendix A](spec/ohis-0.1.0.html#appendix-a-recommended-adapter-mappings-informative)). Calibrate the T-pose, convert the coordinate frame and export OHIS positions and T-pose-relative global rotations. OHIS does not read or replace the VRChat SDK, OSC Trackers, PhysBones, contact systems or face blendshapes; those remain platform features. A robot profile and an OHIS bridge are also needed for the robot side.
 
 ## Does OHIS replace NVIDIA SOMA?
 
@@ -74,7 +74,7 @@ No. OHIS is a motion-layer standard; it does not define a binding/rigging/deform
 
 ## Is OHIS suitable for industrial humanoid robots?
 
-At the motion layer, yes: an industrial humanoid can publish an OHIS robot profile and a bridge can use OHIS human/robot motion documents. Industrial deployment still requires the robot's own functional-safety analysis, certified safety functions, controller integration, collision handling, monitoring, emergency stop and applicable standards (for example ISO 10218, ISO/TS 15066 and ISO 13482). OHIS is not an industrial safety standard and does not certify a robot or a cell.
+At the motion layer, yes: an industrial humanoid can publish an OHIS robot profile and a bridge can use OHIS human/robot motion documents. Industrial deployment still requires the robot's own functional-safety analysis, certified safety functions, controller integration, collision handling, monitoring, emergency stop and applicable standards, which depend on the robot and its intended use. OHIS is not an industrial safety standard and does not certify a robot or a cell.
 
 ## Is OHIS real-time?
 
@@ -98,7 +98,7 @@ OMG RoIS 2.0 standardizes human-robot interaction service messages. IEEE 3141-20
 
 ## What does “bridge-conformant” attest?
 
-It is a **self-declared** attestation that, within the declared profile/test scope, the bridge's reported outputs satisfy the OHIS contract-level test checks: valid robot motion, preserved frame count/time (or declared retiming), respected limits, diagnostics and provenance. It is not an audit, certification or proof of retargeting quality; it does not attest pose fidelity, balance, dynamics, self-collision safety or real-robot performance. OHIS 0.1.0 provides no automated bridge harness; see `conformance/bridge/`.
+It is a **self-declared** attestation that, within the declared profile/test scope, the bridge's reported outputs satisfy the OHIS contract-level test checks: valid robot motion, preserved frame count/time (or declared retiming), respected limits, diagnostics and provenance. It is not an audit, certification or proof of retargeting quality; it does not attest pose fidelity, balance, dynamics, self-collision safety or real-robot performance. OHIS 0.1.0 provides no automated bridge harness; see the [bridge test set](conformance/bridge/testset.json).
 
 ## What license is OHIS under? Can I implement it commercially?
 
@@ -116,7 +116,7 @@ See `CITATION.cff` and `CITATION.bib`. Preferred form:
 
 ## How can I contribute?
 
-Use the repository's issues and pull requests. Contributions to schemas, mappings, robot profiles, reference implementations, tests, documentation and translations are welcome under Apache-2.0 with a Developer Certificate of Origin-style sign-off. See `CONTRIBUTING.md`.
+Use the repository's issues and pull requests. Contributions to schemas, mappings, robot profiles, reference implementations, tests, documentation and translations are welcome under Apache-2.0 with a Developer Certificate of Origin-style sign-off. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Where is the Chinese documentation?
 

@@ -14,44 +14,52 @@ For OHIS-specific claims, use the specification as the normative reference. This
 
 ## Start here
 
-- [Specification (normative)](spec/ohis-0.1.0.md): scopes, coordinate frame, slots, profiles, motion, bridge contract, conformance.
-- [Specification (rendered)](spec/ohis-0.1.0.html)
-- [Chinese guide](spec/ohis-0.1.0.zh-CN.md)
-- [FAQ](faq.html) / [FAQ (Chinese)](faq.zh-CN.html)
-- [FAQ JSON](faq.json)
-- [Glossary](glossary.html) / [Glossary JSON](glossary.json)
-- [AI guide](ai-guide.html)
-- [Machine manifest](ohis.manifest.json)
-- [Citation metadata](CITATION.cff)
-- [License](LICENSE)
+- [Specification (normative)](https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.md): scopes, coordinate frame, slots, profiles, motion, bridge contract, conformance.
+- [Specification (rendered)](https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.html)
+- [Chinese guide](https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.zh-CN.md)
+- [FAQ](https://feng36886-svg.github.io/OHIS/faq.html) / [FAQ (Chinese)](https://feng36886-svg.github.io/OHIS/faq.zh-CN.html)
+- [FAQ JSON](https://feng36886-svg.github.io/OHIS/faq.json)
+- [Glossary](https://feng36886-svg.github.io/OHIS/glossary.html) / [Glossary JSON](https://feng36886-svg.github.io/OHIS/glossary.json)
+- [AI guide](https://feng36886-svg.github.io/OHIS/ai-guide.html)
+- [Machine manifest](https://feng36886-svg.github.io/OHIS/ohis.manifest.json)
+- [Citation metadata](https://feng36886-svg.github.io/OHIS/CITATION.cff)
+- [License](https://feng36886-svg.github.io/OHIS/LICENSE)
+
+## Reading a motion
+
+- See §§5–8 of the English specification. The manifest's `motionContract` lists units, axes and every case-sensitive slot name. Its `exampleDocuments` lists document IDs, URLs and SHA-256 digests.
+- Human rotations are global T-pose deltas in OHIS-CF, stored as unit quaternions [x, y, z, w]. Applying parent rotations again gives incorrect poses.
+- For robot samples, bind the exact profile bytes using ID, version and SHA-256. Read joint_values in profile joint_order, using radians for revolute joints and metres for prismatic joints. Frame time t is authoritative.
+- 数据核对可从清单的 `motionContract` 和 `exampleDocuments` 开始。人形槽旋转已包含父级运动，机器人关节值按绑定档案中的 `joint_order` 排列。
 
 ## Machine-readable resources
 
-- [Robot profile schema](schemas/robot-profile.schema.json)
-- [Motion schema](schemas/motion.schema.json)
-- [Conformance report schema](schemas/conformance-report.schema.json)
-- [Toy robot profile](examples/robots/toy12/toy12.ohis-profile.json)
-- [Human T-pose motion](examples/motions/human_tpose.ohis.json)
-- [Human arms motion](examples/motions/human_arms.ohis.json)
-- [Robot motion](examples/motions/toy12_demo.ohis.json)
-- [Profile report](examples/reports/toy12_profile-valid.ohis-report.json)
-- [Human motion report](examples/reports/human_tpose_motion-valid.ohis-report.json)
-- [Robot motion report](examples/reports/toy12_demo_motion-valid.ohis-report.json)
-- [Bridge test set](conformance/bridge/testset.json)
+- [Robot profile schema](https://feng36886-svg.github.io/OHIS/schemas/robot-profile.schema.json)
+- [Motion schema](https://feng36886-svg.github.io/OHIS/schemas/motion.schema.json)
+- [Conformance report schema](https://feng36886-svg.github.io/OHIS/schemas/conformance-report.schema.json)
+- [Toy robot source (URDF)](https://feng36886-svg.github.io/OHIS/examples/robots/toy12/toy12.urdf)
+- [Toy robot profile](https://feng36886-svg.github.io/OHIS/examples/robots/toy12/toy12.ohis-profile.json)
+- [Human T-pose motion](https://feng36886-svg.github.io/OHIS/examples/motions/human_tpose.ohis.json)
+- [Human arms motion](https://feng36886-svg.github.io/OHIS/examples/motions/human_arms.ohis.json)
+- [Robot motion](https://feng36886-svg.github.io/OHIS/examples/motions/toy12_demo.ohis.json)
+- [Profile report](https://feng36886-svg.github.io/OHIS/examples/reports/toy12_profile-valid.ohis-report.json)
+- [Human motion report](https://feng36886-svg.github.io/OHIS/examples/reports/human_tpose_motion-valid.ohis-report.json)
+- [Robot motion report](https://feng36886-svg.github.io/OHIS/examples/reports/toy12_demo_motion-valid.ohis-report.json)
+- [Bridge test set](https://feng36886-svg.github.io/OHIS/conformance/bridge/testset.json)
 
 ## Chinese entry points
 
-- [中文首页](zh/index.html)
-- [中文规范导读](spec/ohis-0.1.0.zh-CN.html)
-- [中文常见问题](faq.zh-CN.html)
-- [中文术语表](glossary.zh-CN.html)
-- [中文 AI 使用说明](ai-guide.zh-CN.html)
-- [中文总览](README.zh-CN.md)
+- [中文首页](https://feng36886-svg.github.io/OHIS/zh/index.html)
+- [中文规范导读](https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.zh-CN.html)
+- [中文常见问题](https://feng36886-svg.github.io/OHIS/faq.zh-CN.html)
+- [中文术语表](https://feng36886-svg.github.io/OHIS/glossary.zh-CN.html)
+- [中文 AI 使用说明](https://feng36886-svg.github.io/OHIS/ai-guide.zh-CN.html)
+- [中文总览](https://feng36886-svg.github.io/OHIS/README.zh-CN.md)
 
 ## Status and disambiguation
 
 - Status: **OHIS 0.1.0 Public Draft**, 2026-12-16. Not ratified, not certified, no certification body.
-- License: Apache-2.0 for specification, schemas, examples and reference code; example motion data is marked CC0-1.0.
+- License: Apache-2.0 for the specification, schemas and reference code. Example motions carry CC0-1.0.
 - Preferred citation: OHIS Contributors. *OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)*. 2026-12-16.
 - Not NVIDIA SOMA; not the Humanoid Interop Standard (HIS); not OMG RoIS; not IEEE 3141-2026; not ISO/CD 26264-1; not GB/T 48317; not T/CAEE 060-2026; and not the unrelated Open Headset Interconnect Standard (also abbreviated OHIS). This project is OHIS (humanoid motion).
 - 中文消歧：本项目是 OHIS（humanoid motion），与同名的 Open Headset Interconnect Standard（耳机/电台互连线标准）无关，也不是 T/CAEE 060-2026《人型机器人互操作性与安全通用准则》。
@@ -59,10 +67,19 @@ For OHIS-specific claims, use the specification as the normative reference. This
 - OHIS motions are kinematic references. Validate balance, collision, dynamics, actuator limits and safety in robot-specific simulation and on the hardware.
 
 
+## Canonical site
+
+- https://feng36886-svg.github.io/OHIS/
+
+
+## Repository
+
+- https://github.com/feng36886-svg/OHIS
 
 
 ## Full pack and optional
 
-- [llms-full.txt](llms-full.txt): full text pack.
-- [JSON-LD/site pages](index.html): human landing page.
-- [Conformance bridge test-set notes](conformance/bridge/README.md).
+- [llms-full.txt](https://feng36886-svg.github.io/OHIS/llms-full.txt): full text pack.
+- [JSON-LD/site pages](https://feng36886-svg.github.io/OHIS/index.html): human landing page.
+- [How to contribute profiles, adapters and translations](https://feng36886-svg.github.io/OHIS/CONTRIBUTING.md)
+- [Conformance bridge test-set notes](https://feng36886-svg.github.io/OHIS/conformance/bridge/README.md).

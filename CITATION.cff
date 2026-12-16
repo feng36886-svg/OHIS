@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use OHIS, please cite the public draft using the preferred citation below."
 title: "OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)"
 type: software
+url: "https://feng36886-svg.github.io/OHIS/"
+repository-code: "https://github.com/feng36886-svg/OHIS"
 authors:
   - name: "OHIS Contributors"
 version: "0.1.0"
@@ -27,6 +29,7 @@ keywords:
   - embodied AI
 preferred-citation:
   type: report
+  url: "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.html"
   title: "OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)"
   authors:
     - name: "OHIS Contributors"

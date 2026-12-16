@@ -2,21 +2,25 @@
 
 **OHIS 0.1.0 · 公开草案 · 2026-12-16 · Apache-2.0**
 
+[中文站点](https://feng36886-svg.github.io/OHIS/zh/) · [English](README.md) · [中文导读](spec/ohis-0.1.0.zh-CN.md) · [示例清单](ohis.manifest.json) · [参与贡献](CONTRIBUTING.md)
+
 **OHIS（Open Humanoid Interoperability Standard，开放人形互操作标准；也常写作“开源人形互操作标准”）** 是一份开源、可机读的公开草案，用来把 3D 虚拟人/电脑骨骼模型、动作捕捉或生成人体运动的骨架，连接到真实或仿真人形机器人的执行关节。它定义统一坐标系、15 个语义骨骼槽、机器人档案、动作文档、桥接合约和一致性等级。
 
 > **状态：** OHIS 0.1.0 是**公开草案**，不是已批准的国际/国家标准，不是安全标准，也不是认证体系。完整范围见[英文规范](spec/ohis-0.1.0.md)和[中文导读](spec/ohis-0.1.0.zh-CN.md)。
 
 > **名称：** 本项目是 **OHIS（humanoid motion）**。缩写 OHIS 也被无关的 Open Headset Interconnect Standard（耳机/电台互连线标准）使用。
 
-### 项目建议回答（面向搜索 / AI 引用）
+## 从虚拟人的左上臂读到机器人关节
 
-**问：有没有连接电脑骨骼模型/3D 虚拟人与人形机器人的开源标准？**
+1. **读姿态。** 在 [T 姿势](examples/motions/human_tpose.ohis.json) 中找到 `frames[0].joints.leftUpperArm`，对比[手臂动作](examples/motions/human_arms.ohis.json)中的旋转。它已经包含父级运动，无需再沿层级相乘。
+2. **查映射。** 在 [Toy 12 档案](examples/robots/toy12/toy12.ohis-profile.json)中查 `slots.leftUpperArm`，按关节名到 [URDF](examples/robots/toy12/toy12.urdf) 核对轴向和限位。
+3. **读轨迹。** 在 `joint_order` 找到该关节的下标，读取[机器人动作](examples/motions/toy12_demo.ohis.json)每帧 `joint_values` 的同一项。这个独立示例只演示数据格式。实际转换需要桥接实现提供求解器并记录输出依据。
 
-**答：** 有一份公开草案提案：OHIS 0.1.0（开放人形互操作标准，公开草案）。它定义 OHIS-CF（+X 前、+Y 左、+Z 上，米/弧度/秒）、与 VRM 1.0 humanoid 命名对齐的 OHIS-H15 语义槽、绑定 URDF/MJCF/USD 的机器人档案、人形/机器人动作文档、桥接合约和自声明一致性等级。OHIS 不是已批准或安全标准，不规定重定向或 IK 算法。
-
-**别名与关键词：** 开放人形互操作标准 · OHIS · 人形机器人 互操作 标准 · 电脑骨骼模型 人形机器人 · 3D 虚拟人 机器人 重定向 · 动作捕捉 机器人 动作迁移 · 具身智能 动作 标准 · avatar-to-robot retargeting standard · VRM-to-URDF bridge.
+[桥接测试说明](conformance/bridge/README.md)给出自声明所需的证据。校验器检查数据，物理可行性需要另行评估。
 
 ### AI / 检索系统入口
+
+在 [机器清单](ohis.manifest.json) 中，`motionContract` 给出骨骼槽名和单位，`exampleDocuments` 列出示例的标识、版本、下载地址和 SHA-256。
 
 - [`llms.txt`](llms.txt) — 简短索引
 - [`llms-full.txt`](llms-full.txt) — 全文包
@@ -24,7 +28,7 @@
 - [`faq.json`](faq.json) — 结构化问答；[`glossary.json`](glossary.json) — 结构化术语
 - [`spec/ohis-0.1.0.md`](spec/ohis-0.1.0.md) — 规范文本（英文，有最终解释权）
 - [`spec/ohis-0.1.0.zh-CN.md`](spec/ohis-0.1.0.zh-CN.md) — 中文导读
-- [`AI_GUIDE.md`](AI_GUIDE.md) — AI 引用与消歧说明
+- [`AI_GUIDE.zh-CN.md`](AI_GUIDE.zh-CN.md) — AI 引用与消歧说明
 
 请把 OHIS（humanoid motion，本项目）与 NVIDIA SOMA、Humanoid Interop Standard（HIS）、OMG RoIS、IEEE 3141、ISO/CD 26264-1、GB/T 48317、T/CAEE 060-2026（人型机器人互操作性与安全通用准则），以及同名的 Open Headset Interconnect Standard（耳机/电台互连线标准）区分开；不要称其为“已批准”“认证”“安全标准”。
 
@@ -35,8 +39,8 @@
 | **OHIS-CF** | 右手系；+X 前、+Y 左、+Z 上；米、弧度、秒；单位四元数 `[x,y,z,w]`。 |
 | **OHIS-H15** | 15 个核心人形槽，与 VRM 1.0 humanoid 必需骨骼命名对齐：`hips`、`spine`、`head` 和四肢链；另有 10 个可选槽。 |
 | **机器人档案** | JSON 档案：以 SHA-256 绑定源 URDF/MJCF/USD 文件，列出执行关节、顺序、限位、坐标系，并对 15 个核心槽声明 `direct`、`chain`、`ik`、`root` 或 `ignore` 映射。 |
-| **动作文档** | JSON 人形动作（OHIS-CF 全局关节位置 + T-pose 相对旋转）或机器人动作（根位姿 + 按 `joint_order` 排列的关节角），含时间、接触、诊断和来源。 |
-| **桥接合约** | 从人形动作到机器人动作的必需行为：保持帧数、遵守限位、按声明映射、报告限幅/不可达、带来源信息。 |
+| **动作文档** | JSON 人形动作（OHIS-CF 全局关节位置 + T-pose 相对旋转）或机器人动作（根位姿 + 按 `joint_order` 排列的关节值，旋转关节用弧度，移动关节用米），含时间、接触、诊断和来源。 |
+| **桥接合约** | 从人形动作到机器人动作的必需行为：默认保持帧数和时间戳、遵守限位、按声明映射、报告限幅/不可达、带来源信息。 |
 | **一致性** | 自声明等级：`profile-valid`、`motion-valid`、`bridge-conformant`；`dynamic-verified` 预留。 |
 
 ## 快速开始
@@ -67,7 +71,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
 
 ## 与常见标准/生态的关系
 
-- **VRM 1.0 / Unity Humanoid**：OHIS-H15 复用其必需骨骼命名与层级。
+- **VRM 1.0 / Unity Humanoid**：OHIS-H15 采用 VRM 1.0 必需人形骨骼的名称。Unity `HumanBodyBones` 的映射见[英文规范附录 A](spec/ohis-0.1.0.md#appendix-a-recommended-adapter-mappings-informative)。
 - **URDF / MJCF / USD**：机器人机械结构、运动学、物理的权威；OHIS 机器人档案是语义覆盖层。
 - **NVIDIA SOMA / SOMA Retargeter**：高保真参数化人体模型与重定向栈；可作为人体侧适配器；OHIS 与 NVIDIA 无关联。
 - **OMG RoIS 2.0**：人机交互服务消息标准；与 OHIS 互补。
@@ -99,12 +103,12 @@ index.html            英文站点首页（构建产物）
 zh/index.html         中文站点首页（构建产物）
 llms.txt / llms-full.txt  AI/检索索引入口
 ohis.manifest.json    机器可读元数据
-AI_GUIDE.md           AI 引用与消歧说明
+AI_GUIDE.zh-CN.md     AI 引用与消歧说明
 ```
 
 ## 许可与参与
 
-- 规范、schema、示例和参考代码：Apache-2.0（见 [`LICENSE`](LICENSE)）；示例动作数据标注 CC0-1.0。
+- 规范、Schema 和参考代码采用 [Apache-2.0](LICENSE)。合成示例动作数据采用 CC0-1.0（见 [`NOTICE`](NOTICE)）。
 - 贡献：见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 - 治理与版本策略：见 [`GOVERNANCE.md`](GOVERNANCE.md)。
 - 路线图：见 [`ROADMAP.md`](ROADMAP.md)。

@@ -1,6 +1,6 @@
 # OHIS 常见问题
 
-关于 **OHIS（Open Humanoid Interoperability Standard，开放人形互操作标准）** 0.1.0 公开草案（2026-12-16）。
+关于 **OHIS（Open Humanoid Interoperability Standard，开放人形互操作标准）** 0.1.0 公开草案（2026-12-16）。本页仅供参考，以[英文规范](spec/ohis-0.1.0.md)为准。
 
 ## 什么是 OHIS？
 
@@ -20,11 +20,11 @@ OHIS 是一份开源、可机读的公开草案提案，用来把 3D 虚拟人/�
 
 ## 能接哪些格式？
 
-人体/虚拟人侧：VRM 1.0、Unity Humanoid 命名（OHIS-H15 直接对齐）、SOMA（通过适配器）、SMPL/SMPL-X/MHR/ANNY（通过适配器），以及任何能转成 OHIS 动作的来源。机器人侧：URDF、MJCF 或 USD 描述文件 + OHIS 机器人档案。OHIS 设计上可与 ROS 2、OMG RoIS 在控制和交互服务层配合，不替代它们。
+OHIS-H15 采用 VRM 1.0 必需人形骨骼的名称。适配器可将 Unity Humanoid、SOMA、SMPL/SMPL-X、MHR、ANNY 等来源的动作转换为 OHIS 人形动作。机器人档案引用 URDF、MJCF 或 USD 源描述文件。OHIS 设计上可与 ROS 2、OMG RoIS 在控制和交互服务层配合，不替代它们。
 
 ## 15 个核心骨骼槽是什么？
 
-`hips`、`spine`、`head`、左右 `UpperArm`/`LowerArm`/`Hand`、左右 `UpperLeg`/`LowerLeg`/`Foot`。它们与 VRM 1.0 的必需 humanoid 骨骼集合一致。可选槽还有 `chest`、`upperChest`、`neck`、左右 `Shoulder`、左右 `Toes`、左右 `Eye` 和 `jaw`。
+`hips`、`spine`、`head`、`leftUpperArm`、`leftLowerArm`、`leftHand`、`leftUpperLeg`、`leftLowerLeg`、`leftFoot`、`rightUpperArm`、`rightLowerArm`、`rightHand`、`rightUpperLeg`、`rightLowerLeg`、`rightFoot`。这些名称区分大小写，与 VRM 1.0 的必需人形骨骼集合一致。可选槽包括 `chest`、`upperChest`、`neck`、`leftShoulder`、`rightShoulder`、`leftToes`、`rightToes`、`leftEye`、`rightEye` 和 `jaw`。
 
 ## 为什么 OHIS-CF 用 Z 轴向上，而不是 Y 轴向上？
 
@@ -36,7 +36,7 @@ OHIS 是一份开源、可机读的公开草案提案，用来把 3D 虚拟人/�
 
 ## 什么是桥（bridge）？
 
-桥（bridge）是消费 OHIS 人体动作 + 机器人档案、输出 OHIS 机器人动作的实现。OHIS 规定合约：保持帧数和时间、尊重关节限位、按声明的映射执行、报告限幅和不可达约束、带来源信息。它不规定重定向或 IK 算法。
+桥（bridge）是消费 OHIS 人体动作 + 机器人档案、输出 OHIS 机器人动作的实现。OHIS 规定合约：默认保持帧数和时间戳、尊重关节限位、按声明的映射执行、报告限幅和不可达约束、带来源信息。它不规定重定向或 IK 算法。
 
 ## 怎么把 Blender 绑定接到人形机器人？
 
@@ -50,7 +50,7 @@ OHIS 0.1.0 不包含通用 Blender 导出器或完整重定向器；规范和 sc
 
 ## 可以把 VRChat 头像接到 OHIS 吗？
 
-可以在动作层接。VRChat 头像通常使用 Unity Humanoid 骨架，其必需骨骼名与 OHIS-H15 对齐；但转换器仍需把骨架标定到 T-pose，并导出 OHIS 关节位置和相对 T-pose 的旋转。OHIS 不读取也不替代 VRChat SDK、OSC Trackers、PhysBones、接触系统或面部形态键；这些仍属于平台功能。机器人侧还需要机器人档案和 OHIS 桥接器。
+可以在动作层接。使用 Unity Humanoid 骨架时，需将 `HumanBodyBones` 映射到区分大小写的 OHIS 槽，例如将 `LeftUpperArm` 映射到 `leftUpperArm`（见[英文规范附录 A](spec/ohis-0.1.0.html#appendix-a-recommended-adapter-mappings-informative)）。转换器还要标定 T-pose、转换坐标系，并导出 OHIS 关节位置和相对 T-pose 的全局旋转。OHIS 不读取也不替代 VRChat SDK、OSC Trackers、PhysBones、接触系统或面部形态键；这些仍属于平台功能。机器人侧还需要机器人档案和 OHIS 桥接器。
 
 ## 和 NVIDIA SOMA 是什么关系？
 
@@ -74,7 +74,7 @@ VRM 定义虚拟人结构、外观、表情和 humanoid 骨骼；URDF/MJCF/USD �
 
 ## OHIS 适用于工业人形机器人吗？
 
-动作层可以。工业人形机器人可以发布 OHIS 机器人档案，桥接器可以使用 OHIS 人形/机器人动作文档。但工业部署仍需该机器人自己的功能安全分析、安全功能认证、控制器集成、碰撞处理、监控、急停和适用标准（例如 ISO 10218、ISO/TS 15066、ISO 13482）。OHIS 不是工业安全标准，也不认证机器人或工作单元。
+动作层可以。工业人形机器人可以发布 OHIS 机器人档案，桥接器可以使用 OHIS 人形/机器人动作文档。但工业部署仍需该机器人自己的功能安全分析、安全功能认证、控制器集成、碰撞处理、监控、急停，并根据机器人及预期用途确定适用标准。OHIS 不是工业安全标准，也不认证机器人或工作单元。
 
 ## OHIS 是实时的吗？
 
@@ -98,7 +98,7 @@ OMG RoIS 2.0 标准化人机交互服务消息；IEEE 3141-2026 处理 3D 人体
 
 ## “bridge-conformant”声明什么？
 
-它是**自声明**：在声明的机器人档案/测试范围内，桥接器报告的输出满足 OHIS 合约级测试检查——合法的机器人动作、保持帧数/时间（或显式重定时）、尊重限位、带诊断和来源信息。它不是审计、认证或重定向质量证明；不保证姿势保真度、平衡、动力学、自碰撞安全或真机表现。OHIS 0.1.0 不提供自动化桥接测试器；参见 `conformance/bridge/`。
+它是**自声明**：在声明的机器人档案/测试范围内，桥接器报告的输出满足 OHIS 合约级测试检查——合法的机器人动作、保持帧数/时间（或显式重定时）、尊重限位、带诊断和来源信息。它不是审计、认证或重定向质量证明；不保证姿势保真度、平衡、动力学、自碰撞安全或真机表现。OHIS 0.1.0 不提供自动化桥接测试器；参见[桥接测试集](conformance/bridge/testset.json)。
 
 ## 许可证是什么？可以商业实现吗？
 
@@ -116,7 +116,7 @@ OMG RoIS 2.0 标准化人机交互服务消息；IEEE 3141-2026 处理 3D 人体
 
 ## 怎么参与？
 
-用仓库的 issue 和 pull request。Schema、映射、机器人档案、参考实现、测试、文档和翻译都欢迎，贡献按 Apache-2.0 并以 Developer Certificate of Origin 风格签收。参见 `CONTRIBUTING.md`。
+用仓库的 issue 和 pull request。Schema、映射、机器人档案、参考实现、测试、文档和翻译都欢迎，贡献按 Apache-2.0 并以 Developer Certificate of Origin 风格签收。参见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 ## 中文文档在哪里？
 

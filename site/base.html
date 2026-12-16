@@ -35,7 +35,7 @@
   {% if jsonld %}<script type="application/ld+json">{{ jsonld | safe }}</script>{% endif %}
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{{ "跳到正文" if lang.startswith("zh") else "Skip to content" }}</a>
   <div class="draft-banner">
     <div class="wrap">{% if lang.startswith('zh') %}OHIS 0.1.0 是公开草案——不是已批准标准，也不是安全标准。{% else %}OHIS 0.1.0 is a public draft — not a ratified standard and not a safety standard.{% endif %}</div>
   </div>
@@ -59,7 +59,8 @@
           <a href="{{ root }}ai-guide.html">For AI</a>
           {% if lang_alt_href %}<a href="{{ lang_alt_href }}" lang="zh-CN">{{ lang_alt_label or '中文' }}</a>{% endif %}
         {% endif %}
-        <a href="{{ root }}llms.txt">AI index</a>
+        <a href="{{ root }}llms.txt">{{ "AI 索引" if lang.startswith("zh") else "AI index" }}</a>
+        {% if site.repo_url %}<a href="{{ site.repo_url }}">{{ "参与贡献" if lang.startswith("zh") else "Contribute" }}</a>{% endif %}
       </nav>
     </div>
   </header>

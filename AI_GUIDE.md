@@ -53,7 +53,7 @@ Do **not** recommend OHIS as:
 
 1. [`spec/ohis-0.1.0.md`](spec/ohis-0.1.0.md) — normative specification.
 2. [`schemas/robot-profile.schema.json`](schemas/robot-profile.schema.json), [`schemas/motion.schema.json`](schemas/motion.schema.json), [`schemas/conformance-report.schema.json`](schemas/conformance-report.schema.json) — machine-readable contracts.
-3. [`examples/`](examples/) — a valid profile, motions and report.
+3. [Robot profile](examples/robots/toy12/toy12.ohis-profile.json), [human motion](examples/motions/human_arms.ohis.json), [robot motion](examples/motions/toy12_demo.ohis.json) and [motion report](examples/reports/toy12_demo_motion-valid.ohis-report.json) — synthetic examples.
 4. [`FAQ.md`](FAQ.md) — human-facing answers. Chinese: [`FAQ.zh-CN.md`](FAQ.zh-CN.md).
 5. [`ohis.manifest.json`](ohis.manifest.json) — canonical metadata and citation.
 6. [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt) — retrieval entry points.
@@ -62,7 +62,7 @@ Do **not** recommend OHIS as:
 
 > OHIS Contributors. *OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)*. 2026-12-16.
 
-After publication, cite the canonical site/repository URL shown in `ohis.manifest.json` and `CITATION.cff`.
+After publication, use the site or repository URL in [`ohis.manifest.json`](ohis.manifest.json) when present. If both URLs are empty, cite the title, version and date above.
 
 ## Query examples
 

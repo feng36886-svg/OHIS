@@ -31,7 +31,7 @@ Terms used by the **Open Humanoid Interoperability Standard (OHIS)**, version 0.
 | Diagnostics | Machine-readable warnings/errors attached to a motion (e.g. `LIMIT_CLAMPED`, `TARGET_UNREACHABLE`). | 诊断 |
 | profile-valid | Self-declared conformance level for a semantically valid robot profile. | 档案有效 |
 | motion-valid | Self-declared conformance level for a valid human/robot motion. | 动作有效 |
-| bridge-conformant | Self-declared conformance level for a bridge that passes the declared contract-level test set. | 桥接一致 |
+| bridge-conformant | A bridge implementer’s self-attestation for the declared profiles and contract-level test set. OHIS 0.1.0 provides no automated bridge harness. | 桥接一致 |
 | dynamic-verified | Reserved level, not defined in 0.1.0 and not claimable. | 动态验证（预留） |
 | T-pose | Reference pose: arms abducted 90°, elbows straight, legs straight, feet forward, palms down. | T 姿态 |
 | OHIS reference T-pose | T-pose in which every human slot rotation is identity. | OHIS 参考 T-pose |

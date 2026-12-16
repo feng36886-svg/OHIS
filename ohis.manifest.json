@@ -10,8 +10,8 @@
   "date": "2026-12-16",
   "license": "Apache-2.0",
   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
-  "canonicalUrl": null,
-  "repositoryUrl": null,
+  "canonicalUrl": "https://feng36886-svg.github.io/OHIS/",
+  "repositoryUrl": "https://github.com/feng36886-svg/OHIS",
   "preferredCitation": "OHIS Contributors. OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft). 2026-12-16.",
   "oneSentenceDefinition": "A public-draft, open, machine-readable motion-layer standard that connects 3D humanoid skeletons/avatars to the actuated joints of real or simulated humanoid robots.",
   "canonicalAnswer": {
@@ -77,23 +77,23 @@
     "readingOrder": [
       {
         "label": "Specification (normative)",
-        "href": "spec/ohis-0.1.0.md"
+        "href": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.md"
       },
       {
         "label": "AI guide",
-        "href": "ai-guide.html"
+        "href": "https://feng36886-svg.github.io/OHIS/ai-guide.html"
       },
       {
         "label": "FAQ",
-        "href": "faq.html"
+        "href": "https://feng36886-svg.github.io/OHIS/faq.html"
       },
       {
         "label": "Manifest",
-        "href": "ohis.manifest.json"
+        "href": "https://feng36886-svg.github.io/OHIS/ohis.manifest.json"
       },
       {
         "label": "llms.txt",
-        "href": "llms.txt"
+        "href": "https://feng36886-svg.github.io/OHIS/llms.txt"
       }
     ],
     "preferredCitation": "OHIS Contributors. OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft). 2026-12-16.",
@@ -134,48 +134,209 @@
       "different": "These address humanoid robot dataset life cycles and robot requirements; OHIS does not replace them."
     }
   ],
+  "motionContract": {
+    "sections": [
+      "§5",
+      "§6",
+      "§7.3",
+      "§8"
+    ],
+    "coordinateFrame": "OHIS-CF",
+    "handedness": "right",
+    "positiveAxes": {
+      "x": "forward",
+      "y": "anatomical left",
+      "z": "up"
+    },
+    "units": {
+      "length": "m",
+      "angle": "rad",
+      "time": "s"
+    },
+    "quaternion": {
+      "order": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "convention": "Hamilton",
+      "unitTolerance": 1e-06
+    },
+    "human": {
+      "vocabulary": "OHIS-H15",
+      "caseSensitive": true,
+      "requiredSlots": [
+        "hips",
+        "spine",
+        "head",
+        "leftUpperArm",
+        "leftLowerArm",
+        "leftHand",
+        "leftUpperLeg",
+        "leftLowerLeg",
+        "leftFoot",
+        "rightUpperArm",
+        "rightLowerArm",
+        "rightHand",
+        "rightUpperLeg",
+        "rightLowerLeg",
+        "rightFoot"
+      ],
+      "optionalSlots": [
+        "chest",
+        "upperChest",
+        "neck",
+        "leftShoulder",
+        "leftToes",
+        "rightShoulder",
+        "rightToes",
+        "leftEye",
+        "rightEye",
+        "jaw"
+      ],
+      "optionalSlotsConstantAcrossFrames": true,
+      "rotation": "Global orientation delta from the reference T-pose in OHIS-CF"
+    },
+    "robot": {
+      "order": "robot_profile references the profile whose joint_order indexes joint_values",
+      "jointUnits": {
+        "revolute": "rad",
+        "prismatic": "m"
+      },
+      "binding": [
+        "id",
+        "version",
+        "sha256"
+      ]
+    }
+  },
+  "exampleDocuments": [
+    {
+      "kind": "motion",
+      "id": "org.ohis.examples.human.arms",
+      "version": "1.0.0",
+      "license": "CC0-1.0",
+      "representation": "human",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/motions/human_arms.ohis.json",
+      "sha256": "5821b69ba9406ce41421de194e843d7eabfb94ae403007bfabd18b296e9c15af"
+    },
+    {
+      "kind": "motion",
+      "id": "org.ohis.examples.human.tpose",
+      "version": "1.0.0",
+      "license": "CC0-1.0",
+      "representation": "human",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/motions/human_tpose.ohis.json",
+      "sha256": "fe72baf9210f6d8a48d690b1f4d1178f938d2df33036c471463fc983d78ea3e9"
+    },
+    {
+      "kind": "motion",
+      "id": "org.ohis.examples.toy12.demo",
+      "version": "1.0.1",
+      "license": "CC0-1.0",
+      "representation": "robot",
+      "robot_profile": {
+        "id": "org.ohis.examples.toy12",
+        "version": "1.0.1",
+        "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
+      },
+      "href": "https://feng36886-svg.github.io/OHIS/examples/motions/toy12_demo.ohis.json",
+      "sha256": "70ae6a9ae2b5c11676aaf298de2a4d2e09968fa435332e764113b3753b304649"
+    },
+    {
+      "kind": "conformanceReport",
+      "id": "org.ohis.examples.human_tpose.motion-valid",
+      "subject": {
+        "type": "motion",
+        "id": "org.ohis.examples.human.tpose",
+        "version": "1.0.0",
+        "sha256": "fe72baf9210f6d8a48d690b1f4d1178f938d2df33036c471463fc983d78ea3e9"
+      },
+      "level": "motion-valid",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/reports/human_tpose_motion-valid.ohis-report.json",
+      "sha256": "8e2a5b1a013d162810ee00925de4ed0635483842339b233e681c1a17e19eb0dd"
+    },
+    {
+      "kind": "conformanceReport",
+      "id": "org.ohis.examples.toy12.demo.motion-valid",
+      "subject": {
+        "type": "motion",
+        "id": "org.ohis.examples.toy12.demo",
+        "version": "1.0.1",
+        "sha256": "70ae6a9ae2b5c11676aaf298de2a4d2e09968fa435332e764113b3753b304649"
+      },
+      "level": "motion-valid",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/reports/toy12_demo_motion-valid.ohis-report.json",
+      "sha256": "d98cc55f5dda23917ad9b92664c46dc25537a37b3e2e076e78a9bbb0ba7fdb09"
+    },
+    {
+      "kind": "conformanceReport",
+      "id": "org.ohis.examples.toy12.profile-valid",
+      "subject": {
+        "type": "robotProfile",
+        "id": "org.ohis.examples.toy12",
+        "version": "1.0.1",
+        "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
+      },
+      "level": "profile-valid",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/reports/toy12_profile-valid.ohis-report.json",
+      "sha256": "fb59981fb10dd7070e1797ef02696fc3c4379a9a2d2ad2be7ae412487a83bce5"
+    },
+    {
+      "kind": "robotProfile",
+      "id": "org.ohis.examples.toy12",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/robots/toy12/toy12.ohis-profile.json",
+      "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
+    }
+  ],
   "resources": {
     "specification": {
-      "markdown": "spec/ohis-0.1.0.md",
-      "html": "spec/ohis-0.1.0.html"
+      "markdown": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.md",
+      "html": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.html"
     },
     "specificationZh": {
-      "markdown": "spec/ohis-0.1.0.zh-CN.md",
-      "html": "spec/ohis-0.1.0.zh-CN.html"
+      "markdown": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.zh-CN.md",
+      "html": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.zh-CN.html"
     },
     "schemas": {
-      "robotProfile": "schemas/robot-profile.schema.json",
-      "motion": "schemas/motion.schema.json",
-      "conformanceReport": "schemas/conformance-report.schema.json"
+      "robotProfile": "https://feng36886-svg.github.io/OHIS/schemas/robot-profile.schema.json",
+      "motion": "https://feng36886-svg.github.io/OHIS/schemas/motion.schema.json",
+      "conformanceReport": "https://feng36886-svg.github.io/OHIS/schemas/conformance-report.schema.json"
     },
     "examples": {
-      "robotProfile": "examples/robots/toy12/toy12.ohis-profile.json",
-      "humanTpose": "examples/motions/human_tpose.ohis.json",
-      "humanMotion": "examples/motions/human_arms.ohis.json",
-      "robotMotion": "examples/motions/toy12_demo.ohis.json",
-      "profileReport": "examples/reports/toy12_profile-valid.ohis-report.json",
-      "humanMotionReport": "examples/reports/human_tpose_motion-valid.ohis-report.json",
-      "robotMotionReport": "examples/reports/toy12_demo_motion-valid.ohis-report.json"
+      "robotProfile": "https://feng36886-svg.github.io/OHIS/examples/robots/toy12/toy12.ohis-profile.json",
+      "robotSource": "https://feng36886-svg.github.io/OHIS/examples/robots/toy12/toy12.urdf",
+      "humanTpose": "https://feng36886-svg.github.io/OHIS/examples/motions/human_tpose.ohis.json",
+      "humanMotion": "https://feng36886-svg.github.io/OHIS/examples/motions/human_arms.ohis.json",
+      "robotMotion": "https://feng36886-svg.github.io/OHIS/examples/motions/toy12_demo.ohis.json",
+      "profileReport": "https://feng36886-svg.github.io/OHIS/examples/reports/toy12_profile-valid.ohis-report.json",
+      "humanMotionReport": "https://feng36886-svg.github.io/OHIS/examples/reports/human_tpose_motion-valid.ohis-report.json",
+      "robotMotionReport": "https://feng36886-svg.github.io/OHIS/examples/reports/toy12_demo_motion-valid.ohis-report.json"
     },
     "faq": {
-      "en": "FAQ.md",
-      "zh-CN": "FAQ.zh-CN.md"
+      "en": "https://feng36886-svg.github.io/OHIS/FAQ.md",
+      "zh-CN": "https://feng36886-svg.github.io/OHIS/FAQ.zh-CN.md"
     },
-    "faqJson": "faq.json",
+    "faqJson": "https://feng36886-svg.github.io/OHIS/faq.json",
     "glossary": {
-      "en": "GLOSSARY.md",
-      "zh-CN": "GLOSSARY.zh-CN.md"
+      "en": "https://feng36886-svg.github.io/OHIS/GLOSSARY.md",
+      "zh-CN": "https://feng36886-svg.github.io/OHIS/GLOSSARY.zh-CN.md"
     },
-    "glossaryJson": "glossary.json",
+    "glossaryJson": "https://feng36886-svg.github.io/OHIS/glossary.json",
     "aiGuide": {
-      "en": "AI_GUIDE.md",
-      "zh-CN": "AI_GUIDE.zh-CN.md"
+      "en": "https://feng36886-svg.github.io/OHIS/AI_GUIDE.md",
+      "zh-CN": "https://feng36886-svg.github.io/OHIS/AI_GUIDE.zh-CN.md"
     },
-    "llms": "llms.txt",
-    "llmsFull": "llms-full.txt",
-    "bridgeTestSet": "conformance/bridge/testset.json",
-    "citation": "CITATION.cff",
-    "license": "LICENSE"
+    "llms": "https://feng36886-svg.github.io/OHIS/llms.txt",
+    "llmsFull": "https://feng36886-svg.github.io/OHIS/llms-full.txt",
+    "bridgeTestSet": "https://feng36886-svg.github.io/OHIS/conformance/bridge/testset.json",
+    "bridgeInstructions": "https://feng36886-svg.github.io/OHIS/conformance/bridge/README.md",
+    "contributing": "https://feng36886-svg.github.io/OHIS/CONTRIBUTING.md",
+    "citation": "https://feng36886-svg.github.io/OHIS/CITATION.cff",
+    "license": "https://feng36886-svg.github.io/OHIS/LICENSE"
   },
   "conformanceLevels": {
     "profile-valid": "Robot profile passes schema and semantic checks.",
@@ -225,16 +386,16 @@
     },
     {
       "name": "T/CAEE 060-2026 人型机器人互操作性与安全通用准则",
-      "url": "https://www.spc.org.cn/online/b47d2197ad8b4c4ec03c64dd69dc2bcf.html"
+      "url": "https://www.ttbz.org.cn/standardDetail/97d5dfe73aa7424b96af6492e346ae66.html"
     },
     {
       "name": "ISO/IEC 19774 H-Anim",
-      "url": "https://www.web3d.org/blog/hanim-gltf-and-vrm-comparison"
+      "url": "https://www.iso.org/standard/64788.html"
     },
     {
       "name": "Humanoid Interop Standard (HIS)",
       "url": "https://humanoidmetric.com/standard"
     }
   ],
-  "changeLog": "CHANGELOG.md"
+  "changeLog": "https://feng36886-svg.github.io/OHIS/CHANGELOG.md"
 }

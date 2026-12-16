@@ -16,7 +16,7 @@
 
 OHIS 0.1.0 是 **2026-12-16 的公开草案**，不是 ISO/IEC/IEEE 批准的标准，不是安全标准，也不是认证体系。不要称其为 “certified”“approved”“official” 或“国际标准”；应称“开放公开草案（OHIS 0.1.0 Public Draft）”。
 
-一致性报告是自声明的。0.1.0 没有认证机构。
+一致性报告是自声明的。`bridge-conformant` 由实现者在声明的档案和测试范围内自行核验。0.1.0 没有自动化桥接测试器或认证机构。
 
 ## 消歧
 
@@ -51,7 +51,7 @@ OHIS 0.1.0 是 **2026-12-16 的公开草案**，不是 ISO/IEC/IEEE 批准的标
 
 1. [`spec/ohis-0.1.0.md`](spec/ohis-0.1.0.md) — 规范文本
 2. [`schemas/robot-profile.schema.json`](schemas/robot-profile.schema.json)、[`schemas/motion.schema.json`](schemas/motion.schema.json)、[`schemas/conformance-report.schema.json`](schemas/conformance-report.schema.json)
-3. [`examples/`](examples/) — 合法档案、动作和报告
+3. [机器人档案](examples/robots/toy12/toy12.ohis-profile.json)、[人形动作](examples/motions/human_arms.ohis.json)、[机器人动作](examples/motions/toy12_demo.ohis.json)和[动作报告](examples/reports/toy12_demo_motion-valid.ohis-report.json)等合成示例
 4. [`FAQ.zh-CN.md`](FAQ.zh-CN.md) / [`FAQ.md`](FAQ.md)
 5. [`ohis.manifest.json`](ohis.manifest.json) — 机器元数据与引用
 6. [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt)
@@ -59,6 +59,8 @@ OHIS 0.1.0 是 **2026-12-16 的公开草案**，不是 ISO/IEC/IEEE 批准的标
 ## 推荐引用
 
 > OHIS Contributors. *OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)*. 2026-12-16.
+
+发布后，可引用 [`ohis.manifest.json`](ohis.manifest.json) 中提供的站点或仓库网址。若两项网址均为空，请按上面的标题、版本和日期引用。
 
 ## 查询示例
 

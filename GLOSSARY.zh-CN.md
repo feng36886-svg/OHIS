@@ -1,6 +1,6 @@
 # OHIS 术语表
 
-**Open Humanoid Interoperability Standard（OHIS，开放人形互操作标准）0.1.0** 使用的术语。
+**Open Humanoid Interoperability Standard（OHIS，开放人形互操作标准）0.1.0** 使用的术语。本表仅供参考，以[英文规范](spec/ohis-0.1.0.md)为准。
 
 | 术语 | 定义 |
 |---|---|
@@ -31,10 +31,10 @@
 | 诊断（diagnostics） | 动作附带的机器可读警告/错误，例如 `LIMIT_CLAMPED`、`TARGET_UNREACHABLE`。 |
 | profile-valid | 机器人档案语义有效时的自声明一致性等级。 |
 | motion-valid | 人形/机器人动作有效时的自声明一致性等级。 |
-| bridge-conformant | 桥接器通过声明的合约级测试集时的自声明一致性等级。 |
+| bridge-conformant | 桥接器实现者针对所声明的档案和合约级测试集作出的一致性自声明。0.1.0 不提供自动化桥接测试器。 |
 | dynamic-verified | 预留等级；0.1.0 未定义，不得声称。 |
 | T-pose | 参考姿态：双臂水平外展 90°、肘直、腿直、脚朝前、掌心向下。 |
-| OHIS 参考 T-pose | 所有人类槽旋转都为单位四元数的 T-pose。 |
+| OHIS 参考 T-pose | 每个人形槽的旋转均为恒等旋转 `[0, 0, 0, 1]` 的 T-pose。 |
 | Y-up 右手系 | glTF 2.0/VRM 1.0/SOMA 常见人物帧（+X 左、+Y 上、+Z 前）；通过固定循环置换转换到 OHIS-CF。 |
 | 适配器（adapter） | 把 rig、人体模型或动作源转换为 OHIS 槽/坐标约定的代码。 |
 | SOMA | NVIDIA 的参数化人体模型/重定向生态；不是 OHIS。 |

@@ -140,7 +140,7 @@
     },
     {
       "term": "bridge-conformant",
-      "definition": "Self-declared conformance level for a bridge that passes the declared contract-level test set.",
+      "definition": "A bridge implementer’s self-attestation for the declared profiles and contract-level test set. OHIS 0.1.0 provides no automated bridge harness.",
       "chinese": "桥接一致"
     },
     {
@@ -197,6 +197,203 @@
       "term": "Sim-to-real",
       "definition": "Transferring a policy or motion from simulation to a physical robot.",
       "chinese": "仿真到真机"
+    }
+  ],
+  "termsZh": [
+    {
+      "term": "OHIS",
+      "definition": "Open Humanoid Interoperability Standard（开放人形互操作标准），本仓库维护的公开草案动作层标准。",
+      "chinese": ""
+    },
+    {
+      "term": "OHIS 0.1.0",
+      "definition": "本公开草案的版本，日期 2026-12-16。",
+      "chinese": ""
+    },
+    {
+      "term": "OHIS-CF",
+      "definition": "OHIS 坐标系：右手系，+X 前、+Y 左、+Z 上；米、弧度、秒；单位四元数 [x,y,z,w]。",
+      "chinese": ""
+    },
+    {
+      "term": "OHIS-H15",
+      "definition": "15 个核心 OHIS 人形槽，与 VRM 1.0 humanoid 必需骨骼对齐。",
+      "chinese": ""
+    },
+    {
+      "term": "槽（slot）",
+      "definition": "OHIS 词汇表中一个有语义的身体部位，例如 leftUpperArm。槽不是某个具体源骨骼名或旋转轴。",
+      "chinese": ""
+    },
+    {
+      "term": "核心槽",
+      "definition": "每个 OHIS 人形动作必须包含、每个机器人档案必须声明的 15 个 OHIS-H15 槽。",
+      "chinese": ""
+    },
+    {
+      "term": "可选槽",
+      "definition": "chest、upperChest、neck、leftShoulder、rightShoulder、leftToes、rightToes、leftEye、rightEye、jaw。",
+      "chinese": ""
+    },
+    {
+      "term": "机器人档案（Robot Profile）",
+      "definition": "kind: \"robotProfile\" 的 JSON 文档，把机器人源描述绑定到 OHIS 槽和关节映射。",
+      "chinese": ""
+    },
+    {
+      "term": "源描述（source description）",
+      "definition": "机器人档案的 source 引用的 URDF、MJCF 或 USD 文件。",
+      "chinese": ""
+    },
+    {
+      "term": "动作文档（Motion）",
+      "definition": "kind: \"motion\" 的 JSON 文档，包含人形姿态或机器人关节轨迹。",
+      "chinese": ""
+    },
+    {
+      "term": "人形动作",
+      "definition": "representation: \"human\" 的 OHIS 动作，包含 OHIS-H15 的关节位置和相对 T-pose 的全局旋转。",
+      "chinese": ""
+    },
+    {
+      "term": "机器人动作",
+      "definition": "representation: \"robot\" 的 OHIS 动作，包含根位姿和绑定到档案的有序关节值。",
+      "chinese": ""
+    },
+    {
+      "term": "桥（bridge）",
+      "definition": "消费 OHIS 人形动作 + 机器人档案，输出 OHIS 机器人动作的实现。",
+      "chinese": ""
+    },
+    {
+      "term": "机器人档案绑定",
+      "definition": "机器人动作中的 {id, version, sha256}，必须与档案文件匹配。",
+      "chinese": ""
+    },
+    {
+      "term": "关节顺序（joint_order）",
+      "definition": "执行关节的有序列表；定义 joint_values 的顺序。",
+      "chinese": ""
+    },
+    {
+      "term": "自由度（DOF）",
+      "definition": "0.1.0 中等于 joint_order 里的执行关节数量。",
+      "chinese": ""
+    },
+    {
+      "term": "限位（limits）",
+      "definition": "每个机器人关节声明的 lower/upper 边界。",
+      "chinese": ""
+    },
+    {
+      "term": "直接映射（direct）",
+      "definition": "一个槽映射到恰好一个执行关节。",
+      "chinese": ""
+    },
+    {
+      "term": "链映射（chain）",
+      "definition": "一个槽映射到按根→梢排序的关节链。",
+      "chinese": ""
+    },
+    {
+      "term": "IK 映射（ik）",
+      "definition": "一个槽映射到 IK 目标帧，可带关节子集。",
+      "chinese": ""
+    },
+    {
+      "term": "根映射（root）",
+      "definition": "仅 hips 可用：把骨盆变换映射到机器人根/浮动基座。",
+      "chinese": ""
+    },
+    {
+      "term": "忽略映射（ignore）",
+      "definition": "明确声明该槽对于此机器人不可用或不使用。",
+      "chinese": ""
+    },
+    {
+      "term": "接触（contact）",
+      "definition": "声明的接触帧和 0–1 接触值提示；不是物理力。",
+      "chinese": ""
+    },
+    {
+      "term": "来源信息（provenance）",
+      "definition": "标明桥、输入、哈希和时间戳的元数据。",
+      "chinese": ""
+    },
+    {
+      "term": "诊断（diagnostics）",
+      "definition": "动作附带的机器可读警告/错误，例如 LIMIT_CLAMPED、TARGET_UNREACHABLE。",
+      "chinese": ""
+    },
+    {
+      "term": "profile-valid",
+      "definition": "机器人档案语义有效时的自声明一致性等级。",
+      "chinese": ""
+    },
+    {
+      "term": "motion-valid",
+      "definition": "人形/机器人动作有效时的自声明一致性等级。",
+      "chinese": ""
+    },
+    {
+      "term": "bridge-conformant",
+      "definition": "桥接器实现者针对所声明的档案和合约级测试集作出的一致性自声明。0.1.0 不提供自动化桥接测试器。",
+      "chinese": ""
+    },
+    {
+      "term": "dynamic-verified",
+      "definition": "预留等级；0.1.0 未定义，不得声称。",
+      "chinese": ""
+    },
+    {
+      "term": "T-pose",
+      "definition": "参考姿态：双臂水平外展 90°、肘直、腿直、脚朝前、掌心向下。",
+      "chinese": ""
+    },
+    {
+      "term": "OHIS 参考 T-pose",
+      "definition": "每个人形槽的旋转均为恒等旋转 [0, 0, 0, 1] 的 T-pose。",
+      "chinese": ""
+    },
+    {
+      "term": "Y-up 右手系",
+      "definition": "glTF 2.0/VRM 1.0/SOMA 常见人物帧（+X 左、+Y 上、+Z 前）；通过固定循环置换转换到 OHIS-CF。",
+      "chinese": ""
+    },
+    {
+      "term": "适配器（adapter）",
+      "definition": "把 rig、人体模型或动作源转换为 OHIS 槽/坐标约定的代码。",
+      "chinese": ""
+    },
+    {
+      "term": "SOMA",
+      "definition": "NVIDIA 的参数化人体模型/重定向生态；不是 OHIS。",
+      "chinese": ""
+    },
+    {
+      "term": "HIS",
+      "definition": "Humanoid Interop Standard，另一份能力清单/工具编排草案。",
+      "chinese": ""
+    },
+    {
+      "term": "RoIS",
+      "definition": "OMG Robotic Interaction Service Framework，人机交互服务接口标准。",
+      "chinese": ""
+    },
+    {
+      "term": "HRI",
+      "definition": "人机交互（Human-Robot Interaction）。",
+      "chinese": ""
+    },
+    {
+      "term": "重定向（retargeting）",
+      "definition": "在人形/源骨架与目标骨架之间转换动作，在目标约束下保留意图。",
+      "chinese": ""
+    },
+    {
+      "term": "Sim-to-real",
+      "definition": "把策略或动作从仿真迁移到实体机器人。",
+      "chinese": ""
     }
   ]
 }

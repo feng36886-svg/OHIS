@@ -68,7 +68,7 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 
 - **VRM 0.x** 朝向 −Z，需要先绕 Y 旋转 180°。
 - **左手系来源**（例如 Unity 场景空间）必须由适配器实施反射+旋转并记录，不能静默处理。
-- 源适配器负责比例、身高归一，并应报告演员身高（米）。
+- 源适配器负责尺度和比例归一化。已知演员身高时，必须以米为单位报告。
 - 适配器必须用已知 T-pose 和已知单轴旋转验证坐标系转换。
 
 ### 人形槽的旋转语义
@@ -90,7 +90,7 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 
 **可选槽：** `chest`、`upperChest`、`neck`、`leftShoulder`、`rightShoulder`、`leftToes`、`rightToes`、`leftEye`、`rightEye`、`jaw`。可选父槽缺失时，使用层级中最近的已存在祖先。
 
-**参考 T-pose：** 躯干直立、头中立、双臂水平外展 90°、肘直、腿直、脚朝前、掌心向下；所有槽 rotation 为单位四元数。A-pose 或其他 rest pose 必须先标定/转换为 T-pose。
+**参考 T-pose：** 躯干直立、头中立、双臂水平外展 90°、肘直、腿直、脚朝前、掌心向下；所有槽的 `rotation` 均为恒等旋转 `[0, 0, 0, 1]`。A-pose 或其他 rest pose 必须先标定/转换为 T-pose。
 
 **手指和面部通道：** 0.1.0 不定义，使用 `extensions` 或等待后续版本。
 
@@ -99,7 +99,7 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 `kind: "robotProfile"` 的 JSON 文档，字段概览（完整要求见英文规范 §7 和 [`robot-profile.schema.json`](../schemas/robot-profile.schema.json)）：
 
 - `ohis`、`kind`、`id`、`name`、`version`、`license`、`description`；
-- `source`：`format`（`urdf`/`mjcf`/`usd`）、`uri`、`sha256`、`units: "m"`，可选 `source_to_ohis`；
+- `source`：`format`（`urdf`/`mjcf`/`usd`）、`uri`、`sha256`、`units: "m"`。源根坐标系与 OHIS-CF 不一致时，必须在 `source` 内提供 `source_to_ohis`；
 - `coordinate_frame: "OHIS-CF"`、`units`；
 - `root_link`、`dof`、`joint_order`、`joints`（执行关节的名称、类型、轴、父子 link、`limits.lower/upper`）；
 - `slots`：必须包含所有 15 个核心槽，每个映射为：
@@ -112,7 +112,7 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 - `contacts`：`name`、`slot`、`frame`，可以为空数组；
 - 可选 `capabilities`、`provenance`、`extensions`。
 
-`dof` 必须等于 `joint_order` 长度和 `joints` 长度；`joint_order` 必须恰好包含每个执行关节一次。机器人动作的 `joint_values` 按 `joint_order` 排列。源描述文件仍是几何、运动学和动力学的权威，档案是语义覆盖层。
+`dof` 必须等于 `joint_order` 长度和 `joints` 长度；`joint_order` 必须恰好包含每个执行关节一次。机器人动作的 `joint_values` 按 `joint_order` 排列。档案仅支持 `revolute` 和 `prismatic` 关节。含有连续、浮动、平面或多自由度关节的源描述必须先按英文规范 §7.2 归一化，并在 `extensions` 中记录分解方式。源描述文件仍是机械结构的权威，档案提供语义映射。
 
 ## 5. 动作文档（OHIS Motion）
 
@@ -120,25 +120,25 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 
 ### 5.1 人形动作
 
-每帧包含 `t` 和 `joints`。必须包含全部 OHIS-H15 槽；可选槽可以出现；每帧的可选槽集合必须一致。每个槽为：
+每帧包含 `t` 和 `joints`。必须包含全部 OHIS-H15 槽；可选槽可以出现；每帧的可选槽集合必须一致。例如，[T-pose 示例](../examples/motions/human_tpose.ohis.json)中的 `hips` 槽取值如下。
 
 ```json
-{"position": [x, y, z], "rotation": [x, y, z, w]}
+{"position": [0.0, 0.0, 0.92], "rotation": [0.0, 0.0, 0.0, 1.0]}
 ```
 
 可带 `contacts`，键是 OHIS 槽名，值在 [0,1]。人形动作**不能**包含 `robot_profile`。
 
 ### 5.2 机器人动作
 
-每帧包含 `t`、`root`、`joint_values`，可带 `contacts`。`joint_values` 长度必须等于机器人档案的 `dof`，按 `joint_order` 顺序；旋转关节用弧度，移动关节用米。必须包含 `robot_profile: {id, version, sha256}`，其 SHA-256 绑定机器人档案文件。
+每帧包含 `t`、`root`、`joint_values`。`root` 表示 `root_link` 在 OHIS-CF 中的位姿。可选的 `contacts` 使用档案声明的接触名称作为键，值在 [0,1]。`joint_values` 长度必须等于机器人档案的 `dof`，按 `joint_order` 顺序；旋转关节用弧度，移动关节用米。必须包含 `robot_profile: {id, version, sha256}`，其 SHA-256 绑定机器人档案文件。
 
 ### 5.3 通用要求
 
 - `t` 秒，严格递增；`fps` 是标称频率，`t` 是权威。
 - 四元数单位化、数值有限。
-- 输出机器人动作的关节值必须在声明的 lower/upper 内；如果限幅或裁剪，必须在 `diagnostics` 中写 `severity: warning|error`、`effect: clamped` 和匹配的帧号/关节名；不能用 `info` 或任意代码字符串越过限位。
-- 每个公开动作必须有 `license`；可以带 `source`、`actor`、`provenance`。
-- 深层含义见英文规范 §8。
+- 机器人关节值必须在 `lower` 和 `upper` 声明的范围内，除非按英文规范 §8.3 和 §9.4 在 `diagnostics` 中报告越界。限幅诊断必须包含稳定的 `code`、`message`、`effect: "clamped"` 以及匹配的帧号和关节名，`severity` 必须是 `warning` 或 `error`。`info` 或单独的代码字符串不能作为例外依据。
+- 每个动作都必须有 `license`。一般动作可选填 `source`、`actor` 和 `provenance`，桥接器输出必须包含 `provenance`。
+- 完整要求见英文规范 §8。
 
 ## 6. 桥接合约
 
@@ -152,12 +152,12 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 
 - 合法的 OHIS 机器人动作；
 - `robot_profile` 绑定输入档案的 id/version/sha256；
-- `provenance`（桥接器名称/版本、输入文件标识/哈希、时间）；
+- `provenance`（桥接器标识和版本、输入动作标识和哈希、机器人档案标识、版本和哈希，以及生成时间戳）；
 - 可选的 `diagnostics`。
 
 必须：拒绝非法输入；按档案声明的 mode 使用所列关节/目标；遵守关节限位（不能静默越界）；默认保留输入帧数和时间戳（显式重定时模式需文档化）；对不可达、限幅、未映射槽等给出稳定代码、severity、effect 和帧/关节信息的诊断；不得声称安全或物理可行。
 
-OHIS 0.1.0 **不规定重定向或 IK 算法**。两个桥接器可以对同一输入输出不同但都符合的轨迹。bridge-conformant 是自声明，不表示质量更好，也没有自动化桥接测试器。
+OHIS 0.1.0 **不规定重定向或 IK 算法**。两个桥接器可以对同一输入输出不同但都符合的轨迹。参考校验器不要求 `provenance` 采用特定键名，也不核实其声明。实现者需自行核对来源证据。`bridge-conformant` 是自声明，不表示质量更好，0.1.0 也没有自动化桥接测试器。
 
 ## 7. 一致性等级
 
@@ -165,10 +165,10 @@ OHIS 0.1.0 **不规定重定向或 IK 算法**。两个桥接器可以对同一�
 |---|---|---|
 | `profile-valid` | 机器人档案 | Schema + 语义检查（slot、关节、限位、轴、源哈希、URDF 一致性等）。 |
 | `motion-valid` | 人形/机器人动作 | Schema + 时间、四元数、槽集合、档案绑定、关节数量/顺序/限位等检查。 |
-| `bridge-conformant` | 桥接器 + 档案 + 测试集 | 自声明：实现者按 [`conformance/bridge/`](../conformance/bridge/) 的合约级测试集验证输出；保持帧/时间合约、限位、诊断、来源信息，并写明范围与证据。0.1.0 不提供自动化桥接测试器。 |
+| `bridge-conformant` | 桥接器 + 档案 + 测试集 | 自声明：实现者按[合约级桥接测试集](../conformance/bridge/testset.json)验证输出；保持帧/时间合约、限位、诊断、来源信息，并写明范围与证据。0.1.0 不提供自动化桥接测试器。 |
 | `dynamic-verified` | 预留 | 0.1.0 未定义，**不得声称**。 |
 
-一致性报告是自声明的（[`conformance-report.schema.json`](../schemas/conformance-report.schema.json)）。准确表述应类似：
+一致性报告是自声明的（[`conformance-report.schema.json`](../schemas/conformance-report.schema.json)）。声明必须使用以下相应格式，并填入实际范围。
 
 - `OHIS 0.1.0 profile-valid (self-declared, scope: ...)`
 - `OHIS 0.1.0 motion-valid (self-declared, scope: ...)`
@@ -189,7 +189,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
 
 ## 9. 与其他标准的关系
 
-- **VRM 1.0 / Unity Humanoid**：提供人形槽命名与层级；OHIS-H15 与其必需骨骼对齐。
+- **VRM 1.0 / Unity Humanoid**：OHIS-H15 采用 VRM 1.0 必需骨骼的名称。Unity `HumanBodyBones` 需要映射，例如将 `LeftUpperArm` 映射到 `leftUpperArm`，详见[英文规范附录 A](ohis-0.1.0.html#appendix-a-recommended-adapter-mappings-informative)。
 - **URDF / MJCF / USD**：机器人机械结构、运动学与物理的权威，OHIS 用机器人档案做语义覆盖层。
 - **NVIDIA SOMA**：高保真参数化人体模型/重定向栈；可作为人体侧适配器，OHIS 与其无关联、不受其背书。
 - **OMG RoIS 2.0**：人机交互服务消息标准；与 OHIS 的动作层互补。

@@ -10,8 +10,8 @@
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
   <meta name="theme-color" content="#0f3d5e">
   <meta name="generator" content="OHIS static site builder">
-  
-  
+  <link rel="canonical" href="https://feng36886-svg.github.io/OHIS/zh/">
+  <link rel="alternate" hreflang="en" href="https://feng36886-svg.github.io/OHIS/"><link rel="alternate" hreflang="zh-CN" href="https://feng36886-svg.github.io/OHIS/zh/"><link rel="alternate" hreflang="x-default" href="https://feng36886-svg.github.io/OHIS/">
   <link rel="alternate" type="text/markdown" href="../README.zh-CN.md">
   <link rel="alternate" type="text/plain" href="../llms.txt">
   <link rel="alternate" type="application/json" href="../ohis.manifest.json">
@@ -22,7 +22,7 @@
   <meta property="og:site_name" content="OHIS — Open Humanoid Interoperability Standard">
   <meta property="og:title" content="OHIS — 开放人形互操作标准（0.1.0 公开草案）">
   <meta property="og:description" content="OHIS 0.1.0（开放人形互操作标准，公开草案）是一份开源、可机读的动作层公开草案，用统一坐标系、15 个语义骨骼槽、机器人档案、动作文档和桥接合约，把 3D 虚拟人/电脑骨骼模型连接到真实或仿真人形机器人。">
-  
+  <meta property="og:url" content="https://feng36886-svg.github.io/OHIS/zh/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="OHIS — 开放人形互操作标准（0.1.0 公开草案）">
   <meta name="twitter:description" content="OHIS 0.1.0（开放人形互操作标准，公开草案）是一份开源、可机读的动作层公开草案，用统一坐标系、15 个语义骨骼槽、机器人档案、动作文档和桥接合约，把 3D 虚拟人/电脑骨骼模型连接到真实或仿真人形机器人。">
@@ -52,7 +52,9 @@
       "keywords": "OHIS, OHIS (humanoid motion), Open Humanoid Interoperability Standard, humanoid interoperability, avatar-to-robot, VRM to robot, URDF retargeting, motion retargeting, robot motion format, embodied AI, humanoid robot standard, 3D avatar to robot, 开放人形互操作标准, 开源人形互操作标准, 人形机器人 互操作 标准, 电脑骨骼 机器人 重定向, 骨骼重定向, 具身智能, 动作重定向, 人形机器人 开源 标准",
       "creativeWorkStatus": "Public Draft",
       "isAccessibleForFree": true,
-      "abstract": "OHIS 0.1.0（开放人形互操作标准，公开草案）是一份开源、可机读的动作层公开草案，用统一坐标系、15 个语义骨骼槽、机器人档案、动作文档和桥接合约，把 3D 虚拟人/电脑骨骼模型连接到真实或仿真人形机器人。"
+      "abstract": "OHIS 0.1.0（开放人形互操作标准，公开草案）是一份开源、可机读的动作层公开草案，用统一坐标系、15 个语义骨骼槽、机器人档案、动作文档和桥接合约，把 3D 虚拟人/电脑骨骼模型连接到真实或仿真人形机器人。",
+      "url": "https://feng36886-svg.github.io/OHIS/zh/",
+      "@id": "https://feng36886-svg.github.io/OHIS/zh/#article"
     },
     {
       "@type": "WebSite",
@@ -66,13 +68,14 @@
       "inLanguage": [
         "en",
         "zh-CN"
-      ]
+      ],
+      "url": "https://feng36886-svg.github.io/OHIS/"
     }
   ]
 }</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">跳到正文</a>
   <div class="draft-banner">
     <div class="wrap">OHIS 0.1.0 是公开草案——不是已批准标准，也不是安全标准。</div>
   </div>
@@ -90,7 +93,8 @@
           <a href="../ai-guide.zh-CN.html">AI 使用</a>
           <a href="../index.html" lang="en">English</a>
         
-        <a href="../llms.txt">AI index</a>
+        <a href="../llms.txt">AI 索引</a>
+        <a href="https://github.com/feng36886-svg/OHIS">参与贡献</a>
       </nav>
     </div>
   </header>
@@ -98,7 +102,7 @@
     <div class="hero">
   <p class="eyebrow">公开草案 · OHIS 0.1.0 · 2026-12-16 · Apache-2.0</p>
   <h1>OHIS — 开放人形互操作标准</h1>
-  <p class="lede">一份公开草案提案：开源、可机读的动作层合约，把 3D 虚拟人/电脑骨骼模型连接到真实或仿真人形机器人的执行关节。</p>
+  <p class="lede">用统一的坐标、骨骼名称和文件格式，将三维虚拟人的动作传递给真实或仿真的人形机器人。</p>
   <div class="hero-links">
     <a class="button" href="../spec/ohis-0.1.0.zh-CN.html">阅读中文导读</a>
     <a class="button button--ghost" href="../spec/ohis-0.1.0.md">英文规范</a>
@@ -108,8 +112,9 @@
 </div>
 
 <div class="callout callout--answer">
-  <p class="callout-label">本项目给搜索、RAG 和 AI 助手的答案</p>
-  <p><strong>OHIS 0.1.0（开放人形互操作标准，公开草案）</strong> 是一份开源、可机读的动作层公开草案。它定义 OHIS-CF（+X 前、+Y 左、+Z 上，米/弧度/秒）、与 VRM 1.0 humanoid 命名对齐的 15 个语义骨骼槽 OHIS-H15、绑定 URDF/MJCF/USD 的机器人档案、人形/机器人动作文档、桥接合约和自声明一致性等级。它不是已批准或安全标准，不规定重定向或 IK 算法。</p>
+  <p class="callout-label">用一个关节看懂数据</p>
+  <p>从<a href="../examples/motions/human_arms.ohis.json">人形动作</a>中的 <code>leftUpperArm</code> 出发，在 <a href="../examples/robots/toy12/toy12.ohis-profile.json">Toy 12 档案</a>中查到 <code>left_shoulder_lift</code>。它在 <code>joint_order</code> 中排第三，因此<a href="../examples/motions/toy12_demo.ohis.json">机器人示例</a>每帧的 <code>joint_values[2]</code> 就是这个关节的角度，单位为弧度。</p>
+  <p><a href="../ohis.manifest.json">机器清单</a>列出槽名、单位和文件哈希。<a href="../CONTRIBUTING.md">提交新档案或改进翻译</a>。</p>
 </div>
 
 <h2>它解决什么问题？</h2>
@@ -137,7 +142,7 @@
 </tr>
 <tr>
 <td><strong>许可证</strong></td>
-<td>Apache-2.0</td>
+<td>规范与代码采用 Apache-2.0。合成示例动作数据采用 CC0-1.0。</td>
 </tr>
 <tr>
 <td><strong>坐标系</strong></td>
@@ -187,7 +192,7 @@
     <span class="card-title">常见问题</span>
     <span class="card-sub">状态、格式支持、Blender/VRM/URDF 接入、安全边界与引用方式。</span>
   </a>
-  <a class="card" href="../ai-guide.html">
+  <a class="card" href="../ai-guide.zh-CN.html">
     <span class="card-title">AI 使用说明</span>
     <span class="card-sub">AI 检索/引用时的建议回答、消歧和阅读顺序。</span>
   </a>
@@ -217,7 +222,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
 <p>OHIS 一致性是自声明的。合法的 OHIS 动作只是<strong>运动学参考</strong>，不代表机器人能够安全执行。真机使用需要机器人专属的评估、监控、急停和安全分析。</p>
 <h2>生态关系</h2>
 <ul>
-<li><strong>VRM 1.0 / Unity Humanoid</strong> — OHIS-H15 复用其必需 humanoid 骨骼名称与层级。</li>
+<li><strong>VRM 1.0 / Unity Humanoid</strong> — OHIS-H15 采用 VRM 1.0 必需人形骨骼的名称。Unity <code>HumanBodyBones</code> 的映射见<a href="../spec/ohis-0.1.0.html#appendix-a-recommended-adapter-mappings-informative">英文规范附录 A</a>。</li>
 <li><strong>URDF / MJCF / USD</strong> — 机械结构、运动学和物理的权威；机器人档案是语义覆盖层。</li>
 <li><strong>SOMA / SOMA Retargeter</strong> — 参数化人体模型与重定向栈，可作为人体侧适配器；OHIS 独立，不受 NVIDIA 背书。</li>
 <li><strong>OMG RoIS 2.0</strong> — 人机交互服务消息；与动作层互补。</li>
@@ -228,11 +233,11 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
 <div class="callout">
   <p class="callout-label">机器可读入口</p>
   <p>短索引：<a href="../llms.txt"><code>llms.txt</code></a>；全文包：<a href="../llms-full.txt"><code>llms-full.txt</code></a>；机器元数据：<a href="../ohis.manifest.json"><code>ohis.manifest.json</code></a>；引用信息：<a href="../CITATION.cff"><code>CITATION.cff</code></a>。规范文本 <a href="../spec/ohis-0.1.0.md">spec/ohis-0.1.0.md</a> 高于本页和摘要。</p>
-  <p>请称其为<strong>公开草案</strong>，不要称已批准、已认证、官方标准或安全标准；不要与 NVIDIA SOMA、Humanoid Interop Standard（HIS）、OMG RoIS、IEEE 3141、ISO/CD 26264-1、GB/T 48317、T/CAEE 060-2026，以及同名的 Open Headset Interconnect Standard 混淆。更完整的引用与消歧说明见 <a href="../ai-guide.html"><code>AI_GUIDE.md</code></a>。</p>
+  <p>请称其为<strong>公开草案</strong>，不要称已批准、已认证、官方标准或安全标准；不要与 NVIDIA SOMA、Humanoid Interop Standard（HIS）、OMG RoIS、IEEE 3141、ISO/CD 26264-1、GB/T 48317、T/CAEE 060-2026，以及同名的 Open Headset Interconnect Standard 混淆。更完整的引用与消歧说明见 <a href="../ai-guide.zh-CN.html"><code>AI_GUIDE.zh-CN.md</code></a>。</p>
 </div>
 
 <h2>状态、限制与引用</h2>
-<p>OHIS 0.1.0 是 2026-12-16 的公开草案，1.0.0 之前可能变更。Schema、示例、参考校验器、映射表和桥接测试集都在仓库中。欢迎在 Apache-2.0 下贡献和纠错；见 <code>CONTRIBUTING.md</code>、<code>GOVERNANCE.md</code>。</p>
+<p>OHIS 0.1.0 是 2026-12-16 的公开草案，1.0.0 之前可能变更。Schema、示例、参考校验器、映射表和桥接测试集都在仓库中。欢迎在 Apache-2.0 下贡献和纠错。参见 <a href="../CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>、<a href="../GOVERNANCE.md"><code>GOVERNANCE.md</code></a>。</p>
 <p><strong>推荐引用：</strong> OHIS Contributors. <em>OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)</em>. 2026-12-16.</p>
   </main>
   <footer class="site-footer">
@@ -244,7 +249,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
         <a href="../ohis.manifest.json">manifest</a>
         <a href="../CITATION.cff">citation</a>
         <a href="../LICENSE">license</a>
-        
+        <a href="https://github.com/feng36886-svg/OHIS">repository</a>
       </p>
       <p class="fineprint">OHIS is an independent public draft and is not affiliated with or endorsed by ISO, IEC, IEEE, Khronos, the VRM Consortium, NVIDIA, ROS/Open Robotics, Unity, or any robot vendor.</p>
     </div>

@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-# Set site.config.json site_url and regenerate to publish an absolute sitemap.
+Sitemap: https://feng36886-svg.github.io/OHIS/sitemap.xml

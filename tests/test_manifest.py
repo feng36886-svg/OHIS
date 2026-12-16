@@ -1,6 +1,12 @@
+import hashlib
 import json
+import re
 import unittest
 from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from ohis.validate import ALL_SLOTS, CORE_SLOTS, OPTIONAL_SLOTS, load_schema
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -28,21 +34,85 @@ class ManifestTests(unittest.TestCase):
             self.assertIn("answer", answers[lang])
             self.assertIn("OHIS", answers[lang]["answer"])
 
-    def test_recommended_paths_exist(self):
-        for relative in (
-            "spec/ohis-0.1.0.md",
-            "spec/ohis-0.1.0.zh-CN.md",
-            "schemas/robot-profile.schema.json",
-            "schemas/motion.schema.json",
-            "examples/robots/toy12/toy12.ohis-profile.json",
-            "conformance/bridge/testset.json",
-            "llms.txt",
-            "llms-full.txt",
-            "faq.json",
-            "glossary.json",
-            "CITATION.cff",
-        ):
-            self.assertTrue((ROOT / relative).is_file(), relative)
+    def resource_path(self, href):
+        prefix = self.config["site_url"]
+        self.assertTrue(href.startswith(prefix), href)
+        path = (ROOT / href.removeprefix(prefix)).resolve()
+        self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), href)
+        return path
+
+    def test_indexed_resources_exist(self):
+        def check(value):
+            if isinstance(value, dict):
+                for nested in value.values():
+                    check(nested)
+            else:
+                self.resource_path(value)
+
+        check(self.manifest["resources"])
+        for item in self.manifest["forAIAssistants"]["readingOrder"]:
+            self.resource_path(item["href"])
+        self.resource_path(self.manifest["changeLog"])
+        index = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        for href in re.findall(r"\]\(([^)]+)\)", index):
+            self.resource_path(href)
+
+    def test_motion_contract_matches_schemas_and_validator(self):
+        for name in ("motion", "robot-profile", "conformance-report"):
+            schema = load_schema(name)
+            Draft202012Validator.check_schema(schema)
+            self.assertEqual(schema["properties"]["ohis"]["const"], self.config["version"])
+        contract = self.manifest["motionContract"]
+        human = contract["human"]
+        self.assertEqual(len(CORE_SLOTS), 15)
+        self.assertCountEqual(human["requiredSlots"], CORE_SLOTS)
+        self.assertCountEqual(human["optionalSlots"], OPTIONAL_SLOTS)
+        self.assertEqual(contract["quaternion"]["order"], list("xyzw"))
+        for name in ("motion", "robot-profile"):
+            schema = load_schema(name)
+            defs = schema["$defs"]
+            self.assertEqual(contract["coordinateFrame"], schema["properties"]["coordinate_frame"]["const"])
+            units = {k: v["const"] for k, v in defs["units"]["properties"].items()}
+            self.assertEqual(contract["units"], units)
+            if name == "motion":
+                slots = defs["humanFrame"]["properties"]["joints"]
+                contacts = defs["slotName"]
+            else:
+                slots = defs["slots"]
+                contacts = defs["contact"]["properties"]["slot"]
+            self.assertCountEqual(slots["required"], CORE_SLOTS)
+            self.assertCountEqual(slots["propertyNames"]["enum"], ALL_SLOTS)
+            self.assertCountEqual(contacts["enum"], ALL_SLOTS)
+
+    def test_indexed_examples_match_exact_bytes(self):
+        paths = []
+        for entry in self.manifest["exampleDocuments"]:
+            path = self.resource_path(entry["href"])
+            paths.append(path)
+            raw = path.read_bytes()
+            self.assertEqual(entry["sha256"], hashlib.sha256(raw).hexdigest())
+            doc = json.loads(raw)
+            for key in ("kind", "id", "version", "license", "representation", "subject", "robot_profile"):
+                if key in doc:
+                    self.assertEqual(entry[key], doc[key])
+        expected = [p for p in (ROOT / "examples").rglob("*.json")
+                    if p.name.endswith((".ohis.json", ".ohis-profile.json", ".ohis-report.json"))]
+        self.assertCountEqual(paths, expected)
+
+    def test_full_pack_separates_header_and_preserves_source(self):
+        pack = (ROOT / "llms-full.txt").read_text(encoding="utf-8")
+        header, *sections = pack.split("\n\n---\n\n# SOURCE: ")
+        self.assertIn("(Full Text Pack)\n\n> ", header)
+        self.assertEqual(self.manifest["canonicalUrl"], self.config["site_url"] or None)
+        if self.config["site_url"]:
+            self.assertIn("\n> Canonical site: " + self.config["site_url"], header)
+        embedded = dict(section.split("\n\n", 1) for section in sections)
+        self.assertEqual(len(embedded), len(sections))
+        manifest = embedded.pop("ohis.manifest.json")
+        self.assertEqual(json.loads("\n".join(manifest.splitlines()[1:-1])), self.manifest)
+        self.assertIn("spec/ohis-0.1.0.md", embedded)
+        for path, content in embedded.items():
+            self.assertEqual(content.encode("utf-8"), (ROOT / path).read_bytes(), path)
 
     def test_status_language_does_not_claim_ratification(self):
         for key in ("status",):
@@ -59,6 +129,7 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(glossary["ohis"], self.config["version"])
         self.assertGreater(len(faq["entries"]), 10)
         self.assertGreater(len(glossary["terms"]), 10)
+        self.assertIn("OHIS-CF", {term["term"] for term in glossary["termsZh"]})
         self.assertTrue(any(entry["lang"] == "zh-CN" for entry in faq["entries"]))
         self.assertIn("OHIS-CF", {term["term"] for term in glossary["terms"]})
 

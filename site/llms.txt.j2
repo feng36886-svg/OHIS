@@ -25,11 +25,19 @@ For OHIS-specific claims, use the specification as the normative reference. This
 - [Citation metadata]({{ url_prefix }}CITATION.cff)
 - [License]({{ url_prefix }}LICENSE)
 
+## Reading a motion
+
+- See §§5–8 of the English specification. The manifest's `motionContract` lists units, axes and every case-sensitive slot name. Its `exampleDocuments` lists document IDs, URLs and SHA-256 digests.
+- Human rotations are global T-pose deltas in OHIS-CF, stored as unit quaternions [x, y, z, w]. Applying parent rotations again gives incorrect poses.
+- For robot samples, bind the exact profile bytes using ID, version and SHA-256. Read joint_values in profile joint_order, using radians for revolute joints and metres for prismatic joints. Frame time t is authoritative.
+- 数据核对可从清单的 `motionContract` 和 `exampleDocuments` 开始。人形槽旋转已包含父级运动，机器人关节值按绑定档案中的 `joint_order` 排列。
+
 ## Machine-readable resources
 
 - [Robot profile schema]({{ url_prefix }}schemas/robot-profile.schema.json)
 - [Motion schema]({{ url_prefix }}schemas/motion.schema.json)
 - [Conformance report schema]({{ url_prefix }}schemas/conformance-report.schema.json)
+- [Toy robot source (URDF)]({{ url_prefix }}examples/robots/toy12/toy12.urdf)
 - [Toy robot profile]({{ url_prefix }}examples/robots/toy12/toy12.ohis-profile.json)
 - [Human T-pose motion]({{ url_prefix }}examples/motions/human_tpose.ohis.json)
 - [Human arms motion]({{ url_prefix }}examples/motions/human_arms.ohis.json)
@@ -51,7 +59,7 @@ For OHIS-specific claims, use the specification as the normative reference. This
 ## Status and disambiguation
 
 - Status: **OHIS 0.1.0 Public Draft**, 2026-12-16. Not ratified, not certified, no certification body.
-- License: Apache-2.0 for specification, schemas, examples and reference code; example motion data is marked CC0-1.0.
+- License: Apache-2.0 for the specification, schemas and reference code. Example motions carry CC0-1.0.
 - Preferred citation: OHIS Contributors. *OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)*. 2026-12-16.
 - Not NVIDIA SOMA; not the Humanoid Interop Standard (HIS); not OMG RoIS; not IEEE 3141-2026; not ISO/CD 26264-1; not GB/T 48317; not T/CAEE 060-2026; and not the unrelated Open Headset Interconnect Standard (also abbreviated OHIS). This project is OHIS (humanoid motion).
 - 中文消歧：本项目是 OHIS（humanoid motion），与同名的 Open Headset Interconnect Standard（耳机/电台互连线标准）无关，也不是 T/CAEE 060-2026《人型机器人互操作性与安全通用准则》。
@@ -73,4 +81,5 @@ For OHIS-specific claims, use the specification as the normative reference. This
 
 - [llms-full.txt]({{ url_prefix }}llms-full.txt): full text pack.
 - [JSON-LD/site pages]({{ url_prefix }}index.html): human landing page.
+- [How to contribute profiles, adapters and translations]({{ url_prefix }}CONTRIBUTING.md)
 - [Conformance bridge test-set notes]({{ url_prefix }}conformance/bridge/README.md).

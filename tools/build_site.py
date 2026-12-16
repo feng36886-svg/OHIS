@@ -8,6 +8,7 @@ files are committed so the site can be served by GitHub Pages or any static host
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -398,6 +399,50 @@ def build_jsonld(page: Mapping[str, Any], canonical: str, faq: list[dict[str, st
     ).replace("<", "\\u003c")
 
 
+def motion_contract() -> dict[str, Any]:
+    """Informative quick reference for §§5–8. Keep slot spelling in the schemas."""
+    schema = load_json(ROOT / "schemas/motion.schema.json")
+    defs = schema["$defs"]
+    slots = defs["humanFrame"]["properties"]["joints"]
+    required = slots["required"]
+    return {
+        "sections": ["§5", "§6", "§7.3", "§8"],
+        "coordinateFrame": schema["properties"]["coordinate_frame"]["const"],
+        "handedness": "right",
+        "positiveAxes": {"x": "forward", "y": "anatomical left", "z": "up"},
+        "units": {k: v["const"] for k, v in defs["units"]["properties"].items()},
+        "quaternion": {"order": ["x", "y", "z", "w"], "convention": "Hamilton", "unitTolerance": 1e-6},
+        "human": {
+            "vocabulary": "OHIS-H15",
+            "caseSensitive": True,
+            "requiredSlots": required,
+            "optionalSlots": [key for key in slots["propertyNames"]["enum"] if key not in required],
+            "optionalSlotsConstantAcrossFrames": True,
+            "rotation": "Global orientation delta from the reference T-pose in OHIS-CF",
+        },
+        "robot": {
+            "order": "robot_profile references the profile whose joint_order indexes joint_values",
+            "jointUnits": {"revolute": "rad", "prismatic": "m"},
+            "binding": ["id", "version", "sha256"],
+        },
+    }
+
+
+def example_documents() -> list[dict[str, Any]]:
+    """Index bundled documents by identity and exact bytes for offline consumers."""
+    entries = []
+    for path in sorted((ROOT / "examples").rglob("*.json"), key=Path.as_posix):
+        if not path.name.endswith((".ohis.json", ".ohis-profile.json", ".ohis-report.json")):
+            continue
+        raw = path.read_bytes()
+        doc = json.loads(raw)
+        entry = {key: doc[key] for key in ("kind", "id", "version", "license", "representation",
+                                          "robot_profile", "subject", "level") if key in doc}
+        entry.update(href=url_for(path.relative_to(ROOT).as_posix()), sha256=hashlib.sha256(raw).hexdigest())
+        entries.append(entry)
+    return entries
+
+
 def build_manifest() -> dict[str, Any]:
     def resource(path: str) -> str:
         return url_for(path)
@@ -430,7 +475,7 @@ def build_manifest() -> dict[str, Any]:
         "date": CONFIG["date"],
         "license": CONFIG["license"],
         "licenseUrl": CONFIG["license_url"],
-        "canonicalUrl": SITE_URL.rstrip("/") or None,
+        "canonicalUrl": SITE_URL or None,
         "repositoryUrl": CONFIG.get("repo_url") or None,
         "preferredCitation": (
             "OHIS Contributors. OHIS 0.1.0 — Open Humanoid Interoperability Standard "
@@ -521,6 +566,8 @@ def build_manifest() -> dict[str, Any]:
                 "different": "These address humanoid robot dataset life cycles and robot requirements; OHIS does not replace them.",
             },
         ],
+        "motionContract": motion_contract(),
+        "exampleDocuments": example_documents(),
         "resources": {
             "specification": { "markdown": resource("spec/ohis-0.1.0.md"), "html": resource("spec/ohis-0.1.0.html") },
             "specificationZh": { "markdown": resource("spec/ohis-0.1.0.zh-CN.md"), "html": resource("spec/ohis-0.1.0.zh-CN.html") },
@@ -531,6 +578,7 @@ def build_manifest() -> dict[str, Any]:
             },
             "examples": {
                 "robotProfile": resource("examples/robots/toy12/toy12.ohis-profile.json"),
+                "robotSource": resource("examples/robots/toy12/toy12.urdf"),
                 "humanTpose": resource("examples/motions/human_tpose.ohis.json"),
                 "humanMotion": resource("examples/motions/human_arms.ohis.json"),
                 "robotMotion": resource("examples/motions/toy12_demo.ohis.json"),
@@ -546,6 +594,8 @@ def build_manifest() -> dict[str, Any]:
             "llms": resource("llms.txt"),
             "llmsFull": resource("llms-full.txt"),
             "bridgeTestSet": resource("conformance/bridge/testset.json"),
+            "bridgeInstructions": resource("conformance/bridge/README.md"),
+            "contributing": resource("CONTRIBUTING.md"),
             "citation": resource("CITATION.cff"),
             "license": resource("LICENSE"),
         },
@@ -565,8 +615,8 @@ def build_manifest() -> dict[str, Any]:
             {"name": "IEEE 3141-2026", "url": "https://standards.ieee.org/ieee/3141/10825/"},
             {"name": "ISO/CD 26264-1", "url": "https://www.iso.org/standard/93011.html"},
             {"name": "GB/T 48317.1—2026", "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=32AB881AF970A02B4DE3DFC4984EFD52"},
-            {"name": "T/CAEE 060-2026 人型机器人互操作性与安全通用准则", "url": "https://www.spc.org.cn/online/b47d2197ad8b4c4ec03c64dd69dc2bcf.html"},
-            {"name": "ISO/IEC 19774 H-Anim", "url": "https://www.web3d.org/blog/hanim-gltf-and-vrm-comparison"},
+            {"name": "T/CAEE 060-2026 人型机器人互操作性与安全通用准则", "url": "https://www.ttbz.org.cn/standardDetail/97d5dfe73aa7424b96af6492e346ae66.html"},
+            {"name": "ISO/IEC 19774 H-Anim", "url": "https://www.iso.org/standard/64788.html"},
             {"name": "Humanoid Interop Standard (HIS)", "url": "https://humanoidmetric.com/standard"},
         ],
         "changeLog": resource("CHANGELOG.md"),
@@ -604,14 +654,12 @@ def build_llms_full(manifest: Mapping[str, Any]) -> str:
         ("NOTICE", (ROOT / "NOTICE").read_text(encoding="utf-8")),
     ]
     parts: list[str] = [
-        "# OHIS 0.1.0 — Open Humanoid Interoperability Standard (Full Text Pack)",
-        "",
+        "# OHIS 0.1.0 — Open Humanoid Interoperability Standard (Full Text Pack)\n\n",
         "> This is a retrieval pack generated from the OHIS repository. The English specification is normative. "
         "Status: OHIS 0.1.0 Public Draft, 2026-12-16; not ratified, not certified, not a safety standard.",
     ]
     if SITE_URL:
-        parts.append(f"> Canonical site: {SITE_URL}")
-    parts.append("")
+        parts.append(f"\n> Canonical site: {SITE_URL}")
     for label, text in sections:
         parts.append(f"\n\n---\n\n# SOURCE: {label}\n\n")
         parts.append(text)
@@ -628,6 +676,7 @@ def build_llms_full(manifest: Mapping[str, Any]) -> str:
 def build_llms_txt() -> str:
     template = Environment(
         loader=FileSystemLoader(str(ROOT / "site")),
+        keep_trailing_newline=True,
         autoescape=False,
     ).get_template("llms.txt.j2")
     return template.render(site=CONFIG, url_prefix=SITE_URL)
@@ -701,6 +750,7 @@ def build_sitemap() -> str | None:
 def build_pages() -> tuple[dict[str, str], dict[str, Any]]:
     environment = Environment(
         loader=FileSystemLoader(str(ROOT / "site")),
+        keep_trailing_newline=True,
         autoescape=select_autoescape(["html", "xml"]),
     )
     base_template = environment.get_template("base.html")
@@ -782,6 +832,7 @@ def build_pages() -> tuple[dict[str, str], dict[str, Any]]:
             "kind": "glossary",
             "name": "OHIS Glossary",
             "terms": glossary_terms((ROOT / "GLOSSARY.md").read_text(encoding="utf-8")),
+            "termsZh": glossary_terms_zh((ROOT / "GLOSSARY.zh-CN.md").read_text(encoding="utf-8")),
         },
         ensure_ascii=False,
         indent=2,
@@ -812,8 +863,7 @@ def main(argv: list[str] | None = None) -> int:
             if not path.is_file():
                 stale.append(f"missing {relative}")
                 continue
-            current = path.read_text(encoding="utf-8")
-            if current != content:
+            if path.read_bytes() != content.encode("utf-8"):
                 stale.append(f"out of date {relative}")
         if stale:
             print("Generated files are not up to date:")

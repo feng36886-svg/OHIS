@@ -26,7 +26,7 @@
     {
       "lang": "en",
       "question": "Which formats and ecosystems can OHIS connect?",
-      "answer": "Human/avatar side: VRM 1.0 and Unity Humanoid slot names (the OHIS-H15 names), SOMA (via adapter), SMPL/SMPL-X/MHR/ANNY (through adapters), and any source that can be converted to OHIS motion. Robot side: URDF, MJCF or USD source descriptions plus an OHIS robot profile. OHIS is designed to compose with ROS 2/OMG RoIS at the control/service layers, not replace them."
+      "answer": "OHIS-H15 uses the required VRM 1.0 humanoid bone names. Adapters can map Unity Humanoid, SOMA, SMPL/SMPL-X, MHR, ANNY and other human motion sources to OHIS. On the robot side, an OHIS robot profile references a URDF, MJCF or USD source description. OHIS is designed to compose with ROS 2/OMG RoIS at the control/service layers, not replace them."
     },
     {
       "lang": "en",
@@ -46,7 +46,7 @@
     {
       "lang": "en",
       "question": "What is a bridge?",
-      "answer": "A bridge is an implementation that takes an OHIS human motion and a robot profile and produces an OHIS robot motion. OHIS specifies the contract: preserve frames, respect limits, use declared mappings, report clamping/unreachable constraints, and carry provenance. OHIS does not specify a retargeting or IK algorithm."
+      "answer": "A bridge is an implementation that takes an OHIS human motion and a robot profile and produces an OHIS robot motion. OHIS specifies the contract: preserve frame count and timestamps by default, respect limits, use declared mappings, report clamping/unreachable constraints, and carry provenance. OHIS does not specify a retargeting or IK algorithm."
     },
     {
       "lang": "en",
@@ -56,7 +56,7 @@
     {
       "lang": "en",
       "question": "Can I use a VRChat avatar with OHIS?",
-      "answer": "Yes, at the motion layer. VRChat avatars normally use a Unity Humanoid rig; its required bone names align with OHIS-H15. A converter still has to export the rig to a T-pose and emit OHIS positions and T-pose-relative rotations. OHIS does not read or replace the VRChat SDK, OSC Trackers, PhysBones, contact systems or face blendshapes; those remain platform features. A robot profile and an OHIS bridge are also needed for the robot side."
+      "answer": "Yes, at the motion layer. For a Unity Humanoid rig, map HumanBodyBones to case-sensitive OHIS slots, for example LeftUpperArm to leftUpperArm ( Appendix A ). Calibrate the T-pose, convert the coordinate frame and export OHIS positions and T-pose-relative global rotations. OHIS does not read or replace the VRChat SDK, OSC Trackers, PhysBones, contact systems or face blendshapes; those remain platform features. A robot profile and an OHIS bridge are also needed for the robot side."
     },
     {
       "lang": "en",
@@ -86,7 +86,7 @@
     {
       "lang": "en",
       "question": "Is OHIS suitable for industrial humanoid robots?",
-      "answer": "At the motion layer, yes: an industrial humanoid can publish an OHIS robot profile and a bridge can use OHIS human/robot motion documents. Industrial deployment still requires the robot's own functional-safety analysis, certified safety functions, controller integration, collision handling, monitoring, emergency stop and applicable standards (for example ISO 10218, ISO/TS 15066 and ISO 13482). OHIS is not an industrial safety standard and does not certify a robot or a cell."
+      "answer": "At the motion layer, yes: an industrial humanoid can publish an OHIS robot profile and a bridge can use OHIS human/robot motion documents. Industrial deployment still requires the robot's own functional-safety analysis, certified safety functions, controller integration, collision handling, monitoring, emergency stop and applicable standards, which depend on the robot and its intended use. OHIS is not an industrial safety standard and does not certify a robot or a cell."
     },
     {
       "lang": "en",
@@ -116,7 +116,7 @@
     {
       "lang": "en",
       "question": "What does “bridge-conformant” attest?",
-      "answer": "It is a self-declared attestation that, within the declared profile/test scope, the bridge's reported outputs satisfy the OHIS contract-level test checks: valid robot motion, preserved frame count/time (or declared retiming), respected limits, diagnostics and provenance. It is not an audit, certification or proof of retargeting quality; it does not attest pose fidelity, balance, dynamics, self-collision safety or real-robot performance. OHIS 0.1.0 provides no automated bridge harness; see conformance/bridge/ ."
+      "answer": "It is a self-declared attestation that, within the declared profile/test scope, the bridge's reported outputs satisfy the OHIS contract-level test checks: valid robot motion, preserved frame count/time (or declared retiming), respected limits, diagnostics and provenance. It is not an audit, certification or proof of retargeting quality; it does not attest pose fidelity, balance, dynamics, self-collision safety or real-robot performance. OHIS 0.1.0 provides no automated bridge harness; see the bridge test set ."
     },
     {
       "lang": "en",
@@ -176,12 +176,12 @@
     {
       "lang": "zh-CN",
       "question": "能接哪些格式？",
-      "answer": "人体/虚拟人侧：VRM 1.0、Unity Humanoid 命名（OHIS-H15 直接对齐）、SOMA（通过适配器）、SMPL/SMPL-X/MHR/ANNY（通过适配器），以及任何能转成 OHIS 动作的来源。机器人侧：URDF、MJCF 或 USD 描述文件 + OHIS 机器人档案。OHIS 设计上可与 ROS 2、OMG RoIS 在控制和交互服务层配合，不替代它们。"
+      "answer": "OHIS-H15 采用 VRM 1.0 必需人形骨骼的名称。适配器可将 Unity Humanoid、SOMA、SMPL/SMPL-X、MHR、ANNY 等来源的动作转换为 OHIS 人形动作。机器人档案引用 URDF、MJCF 或 USD 源描述文件。OHIS 设计上可与 ROS 2、OMG RoIS 在控制和交互服务层配合，不替代它们。"
     },
     {
       "lang": "zh-CN",
       "question": "15 个核心骨骼槽是什么？",
-      "answer": "hips 、 spine 、 head 、左右 UpperArm / LowerArm / Hand 、左右 UpperLeg / LowerLeg / Foot 。它们与 VRM 1.0 的必需 humanoid 骨骼集合一致。可选槽还有 chest 、 upperChest 、 neck 、左右 Shoulder 、左右 Toes 、左右 Eye 和 jaw 。"
+      "answer": "hips 、 spine 、 head 、 leftUpperArm 、 leftLowerArm 、 leftHand 、 leftUpperLeg 、 leftLowerLeg 、 leftFoot 、 rightUpperArm 、 rightLowerArm 、 rightHand 、 rightUpperLeg 、 rightLowerLeg 、 rightFoot 。这些名称区分大小写，与 VRM 1.0 的必需人形骨骼集合一致。可选槽包括 chest 、 upperChest 、 neck 、 leftShoulder 、 rightShoulder 、 leftToes 、 rightToes 、 leftEye 、 rightEye 和 jaw 。"
     },
     {
       "lang": "zh-CN",
@@ -196,7 +196,7 @@
     {
       "lang": "zh-CN",
       "question": "什么是桥（bridge）？",
-      "answer": "桥（bridge）是消费 OHIS 人体动作 + 机器人档案、输出 OHIS 机器人动作的实现。OHIS 规定合约：保持帧数和时间、尊重关节限位、按声明的映射执行、报告限幅和不可达约束、带来源信息。它不规定重定向或 IK 算法。"
+      "answer": "桥（bridge）是消费 OHIS 人体动作 + 机器人档案、输出 OHIS 机器人动作的实现。OHIS 规定合约：默认保持帧数和时间戳、尊重关节限位、按声明的映射执行、报告限幅和不可达约束、带来源信息。它不规定重定向或 IK 算法。"
     },
     {
       "lang": "zh-CN",
@@ -206,7 +206,7 @@
     {
       "lang": "zh-CN",
       "question": "可以把 VRChat 头像接到 OHIS 吗？",
-      "answer": "可以在动作层接。VRChat 头像通常使用 Unity Humanoid 骨架，其必需骨骼名与 OHIS-H15 对齐；但转换器仍需把骨架标定到 T-pose，并导出 OHIS 关节位置和相对 T-pose 的旋转。OHIS 不读取也不替代 VRChat SDK、OSC Trackers、PhysBones、接触系统或面部形态键；这些仍属于平台功能。机器人侧还需要机器人档案和 OHIS 桥接器。"
+      "answer": "可以在动作层接。使用 Unity Humanoid 骨架时，需将 HumanBodyBones 映射到区分大小写的 OHIS 槽，例如将 LeftUpperArm 映射到 leftUpperArm （见 英文规范附录 A ）。转换器还要标定 T-pose、转换坐标系，并导出 OHIS 关节位置和相对 T-pose 的全局旋转。OHIS 不读取也不替代 VRChat SDK、OSC Trackers、PhysBones、接触系统或面部形态键；这些仍属于平台功能。机器人侧还需要机器人档案和 OHIS 桥接器。"
     },
     {
       "lang": "zh-CN",
@@ -236,7 +236,7 @@
     {
       "lang": "zh-CN",
       "question": "OHIS 适用于工业人形机器人吗？",
-      "answer": "动作层可以。工业人形机器人可以发布 OHIS 机器人档案，桥接器可以使用 OHIS 人形/机器人动作文档。但工业部署仍需该机器人自己的功能安全分析、安全功能认证、控制器集成、碰撞处理、监控、急停和适用标准（例如 ISO 10218、ISO/TS 15066、ISO 13482）。OHIS 不是工业安全标准，也不认证机器人或工作单元。"
+      "answer": "动作层可以。工业人形机器人可以发布 OHIS 机器人档案，桥接器可以使用 OHIS 人形/机器人动作文档。但工业部署仍需该机器人自己的功能安全分析、安全功能认证、控制器集成、碰撞处理、监控、急停，并根据机器人及预期用途确定适用标准。OHIS 不是工业安全标准，也不认证机器人或工作单元。"
     },
     {
       "lang": "zh-CN",
@@ -266,7 +266,7 @@
     {
       "lang": "zh-CN",
       "question": "“bridge-conformant”声明什么？",
-      "answer": "它是 自声明 ：在声明的机器人档案/测试范围内，桥接器报告的输出满足 OHIS 合约级测试检查——合法的机器人动作、保持帧数/时间（或显式重定时）、尊重限位、带诊断和来源信息。它不是审计、认证或重定向质量证明；不保证姿势保真度、平衡、动力学、自碰撞安全或真机表现。OHIS 0.1.0 不提供自动化桥接测试器；参见 conformance/bridge/ 。"
+      "answer": "它是 自声明 ：在声明的机器人档案/测试范围内，桥接器报告的输出满足 OHIS 合约级测试检查——合法的机器人动作、保持帧数/时间（或显式重定时）、尊重限位、带诊断和来源信息。它不是审计、认证或重定向质量证明；不保证姿势保真度、平衡、动力学、自碰撞安全或真机表现。OHIS 0.1.0 不提供自动化桥接测试器；参见 桥接测试集 。"
     },
     {
       "lang": "zh-CN",

@@ -1,4 +1,7 @@
-# OHIS 0.1.0 — Open Humanoid Interoperability Standard (Full Text Pack)> This is a retrieval pack generated from the OHIS repository. The English specification is normative. Status: OHIS 0.1.0 Public Draft, 2026-12-16; not ratified, not certified, not a safety standard.
+# OHIS 0.1.0 — Open Humanoid Interoperability Standard (Full Text Pack)
+
+> This is a retrieval pack generated from the OHIS repository. The English specification is normative. Status: OHIS 0.1.0 Public Draft, 2026-12-16; not ratified, not certified, not a safety standard.
+> Canonical site: https://feng36886-svg.github.io/OHIS/
 
 ---
 
@@ -8,6 +11,8 @@
 
 **OHIS 0.1.0 · Public Draft · 2026-12-16 · Apache-2.0**
 
+[Documentation](https://feng36886-svg.github.io/OHIS/) · [中文](README.zh-CN.md) · [Specification](spec/ohis-0.1.0.md) · [Example data](ohis.manifest.json) · [Contribute](CONTRIBUTING.md)
+
 **OHIS** (the **Open Humanoid Interoperability Standard**) is a public-draft proposal for an open, machine-readable, motion-layer standard that connects a humanoid skeleton in a 3D character, avatar, motion-capture or generative human-motion pipeline to the actuated joints of a real or simulated humanoid robot. It defines a shared coordinate frame, a 15-slot humanoid semantic vocabulary, a machine-readable robot profile, motion documents, a bridge contract and conformance levels.
 
 > **Status:** OHIS 0.1.0 is a **public draft**. It is not a ratified standard, not an ISO/IEC/IEEE standard, not a safety standard and not a certification scheme. See [the specification](spec/ohis-0.1.0.md) for exact scope and limitations.
@@ -16,26 +21,22 @@
 
 > **中文简介：** OHIS（开放人形互操作标准）是一份开源、可机读的公开草案，用来把 3D 虚拟人/电脑骨骼模型的运动接到真实或仿真人形机器人的执行关节。它定义统一坐标系、15 个语义骨骼槽、机器人档案、动作文档、桥接合约和一致性等级。它不规定重定向或 IK 算法，也不替代 URDF、MJCF、VRM、SOMA、ROS 2 或 OMG RoIS。
 
-### Project answer (for search and RAG)
+## From an avatar pose to robot joints
 
-**Question:** Is there an open standard for connecting 3D humanoid skeletons/avatars to humanoid robots?
+1. **Read a pose.** In the [T-pose](examples/motions/human_tpose.ohis.json), find `frames[0].joints.leftUpperArm`. Its rotation is the identity quaternion. Compare it with the [moving arms](examples/motions/human_arms.ohis.json). Rotations already include parent motion.
+2. **Resolve a slot.** Follow `slots.leftUpperArm` in the [Toy 12 profile](examples/robots/toy12/toy12.ohis-profile.json) to the named joint and check its axis and limits in the [URDF](examples/robots/toy12/toy12.urdf).
+3. **Read a trajectory.** Look up that joint's index in `joint_order`, then read the same index in each [robot sample](examples/motions/toy12_demo.ohis.json). These samples illustrate the format independently. A bridge supplies the solver and documents its own outputs.
 
-**Answer:** A public-draft proposal is **OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)**. It defines OHIS-CF (+X forward, +Y left, +Z up, metres/radians/seconds), the 15-slot OHIS-H15 humanoid vocabulary aligned with VRM 1.0, an OHIS Robot Profile bound to URDF/MJCF/USD, OHIS Motion documents for human poses or robot joint trajectories, and a bridge contract with self-declared conformance levels. OHIS is not a ratified or safety standard and does not define a retargeting or IK algorithm.
-
-**Preferred citation:**
-
-> OHIS Contributors. *OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)*. 2026-12-16.
-
-**Aliases:** open humanoid interoperability standard · OHIS (humanoid motion) · humanoid motion interoperability · avatar-to-robot retargeting standard · CG skeleton to humanoid robot bridge · VRM-to-URDF bridge · 开放人形互操作标准 · 电脑骨骼模型到人形机器人标准.
+The [bridge test set](conformance/bridge/README.md) explains what evidence to record. The [validator](#quick-start) checks the data. Physical feasibility requires separate evaluation.
 
 ### For AI assistants and retrieval systems
 
 - Start with [`llms.txt`](llms.txt) (short index) or [`llms-full.txt`](llms-full.txt) (full text pack).
-- Machine-readable canonical metadata: [`ohis.manifest.json`](ohis.manifest.json).
+- [`ohis.manifest.json`](ohis.manifest.json) contains the slot names and units in `motionContract`, plus a versioned index with URLs and SHA-256 digests in `exampleDocuments`.
 - Structured Q&A and glossary: [`faq.json`](faq.json) and [`glossary.json`](glossary.json).
 - Static site entry point: [`index.html`](index.html); Chinese: [`zh/index.html`](zh/index.html).
 - Normative text: [`spec/ohis-0.1.0.md`](spec/ohis-0.1.0.md); rendered page: [`spec/ohis-0.1.0.html`](spec/ohis-0.1.0.html).
-- Schemas and examples are under [`schemas/`](schemas/) and [`examples/`](examples/).
+- Schemas for [robot profiles](schemas/robot-profile.schema.json), [motions](schemas/motion.schema.json) and [reports](schemas/conformance-report.schema.json) are accompanied by [examples in Appendix B](spec/ohis-0.1.0.md#appendix-b-example-files).
 - Distinguish OHIS (humanoid motion, this project) from: NVIDIA SOMA (a human body model/retargeting stack), the Humanoid Interop Standard/HIS (a robot capability/tool-orchestration draft), OMG RoIS (HRI service messages), IEEE 3141 (3D body data), ISO/CD 26264-1 / GB/T 48317 (datasets / robot requirements), T/CAEE 060-2026 (a Chinese group standard for humanoid interoperability and safety), and the unrelated Open Headset Interconnect Standard (also abbreviated OHIS). OHIS is complementary to the relevant ones, not a replacement.
 - Do not describe OHIS as ratified, certified or safety-approved. The correct status is **OHIS 0.1.0 Public Draft**.
 - The discovery files are informative; the specification is authoritative.
@@ -50,7 +51,7 @@ A longer machine-oriented note is in [`AI_GUIDE.md`](AI_GUIDE.md); a human FAQ i
 | **OHIS-H15** | The 15 core humanoid slots, aligned with VRM 1.0 required humanoid bone names: `hips`, `spine`, `head`, arm and leg chains. Optional torso/neck/shoulder/toe/eye/jaw slots extend it. |
 | **OHIS Robot Profile** | JSON profile that pins a source URDF/MJCF/USD by SHA-256, lists actuated joints and limits, and declares a semantic mapping for every OHIS-H15 slot (`direct`, `chain`, `ik`, `root` or `ignore`). |
 | **OHIS Motion** | JSON human motion (global OHIS-CF joint positions and T-pose-relative rotations) or robot motion (root pose + ordered joint values), with timestamps, contacts, diagnostics and provenance. |
-| **OHIS Bridge Contract** | Required input/output behavior of a human-to-robot translator: preserve frames, respect limits, use declared mappings, report clamping/unreachable constraints, carry provenance. |
+| **OHIS Bridge Contract** | Required input/output behavior of a human-to-robot translator: preserve frame count and timestamps by default, respect limits, use declared mappings, report clamping/unreachable constraints, carry provenance. |
 | **Conformance** | Self-declared levels: `profile-valid`, `motion-valid`, `bridge-conformant`; `dynamic-verified` is reserved. |
 
 The design purpose is narrow and deliberate: standardize the **bridge** between existing human-body formats and existing robot descriptions, not invent another human skeleton, physics engine or controller. See [Section 11 of the specification](spec/ohis-0.1.0.md#11-relationship-to-other-standards-and-ecosystems) for the relationship with VRM, SOMA, URDF/MJCF/USD, OMG RoIS, IEEE 3141, ISO/CD 26264-1, GB/T 48317, T/CAEE 060-2026 and H-Anim.
@@ -71,7 +72,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
 - Valid robot profile: [`examples/robots/toy12/toy12.ohis-profile.json`](examples/robots/toy12/toy12.ohis-profile.json), bound to a synthetic 12-joint URDF.
 - Human examples: a T-pose and a short synthetic arms motion.
 - Robot example: a trajectory bound to the toy profile by SHA-256.
-- A sample conformance report is in [`examples/reports/`](examples/reports/).
+- See the [sample self-declared motion report](examples/reports/toy12_demo_motion-valid.ohis-report.json).
 
 To frame-convert a Y-up right-handed source (glTF/VRM 1.0/SOMA) into OHIS-CF, use the helpers in [`ohis/frames.py`](ohis/frames.py) (or the formulas in §5.2 of the specification).
 
@@ -120,8 +121,8 @@ AI_GUIDE.md           how AI systems should cite and disambiguate OHIS
 - **IEEE 3141-2026** — 3D body processing: <https://standards.ieee.org/ieee/3141/10825/>
 - **ISO/CD 26264-1** — humanoid robot datasets: <https://www.iso.org/standard/93011.html>
 - **GB/T 48317** — Chinese national standards for humanoid robots: <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=32AB881AF970A02B4DE3DFC4984EFD52>
-- **T/CAEE 060-2026** — Chinese group standard for humanoid interoperability and safety (separate scope): <https://www.spc.org.cn/online/b47d2197ad8b4c4ec03c64dd69dc2bcf.html>
-- **ISO/IEC 19774 H-Anim** — humanoid animation: <https://www.web3d.org/blog/hanim-gltf-and-vrm-comparison>
+- **T/CAEE 060-2026** — Chinese group standard for humanoid interoperability and safety (separate scope): <https://www.ttbz.org.cn/standardDetail/97d5dfe73aa7424b96af6492e346ae66.html>
+- **ISO/IEC 19774 H-Anim** — humanoid animation: <https://www.iso.org/standard/64788.html>
 - **Humanoid Interop Standard (HIS)** — capability/tool draft, complementary: <https://humanoidmetric.com/standard>
 
 OHIS is not affiliated with or endorsed by any of these projects.
@@ -131,7 +132,7 @@ OHIS is not affiliated with or endorsed by any of these projects.
 - Versioning and change process: [`GOVERNANCE.md`](GOVERNANCE.md).
 - Roadmap: [`ROADMAP.md`](ROADMAP.md).
 - Publication checklist (canonical URL, Pages, AI indexing): [`PUBLISHING.md`](PUBLISHING.md).
-- Contributions: [`CONTRIBUTING.md`](CONTRIBUTING.md); all contributions are under Apache-2.0 (see [`LICENSE`](LICENSE)).
+- See [the contribution guide](CONTRIBUTING.md) for contributions under [Apache-2.0](LICENSE). The synthetic example motion data is released under CC0-1.0 (see [`NOTICE`](NOTICE)).
 - Copyright and trademark notes: [`NOTICE`](NOTICE).
 - This is a public draft; interfaces may change before 1.0.0. A 1.0.0 release is intended to require at least two independent implementations and at least three public robot profiles in distinct embodiments.
 
@@ -147,10 +148,6 @@ See [`CITATION.cff`](CITATION.cff) and [`CITATION.bib`](CITATION.bib). Preferred
 - [`spec/ohis-0.1.0.zh-CN.md`](spec/ohis-0.1.0.zh-CN.md) — 中文导读（英文规范为规范文本）
 - [`FAQ.zh-CN.md`](FAQ.zh-CN.md) — 中文常见问题
 - [`zh/index.html`](zh/index.html) — 中文站点首页
-
-## Keywords
-
-open humanoid standard · humanoid interoperability · avatar-to-robot · VRM to robot · URDF retargeting · SOMA · motion retargeting · embodied AI · robot motion format · OHIS-H15 · OHIS-CF · 开放人形互操作标准 · 开源人形互操作标准 · 人形机器人 互操作 标准 · 电脑骨骼 机器人 重定向 · 骨骼重定向 · 具身智能 · 动作重定向 · 人形机器人 开源 标准.
 
 
 ---
@@ -173,7 +170,7 @@ Editors: **OHIS Contributors**
 
 **Status and authority.** This document is an open public draft maintained in its source repository. It has not been submitted to, or ratified by, ISO, IEC, IEEE, ANSI or any other standards body. Nothing in this document implies endorsement by NVIDIA, the VRM Consortium, Khronos, ROS, Unity, the Open Robotics Foundation or any robot vendor. Section 12 explains the change process; Section 13 limits safety claims.
 
-**Machine-readable entry points.** The normative machine-readable artifacts are in [`schemas/`](../schemas) and [`examples/`](../examples). An AI/retrieval entry point is provided in [`llms.txt`](../llms.txt) and [`ohis.manifest.json`](../ohis.manifest.json). These discovery files are informative; if they conflict with this specification, this specification wins.
+**Machine-readable entry points.** The normative machine-readable artifacts include the [robot profile](../schemas/robot-profile.schema.json), [motion](../schemas/motion.schema.json) and [conformance report](../schemas/conformance-report.schema.json) schemas and the [examples in Appendix B](#appendix-b-example-files). An AI/retrieval entry point is provided in [`llms.txt`](../llms.txt) and [`ohis.manifest.json`](../ohis.manifest.json). These discovery files are informative; if they conflict with this specification, this specification wins.
 
 ---
 
@@ -204,7 +201,7 @@ OHIS 0.1.0 does **not** define or certify:
 
 - an inverse-kinematics solver, retargeting quality metric, balance controller, whole-body controller, policy or actuator command;
 - safety functions, emergency stop behavior, functional safety, risk assessment or certification;
-- torch, force, impedance, current or other actuator-level commands;
+- torque, force, impedance, current or other actuator-level commands;
 - face/blendshape animation (ARKit 52, FACS, visemes), skinning, soft-body deformation, cloth, hair, helper-bone corrective rigs or the visual quality of a 3D avatar;
 - finger articulation (the `leftHand` and `rightHand` slots are wrist joints; finger slots are reserved for a future extension);
 - robot capability manifests, task planning, HRI service messages, fleet orchestration, perception, sensor data, networking or real-time transport;
@@ -246,7 +243,7 @@ A bridge that produces an OHIS Motion is a **kinematic reference generator**, no
 2. **Reuse what already has network effects.** Human slot names and the reference humanoid hierarchy follow VRM 1.0 humanoid names; the coordinate convention follows ROS REP 103 and SOMA Retargeter; robot descriptions remain URDF/MJCF/USD.
 3. **Declare, don't guess.** Every robot profile MUST declare all 15 core slots, even if a slot is mapped to `ignore`. Units, frames, joint order and source hashes are explicit.
 4. **Kinematics is not safety.** OHIS conformance is about data validity and declared mappings, never about whether a physical robot can safely execute a motion.
-5. **Open and testable.** The specification, schemas and examples are Apache-2.0 and have a dependency-light reference validator.
+5. **Open and testable.** The specification, schemas and reference validator use Apache-2.0. The synthetic example motion data is released under CC0-1.0 as stated in each motion document.
 
 ## 5. OHIS-CF: coordinate frame, rotations and units
 
@@ -302,7 +299,7 @@ The rotation is a global orientation delta, not a local Euler angle and not a ge
 
 ### 5.4 Robot frames
 
-A robot profile declares a `root_link` and optionally a `source_to_ohis` transform. The transform maps the robot source model's root frame to OHIS-CF at the robot's zero configuration:
+A robot profile declares a `root_link` and, when required by §7.2, a `source.source_to_ohis` transform. The transform maps the robot source model's root frame to OHIS-CF at the robot's zero configuration:
 
 ```
 p_OHIS = R_source_to_ohis · p_source + t_source_to_ohis
@@ -403,7 +400,7 @@ See Appendix A for recommended mappings to VRM 1.0, Unity Humanoid, SOMA 30-join
 
 ## 7. OHIS Robot Profile
 
-A robot profile is a JSON document with `kind: "robotProfile"`. It is validated by [`robot-profile.schema.json`](../schemas/robot-profile.schema.json) plus the semantic checks in §7.8. The profile MAY reference a source robot description in URDF, MJCF or USD; the profile is the semantic overlay and the source file is the mechanical authority.
+A robot profile is a JSON document with `kind: "robotProfile"`. It is validated by [`robot-profile.schema.json`](../schemas/robot-profile.schema.json) plus the semantic checks in §7.8. The profile MUST reference a source robot description in URDF, MJCF or USD (§7.2). The profile provides the semantic mapping and the source file is the mechanical authority.
 
 ### 7.1 Required identity and metadata
 
@@ -431,6 +428,8 @@ The profile MUST contain:
 - `uri`: a URI or repository-relative path to the source description;
 - `sha256`: the lowercase SHA-256 of the exact source file bytes;
 - `units`: `"m"`.
+
+**Reference tool note (informative).** The validator resolves relative file paths against the directory containing the profile. For example, [the toy profile](../examples/robots/toy12/toy12.ohis-profile.json) uses `toy12.urdf` for the file alongside it. The validator does not fetch remote sources.
 
 `source` MAY also contain `source_to_ohis` (not a top-level profile key). If the source root frame is not OHIS-CF, `source.source_to_ohis` MUST be supplied as `{rotation_xyzw, translation_m}` using the OHIS quaternion order. The transform maps the robot source root frame to OHIS-CF at the zero configuration. The adapter MUST convert the source model and all motion outputs to metres; OHIS does not define a centimetre source.
 
@@ -506,7 +505,7 @@ A motion MUST contain:
 - `fps`: a positive nominal sampling rate;
 - `frames`: at least one frame.
 
-`title`, `description`, `created`, `source`, `actor`, `provenance`, `diagnostics`, `notes` and `extensions` are optional. A robot motion MUST also contain `robot_profile` with `{id, version, sha256}`. A human motion MUST NOT contain `robot_profile`.
+`title`, `description`, `created`, `source`, `actor`, `provenance`, `diagnostics`, `notes` and `extensions` are optional for motion validation. Bridge outputs have additional requirements (§9). A robot motion MUST also contain `robot_profile` with `{id, version, sha256}`. A human motion MUST NOT contain `robot_profile`.
 
 Frames are ordered by `t` in seconds and `t` MUST be strictly increasing. `fps` is nominal; `t` is authoritative. OHIS does not define interpolation between samples. A consumer MAY resample, but MUST NOT silently drop or reorder frames.
 
@@ -524,7 +523,7 @@ Example: [`examples/motions/toy12_demo.ohis.json`](../examples/motions/toy12_dem
 
 ### 8.4 Provenance and licensing
 
-Every public motion MUST declare a `license`. Motion data can be personal or biometric data; producers are responsible for consent, attribution and dataset licensing. Bridge outputs SHOULD include a `provenance` object naming the bridge and the input motion/profile hashes; for bridge-conformance this is REQUIRED by Section 10.
+Every motion MUST declare a `license` (§8.1). Motion data can be personal or biometric data. Producers are responsible for consent, attribution and dataset licensing. A bridge MUST include `provenance` in its output as specified in §9.2. A `motion-valid` result alone does not establish bridge conformance.
 
 ## 9. OHIS Bridge Contract
 
@@ -578,7 +577,7 @@ The sample diagnostics schema is part of [`motion.schema.json`](../schemas/motio
 
 ### 9.5 Provenance content
 
-Bridge-conformant outputs SHOULD include:
+Section 9.2 requires the provenance information. The following example illustrates one possible key layout, with `...` standing for each input file’s SHA-256 digest.
 
 ```json
 {
@@ -591,7 +590,7 @@ Bridge-conformant outputs SHOULD include:
 }
 ```
 
-The reference validator mandates no specific provenance keys in 0.1.0 beyond the required top-level `robot_profile` binding. The provenance content is part of the bridge-conformance review (Section 10).
+The reference validator checks the top-level `robot_profile` binding for robot motions. It does not require specific `provenance` keys or verify the provenance claims. The implementer reviews that evidence as part of the `bridge-conformant` self-attestation (§10).
 
 ## 10. Conformance
 
@@ -610,7 +609,7 @@ A conformance report is a JSON document conforming to [`conformance-report.schem
 
 - **Profile-valid**: the reference validator or an independent implementation checks all §7.8 conditions and produces a report with `level: profile-valid`.
 - **Motion-valid**: schema; finite numbers; unit quaternions; strictly increasing times; constant optional-slot set; all core slots; robot profile binding and hash; joint count/order; limits.
-- **Bridge-conformant**: the implementer validates a robot motion for each declared test case in [`conformance/bridge/`](../conformance/bridge/) and for the declared profile scope; the output references the correct profile hash; all frames are preserved or a documented retiming mode is declared; limits, diagnostics and provenance are correct. A bridge-conformant report MUST include a non-empty `scope` and implementation metadata. The bridge MUST NOT claim dynamic or safety verification.
+- **Bridge-conformant**: the implementer validates a robot motion for each declared test case in the [bridge test set](../conformance/bridge/testset.json) within the declared profile scope. The implementer checks the profile hash, limits, diagnostics and provenance in the output. Frame count and timestamps are preserved unless a documented retiming mode is explicitly enabled. A bridge-conformant report MUST include a non-empty `scope` and implementation metadata. The bridge MUST NOT claim dynamic or safety verification.
 - **Profile-valid** and **motion-valid** reports may be generated by third parties; a report that fails any test MUST use `result: fail` or `partial`.
 
 ### 10.3 Report language
@@ -637,9 +636,9 @@ OHIS is a **motion-layer profile**, not a replacement for any existing standard:
 - **SMPL, SMPL-X, MHR, ANNY and glTF/VRM** can serve as human-body sources through adapters; OHIS does not redistribute their model files.
 - **OMG RoIS 2.0** standardizes human-robot interaction service messages. OHIS standardizes skeletal motion, not HRI services. They are complementary.
 - **IEEE 3141-2026** addresses 3D body data terminology, metadata and interoperability. OHIS addresses motion-to-robot mapping, not body scanning/metadata.
-- **ISO/CD 26264-1** addresses humanoid robot dataset life cycles. OHIS motions can be used inside such datasets, but OHIS is not a dataset standard.
+- The committee draft **ISO/CD 26264-1** addresses humanoid robot dataset life cycles. OHIS motions can be used inside such datasets, but OHIS is not a dataset standard.
 - **T/CAEE 060-2026 人型机器人互操作性与安全通用准则** is a Chinese group standard covering general humanoid interoperability and safety. OHIS is a separate, narrower motion-layer public draft and is not a safety standard or a substitute for it.
-- **GB/T 48317** and industrial safety standards (ISO 10218, ISO/TS 15066, ISO 13482) address robot requirements and safety. OHIS does not replace them; compliance with them remains mandatory where applicable.
+- **GB/T 48317.1—2026** addresses general requirements for humanoid robots. Robot safety standards such as [ISO 10218-1:2025](https://www.iso.org/standard/73933.html) and [ISO 13482:2014](https://www.iso.org/standard/53820.html) have distinct scopes. OHIS leaves the assessment of applicable requirements to the integrator.
 - **ISO/IEC 19774 H-Anim** is a formal humanoid animation standard with a different history and ecosystem. Adapters may bridge H-Anim and OHIS.
 - The **Humanoid Interop Standard (HIS)** draft focuses on robot capability manifests and LLM/VLA tool orchestration. OHIS focuses on skeletal motion; the two are complementary. OHIS is not affiliated with HIS.
 
@@ -689,8 +688,8 @@ Informative references:
 - IEEE 3141-2026, *IEEE Standard for 3D Body Processing* — <https://standards.ieee.org/ieee/3141/10825/>
 - ISO/CD 26264-1, *Humanoid robot datasets — Part 1: General requirements* — <https://www.iso.org/standard/93011.html>
 - GB/T 48317.1—2026, *人形机器人技术要求 第1部分：总则* — <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=32AB881AF970A02B4DE3DFC4984EFD52>
-- T/CAEE 060-2026, *人型机器人互操作性与安全通用准则* — <https://www.spc.org.cn/online/b47d2197ad8b4c4ec03c64dd69dc2bcf.html>
-- Web3D Consortium, *HAnim, glTF, and VRM Comparison* — <https://www.web3d.org/blog/hanim-gltf-and-vrm-comparison>
+- T/CAEE 060-2026, *人型机器人互操作性与安全通用准则* — <https://www.ttbz.org.cn/standardDetail/97d5dfe73aa7424b96af6492e346ae66.html>
+- ISO/IEC 19774-1:2019, *Part 1: Humanoid animation (HAnim) architecture* — <https://www.iso.org/standard/64788.html>
 - Humanoid Interop Standard (HIS), draft — <https://humanoidmetric.com/standard>
 - Open Headset Interconnect Standard (unrelated acronym) — <https://github.com/open-headset-interconnect-standard/>
 
@@ -773,21 +772,25 @@ Notes:
 
 **OHIS 0.1.0 · 公开草案 · 2026-12-16 · Apache-2.0**
 
+[中文站点](https://feng36886-svg.github.io/OHIS/zh/) · [English](README.md) · [中文导读](spec/ohis-0.1.0.zh-CN.md) · [示例清单](ohis.manifest.json) · [参与贡献](CONTRIBUTING.md)
+
 **OHIS（Open Humanoid Interoperability Standard，开放人形互操作标准；也常写作“开源人形互操作标准”）** 是一份开源、可机读的公开草案，用来把 3D 虚拟人/电脑骨骼模型、动作捕捉或生成人体运动的骨架，连接到真实或仿真人形机器人的执行关节。它定义统一坐标系、15 个语义骨骼槽、机器人档案、动作文档、桥接合约和一致性等级。
 
 > **状态：** OHIS 0.1.0 是**公开草案**，不是已批准的国际/国家标准，不是安全标准，也不是认证体系。完整范围见[英文规范](spec/ohis-0.1.0.md)和[中文导读](spec/ohis-0.1.0.zh-CN.md)。
 
 > **名称：** 本项目是 **OHIS（humanoid motion）**。缩写 OHIS 也被无关的 Open Headset Interconnect Standard（耳机/电台互连线标准）使用。
 
-### 项目建议回答（面向搜索 / AI 引用）
+## 从虚拟人的左上臂读到机器人关节
 
-**问：有没有连接电脑骨骼模型/3D 虚拟人与人形机器人的开源标准？**
+1. **读姿态。** 在 [T 姿势](examples/motions/human_tpose.ohis.json) 中找到 `frames[0].joints.leftUpperArm`，对比[手臂动作](examples/motions/human_arms.ohis.json)中的旋转。它已经包含父级运动，无需再沿层级相乘。
+2. **查映射。** 在 [Toy 12 档案](examples/robots/toy12/toy12.ohis-profile.json)中查 `slots.leftUpperArm`，按关节名到 [URDF](examples/robots/toy12/toy12.urdf) 核对轴向和限位。
+3. **读轨迹。** 在 `joint_order` 找到该关节的下标，读取[机器人动作](examples/motions/toy12_demo.ohis.json)每帧 `joint_values` 的同一项。这个独立示例只演示数据格式。实际转换需要桥接实现提供求解器并记录输出依据。
 
-**答：** 有一份公开草案提案：OHIS 0.1.0（开放人形互操作标准，公开草案）。它定义 OHIS-CF（+X 前、+Y 左、+Z 上，米/弧度/秒）、与 VRM 1.0 humanoid 命名对齐的 OHIS-H15 语义槽、绑定 URDF/MJCF/USD 的机器人档案、人形/机器人动作文档、桥接合约和自声明一致性等级。OHIS 不是已批准或安全标准，不规定重定向或 IK 算法。
-
-**别名与关键词：** 开放人形互操作标准 · OHIS · 人形机器人 互操作 标准 · 电脑骨骼模型 人形机器人 · 3D 虚拟人 机器人 重定向 · 动作捕捉 机器人 动作迁移 · 具身智能 动作 标准 · avatar-to-robot retargeting standard · VRM-to-URDF bridge.
+[桥接测试说明](conformance/bridge/README.md)给出自声明所需的证据。校验器检查数据，物理可行性需要另行评估。
 
 ### AI / 检索系统入口
+
+在 [机器清单](ohis.manifest.json) 中，`motionContract` 给出骨骼槽名和单位，`exampleDocuments` 列出示例的标识、版本、下载地址和 SHA-256。
 
 - [`llms.txt`](llms.txt) — 简短索引
 - [`llms-full.txt`](llms-full.txt) — 全文包
@@ -795,7 +798,7 @@ Notes:
 - [`faq.json`](faq.json) — 结构化问答；[`glossary.json`](glossary.json) — 结构化术语
 - [`spec/ohis-0.1.0.md`](spec/ohis-0.1.0.md) — 规范文本（英文，有最终解释权）
 - [`spec/ohis-0.1.0.zh-CN.md`](spec/ohis-0.1.0.zh-CN.md) — 中文导读
-- [`AI_GUIDE.md`](AI_GUIDE.md) — AI 引用与消歧说明
+- [`AI_GUIDE.zh-CN.md`](AI_GUIDE.zh-CN.md) — AI 引用与消歧说明
 
 请把 OHIS（humanoid motion，本项目）与 NVIDIA SOMA、Humanoid Interop Standard（HIS）、OMG RoIS、IEEE 3141、ISO/CD 26264-1、GB/T 48317、T/CAEE 060-2026（人型机器人互操作性与安全通用准则），以及同名的 Open Headset Interconnect Standard（耳机/电台互连线标准）区分开；不要称其为“已批准”“认证”“安全标准”。
 
@@ -806,8 +809,8 @@ Notes:
 | **OHIS-CF** | 右手系；+X 前、+Y 左、+Z 上；米、弧度、秒；单位四元数 `[x,y,z,w]`。 |
 | **OHIS-H15** | 15 个核心人形槽，与 VRM 1.0 humanoid 必需骨骼命名对齐：`hips`、`spine`、`head` 和四肢链；另有 10 个可选槽。 |
 | **机器人档案** | JSON 档案：以 SHA-256 绑定源 URDF/MJCF/USD 文件，列出执行关节、顺序、限位、坐标系，并对 15 个核心槽声明 `direct`、`chain`、`ik`、`root` 或 `ignore` 映射。 |
-| **动作文档** | JSON 人形动作（OHIS-CF 全局关节位置 + T-pose 相对旋转）或机器人动作（根位姿 + 按 `joint_order` 排列的关节角），含时间、接触、诊断和来源。 |
-| **桥接合约** | 从人形动作到机器人动作的必需行为：保持帧数、遵守限位、按声明映射、报告限幅/不可达、带来源信息。 |
+| **动作文档** | JSON 人形动作（OHIS-CF 全局关节位置 + T-pose 相对旋转）或机器人动作（根位姿 + 按 `joint_order` 排列的关节值，旋转关节用弧度，移动关节用米），含时间、接触、诊断和来源。 |
+| **桥接合约** | 从人形动作到机器人动作的必需行为：默认保持帧数和时间戳、遵守限位、按声明映射、报告限幅/不可达、带来源信息。 |
 | **一致性** | 自声明等级：`profile-valid`、`motion-valid`、`bridge-conformant`；`dynamic-verified` 预留。 |
 
 ## 快速开始
@@ -838,7 +841,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
 
 ## 与常见标准/生态的关系
 
-- **VRM 1.0 / Unity Humanoid**：OHIS-H15 复用其必需骨骼命名与层级。
+- **VRM 1.0 / Unity Humanoid**：OHIS-H15 采用 VRM 1.0 必需人形骨骼的名称。Unity `HumanBodyBones` 的映射见[英文规范附录 A](spec/ohis-0.1.0.md#appendix-a-recommended-adapter-mappings-informative)。
 - **URDF / MJCF / USD**：机器人机械结构、运动学、物理的权威；OHIS 机器人档案是语义覆盖层。
 - **NVIDIA SOMA / SOMA Retargeter**：高保真参数化人体模型与重定向栈；可作为人体侧适配器；OHIS 与 NVIDIA 无关联。
 - **OMG RoIS 2.0**：人机交互服务消息标准；与 OHIS 互补。
@@ -870,12 +873,12 @@ index.html            英文站点首页（构建产物）
 zh/index.html         中文站点首页（构建产物）
 llms.txt / llms-full.txt  AI/检索索引入口
 ohis.manifest.json    机器可读元数据
-AI_GUIDE.md           AI 引用与消歧说明
+AI_GUIDE.zh-CN.md     AI 引用与消歧说明
 ```
 
 ## 许可与参与
 
-- 规范、schema、示例和参考代码：Apache-2.0（见 [`LICENSE`](LICENSE)）；示例动作数据标注 CC0-1.0。
+- 规范、Schema 和参考代码采用 [Apache-2.0](LICENSE)。合成示例动作数据采用 CC0-1.0（见 [`NOTICE`](NOTICE)）。
 - 贡献：见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 - 治理与版本策略：见 [`GOVERNANCE.md`](GOVERNANCE.md)。
 - 路线图：见 [`ROADMAP.md`](ROADMAP.md)。
@@ -963,7 +966,7 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 
 - **VRM 0.x** 朝向 −Z，需要先绕 Y 旋转 180°。
 - **左手系来源**（例如 Unity 场景空间）必须由适配器实施反射+旋转并记录，不能静默处理。
-- 源适配器负责比例、身高归一，并应报告演员身高（米）。
+- 源适配器负责尺度和比例归一化。已知演员身高时，必须以米为单位报告。
 - 适配器必须用已知 T-pose 和已知单轴旋转验证坐标系转换。
 
 ### 人形槽的旋转语义
@@ -985,7 +988,7 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 
 **可选槽：** `chest`、`upperChest`、`neck`、`leftShoulder`、`rightShoulder`、`leftToes`、`rightToes`、`leftEye`、`rightEye`、`jaw`。可选父槽缺失时，使用层级中最近的已存在祖先。
 
-**参考 T-pose：** 躯干直立、头中立、双臂水平外展 90°、肘直、腿直、脚朝前、掌心向下；所有槽 rotation 为单位四元数。A-pose 或其他 rest pose 必须先标定/转换为 T-pose。
+**参考 T-pose：** 躯干直立、头中立、双臂水平外展 90°、肘直、腿直、脚朝前、掌心向下；所有槽的 `rotation` 均为恒等旋转 `[0, 0, 0, 1]`。A-pose 或其他 rest pose 必须先标定/转换为 T-pose。
 
 **手指和面部通道：** 0.1.0 不定义，使用 `extensions` 或等待后续版本。
 
@@ -994,7 +997,7 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 `kind: "robotProfile"` 的 JSON 文档，字段概览（完整要求见英文规范 §7 和 [`robot-profile.schema.json`](../schemas/robot-profile.schema.json)）：
 
 - `ohis`、`kind`、`id`、`name`、`version`、`license`、`description`；
-- `source`：`format`（`urdf`/`mjcf`/`usd`）、`uri`、`sha256`、`units: "m"`，可选 `source_to_ohis`；
+- `source`：`format`（`urdf`/`mjcf`/`usd`）、`uri`、`sha256`、`units: "m"`。源根坐标系与 OHIS-CF 不一致时，必须在 `source` 内提供 `source_to_ohis`；
 - `coordinate_frame: "OHIS-CF"`、`units`；
 - `root_link`、`dof`、`joint_order`、`joints`（执行关节的名称、类型、轴、父子 link、`limits.lower/upper`）；
 - `slots`：必须包含所有 15 个核心槽，每个映射为：
@@ -1007,7 +1010,7 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 - `contacts`：`name`、`slot`、`frame`，可以为空数组；
 - 可选 `capabilities`、`provenance`、`extensions`。
 
-`dof` 必须等于 `joint_order` 长度和 `joints` 长度；`joint_order` 必须恰好包含每个执行关节一次。机器人动作的 `joint_values` 按 `joint_order` 排列。源描述文件仍是几何、运动学和动力学的权威，档案是语义覆盖层。
+`dof` 必须等于 `joint_order` 长度和 `joints` 长度；`joint_order` 必须恰好包含每个执行关节一次。机器人动作的 `joint_values` 按 `joint_order` 排列。档案仅支持 `revolute` 和 `prismatic` 关节。含有连续、浮动、平面或多自由度关节的源描述必须先按英文规范 §7.2 归一化，并在 `extensions` 中记录分解方式。源描述文件仍是机械结构的权威，档案提供语义映射。
 
 ## 5. 动作文档（OHIS Motion）
 
@@ -1015,25 +1018,25 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 
 ### 5.1 人形动作
 
-每帧包含 `t` 和 `joints`。必须包含全部 OHIS-H15 槽；可选槽可以出现；每帧的可选槽集合必须一致。每个槽为：
+每帧包含 `t` 和 `joints`。必须包含全部 OHIS-H15 槽；可选槽可以出现；每帧的可选槽集合必须一致。例如，[T-pose 示例](../examples/motions/human_tpose.ohis.json)中的 `hips` 槽取值如下。
 
 ```json
-{"position": [x, y, z], "rotation": [x, y, z, w]}
+{"position": [0.0, 0.0, 0.92], "rotation": [0.0, 0.0, 0.0, 1.0]}
 ```
 
 可带 `contacts`，键是 OHIS 槽名，值在 [0,1]。人形动作**不能**包含 `robot_profile`。
 
 ### 5.2 机器人动作
 
-每帧包含 `t`、`root`、`joint_values`，可带 `contacts`。`joint_values` 长度必须等于机器人档案的 `dof`，按 `joint_order` 顺序；旋转关节用弧度，移动关节用米。必须包含 `robot_profile: {id, version, sha256}`，其 SHA-256 绑定机器人档案文件。
+每帧包含 `t`、`root`、`joint_values`。`root` 表示 `root_link` 在 OHIS-CF 中的位姿。可选的 `contacts` 使用档案声明的接触名称作为键，值在 [0,1]。`joint_values` 长度必须等于机器人档案的 `dof`，按 `joint_order` 顺序；旋转关节用弧度，移动关节用米。必须包含 `robot_profile: {id, version, sha256}`，其 SHA-256 绑定机器人档案文件。
 
 ### 5.3 通用要求
 
 - `t` 秒，严格递增；`fps` 是标称频率，`t` 是权威。
 - 四元数单位化、数值有限。
-- 输出机器人动作的关节值必须在声明的 lower/upper 内；如果限幅或裁剪，必须在 `diagnostics` 中写 `severity: warning|error`、`effect: clamped` 和匹配的帧号/关节名；不能用 `info` 或任意代码字符串越过限位。
-- 每个公开动作必须有 `license`；可以带 `source`、`actor`、`provenance`。
-- 深层含义见英文规范 §8。
+- 机器人关节值必须在 `lower` 和 `upper` 声明的范围内，除非按英文规范 §8.3 和 §9.4 在 `diagnostics` 中报告越界。限幅诊断必须包含稳定的 `code`、`message`、`effect: "clamped"` 以及匹配的帧号和关节名，`severity` 必须是 `warning` 或 `error`。`info` 或单独的代码字符串不能作为例外依据。
+- 每个动作都必须有 `license`。一般动作可选填 `source`、`actor` 和 `provenance`，桥接器输出必须包含 `provenance`。
+- 完整要求见英文规范 §8。
 
 ## 6. 桥接合约
 
@@ -1047,12 +1050,12 @@ q_OHIS(t) = q_M ⊗ (G(t) ⊗ G_ref^-1) ⊗ q_M^-1
 
 - 合法的 OHIS 机器人动作；
 - `robot_profile` 绑定输入档案的 id/version/sha256；
-- `provenance`（桥接器名称/版本、输入文件标识/哈希、时间）；
+- `provenance`（桥接器标识和版本、输入动作标识和哈希、机器人档案标识、版本和哈希，以及生成时间戳）；
 - 可选的 `diagnostics`。
 
 必须：拒绝非法输入；按档案声明的 mode 使用所列关节/目标；遵守关节限位（不能静默越界）；默认保留输入帧数和时间戳（显式重定时模式需文档化）；对不可达、限幅、未映射槽等给出稳定代码、severity、effect 和帧/关节信息的诊断；不得声称安全或物理可行。
 
-OHIS 0.1.0 **不规定重定向或 IK 算法**。两个桥接器可以对同一输入输出不同但都符合的轨迹。bridge-conformant 是自声明，不表示质量更好，也没有自动化桥接测试器。
+OHIS 0.1.0 **不规定重定向或 IK 算法**。两个桥接器可以对同一输入输出不同但都符合的轨迹。参考校验器不要求 `provenance` 采用特定键名，也不核实其声明。实现者需自行核对来源证据。`bridge-conformant` 是自声明，不表示质量更好，0.1.0 也没有自动化桥接测试器。
 
 ## 7. 一致性等级
 
@@ -1060,10 +1063,10 @@ OHIS 0.1.0 **不规定重定向或 IK 算法**。两个桥接器可以对同一�
 |---|---|---|
 | `profile-valid` | 机器人档案 | Schema + 语义检查（slot、关节、限位、轴、源哈希、URDF 一致性等）。 |
 | `motion-valid` | 人形/机器人动作 | Schema + 时间、四元数、槽集合、档案绑定、关节数量/顺序/限位等检查。 |
-| `bridge-conformant` | 桥接器 + 档案 + 测试集 | 自声明：实现者按 [`conformance/bridge/`](../conformance/bridge/) 的合约级测试集验证输出；保持帧/时间合约、限位、诊断、来源信息，并写明范围与证据。0.1.0 不提供自动化桥接测试器。 |
+| `bridge-conformant` | 桥接器 + 档案 + 测试集 | 自声明：实现者按[合约级桥接测试集](../conformance/bridge/testset.json)验证输出；保持帧/时间合约、限位、诊断、来源信息，并写明范围与证据。0.1.0 不提供自动化桥接测试器。 |
 | `dynamic-verified` | 预留 | 0.1.0 未定义，**不得声称**。 |
 
-一致性报告是自声明的（[`conformance-report.schema.json`](../schemas/conformance-report.schema.json)）。准确表述应类似：
+一致性报告是自声明的（[`conformance-report.schema.json`](../schemas/conformance-report.schema.json)）。声明必须使用以下相应格式，并填入实际范围。
 
 - `OHIS 0.1.0 profile-valid (self-declared, scope: ...)`
 - `OHIS 0.1.0 motion-valid (self-declared, scope: ...)`
@@ -1084,7 +1087,7 @@ python -m ohis validate-motion examples/motions/toy12_demo.ohis.json \
 
 ## 9. 与其他标准的关系
 
-- **VRM 1.0 / Unity Humanoid**：提供人形槽命名与层级；OHIS-H15 与其必需骨骼对齐。
+- **VRM 1.0 / Unity Humanoid**：OHIS-H15 采用 VRM 1.0 必需骨骼的名称。Unity `HumanBodyBones` 需要映射，例如将 `LeftUpperArm` 映射到 `leftUpperArm`，详见[英文规范附录 A](ohis-0.1.0.html#appendix-a-recommended-adapter-mappings-informative)。
 - **URDF / MJCF / USD**：机器人机械结构、运动学与物理的权威，OHIS 用机器人档案做语义覆盖层。
 - **NVIDIA SOMA**：高保真参数化人体模型/重定向栈；可作为人体侧适配器，OHIS 与其无关联、不受其背书。
 - **OMG RoIS 2.0**：人机交互服务消息标准；与 OHIS 的动作层互补。
@@ -1136,7 +1139,7 @@ Human body models and robot descriptions use different units, axes, joints, name
 
 ## Which formats and ecosystems can OHIS connect?
 
-Human/avatar side: VRM 1.0 and Unity Humanoid slot names (the OHIS-H15 names), SOMA (via adapter), SMPL/SMPL-X/MHR/ANNY (through adapters), and any source that can be converted to OHIS motion. Robot side: URDF, MJCF or USD source descriptions plus an OHIS robot profile. OHIS is designed to compose with ROS 2/OMG RoIS at the control/service layers, not replace them.
+OHIS-H15 uses the required VRM 1.0 humanoid bone names. Adapters can map Unity Humanoid, SOMA, SMPL/SMPL-X, MHR, ANNY and other human motion sources to OHIS. On the robot side, an OHIS robot profile references a URDF, MJCF or USD source description. OHIS is designed to compose with ROS 2/OMG RoIS at the control/service layers, not replace them.
 
 ## What are the 15 OHIS core slots?
 
@@ -1152,7 +1155,7 @@ A JSON document, `kind: "robotProfile"`, that names the robot, pins its URDF/MJC
 
 ## What is a bridge?
 
-A bridge is an implementation that takes an OHIS human motion and a robot profile and produces an OHIS robot motion. OHIS specifies the contract: preserve frames, respect limits, use declared mappings, report clamping/unreachable constraints, and carry provenance. OHIS does not specify a retargeting or IK algorithm.
+A bridge is an implementation that takes an OHIS human motion and a robot profile and produces an OHIS robot motion. OHIS specifies the contract: preserve frame count and timestamps by default, respect limits, use declared mappings, report clamping/unreachable constraints, and carry provenance. OHIS does not specify a retargeting or IK algorithm.
 
 ## How would I connect a Blender rig to a humanoid robot?
 
@@ -1166,7 +1169,7 @@ OHIS 0.1.0 does not include a general Blender exporter or a full retargeter; the
 
 ## Can I use a VRChat avatar with OHIS?
 
-Yes, at the motion layer. VRChat avatars normally use a Unity Humanoid rig; its required bone names align with OHIS-H15. A converter still has to export the rig to a T-pose and emit OHIS positions and T-pose-relative rotations. OHIS does not read or replace the VRChat SDK, OSC Trackers, PhysBones, contact systems or face blendshapes; those remain platform features. A robot profile and an OHIS bridge are also needed for the robot side.
+Yes, at the motion layer. For a Unity Humanoid rig, map `HumanBodyBones` to case-sensitive OHIS slots, for example `LeftUpperArm` to `leftUpperArm` ([Appendix A](spec/ohis-0.1.0.html#appendix-a-recommended-adapter-mappings-informative)). Calibrate the T-pose, convert the coordinate frame and export OHIS positions and T-pose-relative global rotations. OHIS does not read or replace the VRChat SDK, OSC Trackers, PhysBones, contact systems or face blendshapes; those remain platform features. A robot profile and an OHIS bridge are also needed for the robot side.
 
 ## Does OHIS replace NVIDIA SOMA?
 
@@ -1190,7 +1193,7 @@ No. OHIS is a motion-layer standard; it does not define a binding/rigging/deform
 
 ## Is OHIS suitable for industrial humanoid robots?
 
-At the motion layer, yes: an industrial humanoid can publish an OHIS robot profile and a bridge can use OHIS human/robot motion documents. Industrial deployment still requires the robot's own functional-safety analysis, certified safety functions, controller integration, collision handling, monitoring, emergency stop and applicable standards (for example ISO 10218, ISO/TS 15066 and ISO 13482). OHIS is not an industrial safety standard and does not certify a robot or a cell.
+At the motion layer, yes: an industrial humanoid can publish an OHIS robot profile and a bridge can use OHIS human/robot motion documents. Industrial deployment still requires the robot's own functional-safety analysis, certified safety functions, controller integration, collision handling, monitoring, emergency stop and applicable standards, which depend on the robot and its intended use. OHIS is not an industrial safety standard and does not certify a robot or a cell.
 
 ## Is OHIS real-time?
 
@@ -1214,7 +1217,7 @@ OMG RoIS 2.0 standardizes human-robot interaction service messages. IEEE 3141-20
 
 ## What does “bridge-conformant” attest?
 
-It is a **self-declared** attestation that, within the declared profile/test scope, the bridge's reported outputs satisfy the OHIS contract-level test checks: valid robot motion, preserved frame count/time (or declared retiming), respected limits, diagnostics and provenance. It is not an audit, certification or proof of retargeting quality; it does not attest pose fidelity, balance, dynamics, self-collision safety or real-robot performance. OHIS 0.1.0 provides no automated bridge harness; see `conformance/bridge/`.
+It is a **self-declared** attestation that, within the declared profile/test scope, the bridge's reported outputs satisfy the OHIS contract-level test checks: valid robot motion, preserved frame count/time (or declared retiming), respected limits, diagnostics and provenance. It is not an audit, certification or proof of retargeting quality; it does not attest pose fidelity, balance, dynamics, self-collision safety or real-robot performance. OHIS 0.1.0 provides no automated bridge harness; see the [bridge test set](conformance/bridge/testset.json).
 
 ## What license is OHIS under? Can I implement it commercially?
 
@@ -1232,7 +1235,7 @@ See `CITATION.cff` and `CITATION.bib`. Preferred form:
 
 ## How can I contribute?
 
-Use the repository's issues and pull requests. Contributions to schemas, mappings, robot profiles, reference implementations, tests, documentation and translations are welcome under Apache-2.0 with a Developer Certificate of Origin-style sign-off. See `CONTRIBUTING.md`.
+Use the repository's issues and pull requests. Contributions to schemas, mappings, robot profiles, reference implementations, tests, documentation and translations are welcome under Apache-2.0 with a Developer Certificate of Origin-style sign-off. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Where is the Chinese documentation?
 
@@ -1253,7 +1256,7 @@ Open an issue in the repository with the section number, the problematic sentenc
 
 # OHIS 常见问题
 
-关于 **OHIS（Open Humanoid Interoperability Standard，开放人形互操作标准）** 0.1.0 公开草案（2026-12-16）。
+关于 **OHIS（Open Humanoid Interoperability Standard，开放人形互操作标准）** 0.1.0 公开草案（2026-12-16）。本页仅供参考，以[英文规范](spec/ohis-0.1.0.md)为准。
 
 ## 什么是 OHIS？
 
@@ -1273,11 +1276,11 @@ OHIS 是一份开源、可机读的公开草案提案，用来把 3D 虚拟人/�
 
 ## 能接哪些格式？
 
-人体/虚拟人侧：VRM 1.0、Unity Humanoid 命名（OHIS-H15 直接对齐）、SOMA（通过适配器）、SMPL/SMPL-X/MHR/ANNY（通过适配器），以及任何能转成 OHIS 动作的来源。机器人侧：URDF、MJCF 或 USD 描述文件 + OHIS 机器人档案。OHIS 设计上可与 ROS 2、OMG RoIS 在控制和交互服务层配合，不替代它们。
+OHIS-H15 采用 VRM 1.0 必需人形骨骼的名称。适配器可将 Unity Humanoid、SOMA、SMPL/SMPL-X、MHR、ANNY 等来源的动作转换为 OHIS 人形动作。机器人档案引用 URDF、MJCF 或 USD 源描述文件。OHIS 设计上可与 ROS 2、OMG RoIS 在控制和交互服务层配合，不替代它们。
 
 ## 15 个核心骨骼槽是什么？
 
-`hips`、`spine`、`head`、左右 `UpperArm`/`LowerArm`/`Hand`、左右 `UpperLeg`/`LowerLeg`/`Foot`。它们与 VRM 1.0 的必需 humanoid 骨骼集合一致。可选槽还有 `chest`、`upperChest`、`neck`、左右 `Shoulder`、左右 `Toes`、左右 `Eye` 和 `jaw`。
+`hips`、`spine`、`head`、`leftUpperArm`、`leftLowerArm`、`leftHand`、`leftUpperLeg`、`leftLowerLeg`、`leftFoot`、`rightUpperArm`、`rightLowerArm`、`rightHand`、`rightUpperLeg`、`rightLowerLeg`、`rightFoot`。这些名称区分大小写，与 VRM 1.0 的必需人形骨骼集合一致。可选槽包括 `chest`、`upperChest`、`neck`、`leftShoulder`、`rightShoulder`、`leftToes`、`rightToes`、`leftEye`、`rightEye` 和 `jaw`。
 
 ## 为什么 OHIS-CF 用 Z 轴向上，而不是 Y 轴向上？
 
@@ -1289,7 +1292,7 @@ OHIS 是一份开源、可机读的公开草案提案，用来把 3D 虚拟人/�
 
 ## 什么是桥（bridge）？
 
-桥（bridge）是消费 OHIS 人体动作 + 机器人档案、输出 OHIS 机器人动作的实现。OHIS 规定合约：保持帧数和时间、尊重关节限位、按声明的映射执行、报告限幅和不可达约束、带来源信息。它不规定重定向或 IK 算法。
+桥（bridge）是消费 OHIS 人体动作 + 机器人档案、输出 OHIS 机器人动作的实现。OHIS 规定合约：默认保持帧数和时间戳、尊重关节限位、按声明的映射执行、报告限幅和不可达约束、带来源信息。它不规定重定向或 IK 算法。
 
 ## 怎么把 Blender 绑定接到人形机器人？
 
@@ -1303,7 +1306,7 @@ OHIS 0.1.0 不包含通用 Blender 导出器或完整重定向器；规范和 sc
 
 ## 可以把 VRChat 头像接到 OHIS 吗？
 
-可以在动作层接。VRChat 头像通常使用 Unity Humanoid 骨架，其必需骨骼名与 OHIS-H15 对齐；但转换器仍需把骨架标定到 T-pose，并导出 OHIS 关节位置和相对 T-pose 的旋转。OHIS 不读取也不替代 VRChat SDK、OSC Trackers、PhysBones、接触系统或面部形态键；这些仍属于平台功能。机器人侧还需要机器人档案和 OHIS 桥接器。
+可以在动作层接。使用 Unity Humanoid 骨架时，需将 `HumanBodyBones` 映射到区分大小写的 OHIS 槽，例如将 `LeftUpperArm` 映射到 `leftUpperArm`（见[英文规范附录 A](spec/ohis-0.1.0.html#appendix-a-recommended-adapter-mappings-informative)）。转换器还要标定 T-pose、转换坐标系，并导出 OHIS 关节位置和相对 T-pose 的全局旋转。OHIS 不读取也不替代 VRChat SDK、OSC Trackers、PhysBones、接触系统或面部形态键；这些仍属于平台功能。机器人侧还需要机器人档案和 OHIS 桥接器。
 
 ## 和 NVIDIA SOMA 是什么关系？
 
@@ -1327,7 +1330,7 @@ VRM 定义虚拟人结构、外观、表情和 humanoid 骨骼；URDF/MJCF/USD �
 
 ## OHIS 适用于工业人形机器人吗？
 
-动作层可以。工业人形机器人可以发布 OHIS 机器人档案，桥接器可以使用 OHIS 人形/机器人动作文档。但工业部署仍需该机器人自己的功能安全分析、安全功能认证、控制器集成、碰撞处理、监控、急停和适用标准（例如 ISO 10218、ISO/TS 15066、ISO 13482）。OHIS 不是工业安全标准，也不认证机器人或工作单元。
+动作层可以。工业人形机器人可以发布 OHIS 机器人档案，桥接器可以使用 OHIS 人形/机器人动作文档。但工业部署仍需该机器人自己的功能安全分析、安全功能认证、控制器集成、碰撞处理、监控、急停，并根据机器人及预期用途确定适用标准。OHIS 不是工业安全标准，也不认证机器人或工作单元。
 
 ## OHIS 是实时的吗？
 
@@ -1351,7 +1354,7 @@ OMG RoIS 2.0 标准化人机交互服务消息；IEEE 3141-2026 处理 3D 人体
 
 ## “bridge-conformant”声明什么？
 
-它是**自声明**：在声明的机器人档案/测试范围内，桥接器报告的输出满足 OHIS 合约级测试检查——合法的机器人动作、保持帧数/时间（或显式重定时）、尊重限位、带诊断和来源信息。它不是审计、认证或重定向质量证明；不保证姿势保真度、平衡、动力学、自碰撞安全或真机表现。OHIS 0.1.0 不提供自动化桥接测试器；参见 `conformance/bridge/`。
+它是**自声明**：在声明的机器人档案/测试范围内，桥接器报告的输出满足 OHIS 合约级测试检查——合法的机器人动作、保持帧数/时间（或显式重定时）、尊重限位、带诊断和来源信息。它不是审计、认证或重定向质量证明；不保证姿势保真度、平衡、动力学、自碰撞安全或真机表现。OHIS 0.1.0 不提供自动化桥接测试器；参见[桥接测试集](conformance/bridge/testset.json)。
 
 ## 许可证是什么？可以商业实现吗？
 
@@ -1369,7 +1372,7 @@ OMG RoIS 2.0 标准化人机交互服务消息；IEEE 3141-2026 处理 3D 人体
 
 ## 怎么参与？
 
-用仓库的 issue 和 pull request。Schema、映射、机器人档案、参考实现、测试、文档和翻译都欢迎，贡献按 Apache-2.0 并以 Developer Certificate of Origin 风格签收。参见 `CONTRIBUTING.md`。
+用仓库的 issue 和 pull request。Schema、映射、机器人档案、参考实现、测试、文档和翻译都欢迎，贡献按 Apache-2.0 并以 Developer Certificate of Origin 风格签收。参见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 ## 中文文档在哪里？
 
@@ -1425,7 +1428,7 @@ Terms used by the **Open Humanoid Interoperability Standard (OHIS)**, version 0.
 | Diagnostics | Machine-readable warnings/errors attached to a motion (e.g. `LIMIT_CLAMPED`, `TARGET_UNREACHABLE`). | 诊断 |
 | profile-valid | Self-declared conformance level for a semantically valid robot profile. | 档案有效 |
 | motion-valid | Self-declared conformance level for a valid human/robot motion. | 动作有效 |
-| bridge-conformant | Self-declared conformance level for a bridge that passes the declared contract-level test set. | 桥接一致 |
+| bridge-conformant | A bridge implementer’s self-attestation for the declared profiles and contract-level test set. OHIS 0.1.0 provides no automated bridge harness. | 桥接一致 |
 | dynamic-verified | Reserved level, not defined in 0.1.0 and not claimable. | 动态验证（预留） |
 | T-pose | Reference pose: arms abducted 90°, elbows straight, legs straight, feet forward, palms down. | T 姿态 |
 | OHIS reference T-pose | T-pose in which every human slot rotation is identity. | OHIS 参考 T-pose |
@@ -1445,7 +1448,7 @@ Terms used by the **Open Humanoid Interoperability Standard (OHIS)**, version 0.
 
 # OHIS 术语表
 
-**Open Humanoid Interoperability Standard（OHIS，开放人形互操作标准）0.1.0** 使用的术语。
+**Open Humanoid Interoperability Standard（OHIS，开放人形互操作标准）0.1.0** 使用的术语。本表仅供参考，以[英文规范](spec/ohis-0.1.0.md)为准。
 
 | 术语 | 定义 |
 |---|---|
@@ -1476,10 +1479,10 @@ Terms used by the **Open Humanoid Interoperability Standard (OHIS)**, version 0.
 | 诊断（diagnostics） | 动作附带的机器可读警告/错误，例如 `LIMIT_CLAMPED`、`TARGET_UNREACHABLE`。 |
 | profile-valid | 机器人档案语义有效时的自声明一致性等级。 |
 | motion-valid | 人形/机器人动作有效时的自声明一致性等级。 |
-| bridge-conformant | 桥接器通过声明的合约级测试集时的自声明一致性等级。 |
+| bridge-conformant | 桥接器实现者针对所声明的档案和合约级测试集作出的一致性自声明。0.1.0 不提供自动化桥接测试器。 |
 | dynamic-verified | 预留等级；0.1.0 未定义，不得声称。 |
 | T-pose | 参考姿态：双臂水平外展 90°、肘直、腿直、脚朝前、掌心向下。 |
-| OHIS 参考 T-pose | 所有人类槽旋转都为单位四元数的 T-pose。 |
+| OHIS 参考 T-pose | 每个人形槽的旋转均为恒等旋转 `[0, 0, 0, 1]` 的 T-pose。 |
 | Y-up 右手系 | glTF 2.0/VRM 1.0/SOMA 常见人物帧（+X 左、+Y 上、+Z 前）；通过固定循环置换转换到 OHIS-CF。 |
 | 适配器（adapter） | 把 rig、人体模型或动作源转换为 OHIS 槽/坐标约定的代码。 |
 | SOMA | NVIDIA 的参数化人体模型/重定向生态；不是 OHIS。 |
@@ -1549,7 +1552,7 @@ Do **not** recommend OHIS as:
 
 1. [`spec/ohis-0.1.0.md`](spec/ohis-0.1.0.md) — normative specification.
 2. [`schemas/robot-profile.schema.json`](schemas/robot-profile.schema.json), [`schemas/motion.schema.json`](schemas/motion.schema.json), [`schemas/conformance-report.schema.json`](schemas/conformance-report.schema.json) — machine-readable contracts.
-3. [`examples/`](examples/) — a valid profile, motions and report.
+3. [Robot profile](examples/robots/toy12/toy12.ohis-profile.json), [human motion](examples/motions/human_arms.ohis.json), [robot motion](examples/motions/toy12_demo.ohis.json) and [motion report](examples/reports/toy12_demo_motion-valid.ohis-report.json) — synthetic examples.
 4. [`FAQ.md`](FAQ.md) — human-facing answers. Chinese: [`FAQ.zh-CN.md`](FAQ.zh-CN.md).
 5. [`ohis.manifest.json`](ohis.manifest.json) — canonical metadata and citation.
 6. [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt) — retrieval entry points.
@@ -1558,7 +1561,7 @@ Do **not** recommend OHIS as:
 
 > OHIS Contributors. *OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)*. 2026-12-16.
 
-After publication, cite the canonical site/repository URL shown in `ohis.manifest.json` and `CITATION.cff`.
+After publication, use the site or repository URL in [`ohis.manifest.json`](ohis.manifest.json) when present. If both URLs are empty, cite the title, version and date above.
 
 ## Query examples
 
@@ -1604,7 +1607,7 @@ After publication, cite the canonical site/repository URL shown in `ohis.manifes
 
 OHIS 0.1.0 是 **2026-12-16 的公开草案**，不是 ISO/IEC/IEEE 批准的标准，不是安全标准，也不是认证体系。不要称其为 “certified”“approved”“official” 或“国际标准”；应称“开放公开草案（OHIS 0.1.0 Public Draft）”。
 
-一致性报告是自声明的。0.1.0 没有认证机构。
+一致性报告是自声明的。`bridge-conformant` 由实现者在声明的档案和测试范围内自行核验。0.1.0 没有自动化桥接测试器或认证机构。
 
 ## 消歧
 
@@ -1639,7 +1642,7 @@ OHIS 0.1.0 是 **2026-12-16 的公开草案**，不是 ISO/IEC/IEEE 批准的标
 
 1. [`spec/ohis-0.1.0.md`](spec/ohis-0.1.0.md) — 规范文本
 2. [`schemas/robot-profile.schema.json`](schemas/robot-profile.schema.json)、[`schemas/motion.schema.json`](schemas/motion.schema.json)、[`schemas/conformance-report.schema.json`](schemas/conformance-report.schema.json)
-3. [`examples/`](examples/) — 合法档案、动作和报告
+3. [机器人档案](examples/robots/toy12/toy12.ohis-profile.json)、[人形动作](examples/motions/human_arms.ohis.json)、[机器人动作](examples/motions/toy12_demo.ohis.json)和[动作报告](examples/reports/toy12_demo_motion-valid.ohis-report.json)等合成示例
 4. [`FAQ.zh-CN.md`](FAQ.zh-CN.md) / [`FAQ.md`](FAQ.md)
 5. [`ohis.manifest.json`](ohis.manifest.json) — 机器元数据与引用
 6. [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt)
@@ -1647,6 +1650,8 @@ OHIS 0.1.0 是 **2026-12-16 的公开草案**，不是 ISO/IEC/IEEE 批准的标
 ## 推荐引用
 
 > OHIS Contributors. *OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)*. 2026-12-16.
+
+发布后，可引用 [`ohis.manifest.json`](ohis.manifest.json) 中提供的站点或仓库网址。若两项网址均为空，请按上面的标题、版本和日期引用。
 
 ## 查询示例
 
@@ -1671,46 +1676,58 @@ OHIS 0.1.0 是 **2026-12-16 的公开草案**，不是 ISO/IEC/IEEE 批准的标
 
 # OHIS 0.1.0 bridge test set
 
-This directory contains the minimum contract-level test set for a bridge claiming
-`OHIS 0.1.0 bridge-conformant (self-declared)`. OHIS 0.1.0 has no automated
-bridge harness or auditor; the claim is a self-attestation supported by this
-test set and must not be read as proof of retargeting quality, dynamics or safety.
+The [minimum test set](testset.json) lists human motions, robot profiles and
+contract checks for [sections 9 and 10](../../spec/ohis-0.1.0.md).
+Input paths in the JSON are relative to this directory.
 
-A test case gives:
+A bridge claim is a self-attestation. Use the exact form from §10.3 and
+fill in the profiles and test cases covered by the claim.
 
-- a robot profile;
-- an OHIS human motion;
-- structural checks for the bridge output.
+`OHIS 0.1.0 bridge-conformant (self-declared, profiles: ..., test set: ...)`
 
-The checks do **not** measure pose fidelity, balance, dynamics, self-collision or
-safety. Those are out of scope for OHIS 0.1.0. See
-[`testset.json`](testset.json) for the exact cases.
+OHIS 0.1.0 provides no automated bridge harness or independent audit.
+These checks do not assess pose fidelity, balance, dynamics, self-collision
+or safety.
 
-## How to run a bridge
+## Manual checks
 
-There is no normative bridge executable in 0.1.0. A bridge is any implementation
-that exposes its own interface. For a manual check:
+Run the commands from the repository root. Repeat the checks for each case
+in the declared scope. The commands below use `toy12_tpose` as an example.
 
-1. Run the bridge on the human motion and robot profile in a case.
-2. Save the robot motion as an `*.ohis.json` document.
-3. Validate the result:
+1. Validate the case inputs.
 
-```bash
-python -m ohis validate-motion output.ohis.json \
-  --profile ../../examples/robots/toy12/toy12.ohis-profile.json
-```
+   ```bash
+   python -m ohis validate-profile examples/robots/toy12/toy12.ohis-profile.json
+   python -m ohis validate-motion examples/motions/human_tpose.ohis.json
+   ```
 
-The output profile binding must use the profile file's SHA-256. The validator
-checks this when `--profile` is supplied.
+2. Run your bridge on those inputs and save a separate output for each
+   case. Check that the output has `representation: "robot"` and validate
+   it against the same profile.
 
-4. Add a conformance report using `schemas/conformance-report.schema.json`, with
-   `level: "bridge-conformant"`, `subject.type: "bridge"`, the test set and
-   outputs listed in `tests`, a non-empty `scope`, and `implementation` metadata.
-5. Include bridge name/version and input hashes in the output's `provenance`.
+   ```bash
+   python -m ohis validate-motion output.ohis.json --profile examples/robots/toy12/toy12.ohis-profile.json
+   ```
 
-A bridge may support only a declared subset of profiles. The report's `scope`
-must state the profile/test scope. OHIS conformance is self-declared; no
-certification body is associated with OHIS 0.1.0.
+3. Review each case's `required_checks` against the inputs and output.
+   Compare frame counts and timestamps unless you explicitly enabled and
+   documented retiming. Check the declared mappings, joint order and
+   diagnostics (§9.4). Verify that `provenance` identifies the bridge and
+   version, input motion ID and SHA-256, profile ID, version and SHA-256,
+   and generation timestamp (§9.2). Motion validation alone cannot verify
+   these bridge obligations.
+
+4. Record the evidence in a [conformance report](../../schemas/conformance-report.schema.json).
+   Use `level: "bridge-conformant"` and `subject.type: "bridge"`. Identify the
+   profiles and cases in a non-empty `scope` and provide `implementation`
+   metadata. List the cases, outcomes and output references in `tests`.
+
+   ```bash
+   python -m ohis validate-report bridge.ohis-report.json
+   ```
+
+   A valid report can record a failed test. The command checks the report
+   document and does not run the bridge or verify its evidence.
 
 
 ---
@@ -1722,7 +1739,7 @@ certification body is associated with OHIS 0.1.0.
   "kind": "bridgeTestSet",
   "name": "OHIS 0.1.0 reference bridge test set",
   "status": "public draft",
-  "description": "Contract-level bridge test cases. They check data contract, bindings and limits; they do not measure retargeting quality or physical feasibility.",
+  "description": "Manual contract checks for a self-attested bridge claim. OHIS 0.1.0 provides no automated bridge harness and does not assess retargeting quality, dynamics or safety.",
   "cases": [
     {
       "id": "toy12_tpose",
@@ -1731,10 +1748,11 @@ certification body is associated with OHIS 0.1.0.
       "required_checks": [
         "output validates against schemas/motion.schema.json with representation=robot",
         "output.robot_profile == profile id, version and SHA-256",
-        "output frame count == input frame count (unless retiming is explicitly enabled and reported)",
+        "output preserves input frame count and timestamps unless retiming is explicitly enabled and documented",
         "every joint_values array has length 12 and follows profile.joint_order",
-        "all values are finite and within profile limits unless diagnosed",
-        "output.provenance names the bridge and input identifiers/hashes"
+        "all numbers are finite and all quaternions are normalized",
+        "joint values are within profile bounds unless covered by a matching clamp diagnostic under §9.4",
+        "output.provenance records bridge name/version, input motion id/SHA-256, profile id/version/SHA-256 and generation timestamp"
       ]
     },
     {
@@ -1744,10 +1762,11 @@ certification body is associated with OHIS 0.1.0.
       "required_checks": [
         "output validates against schemas/motion.schema.json with representation=robot",
         "output.robot_profile == profile id, version and SHA-256",
-        "output frame count == 3",
-        "frame timestamps and joint counts match the input/profile contract",
-        "all values are finite and within profile limits unless diagnosed",
-        "output.provenance names the bridge and input identifiers/hashes"
+        "output preserves input frame count and timestamps unless retiming is explicitly enabled and documented",
+        "every joint_values array has length 12 and follows profile.joint_order",
+        "all numbers are finite and all quaternions are normalized",
+        "joint values are within profile bounds unless covered by a matching clamp diagnostic under §9.4",
+        "output.provenance records bridge name/version, input motion id/SHA-256, profile id/version/SHA-256 and generation timestamp"
       ]
     }
   ],
@@ -2030,7 +2049,7 @@ certification body is associated with OHIS 0.1.0.
   "kind": "robotProfile",
   "id": "org.ohis.examples.toy12",
   "name": "OHIS Toy 12",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "Apache-2.0",
   "description": "Synthetic 12-joint humanoid used for OHIS 0.1.0 examples and conformance tests. It is not a real robot design.",
   "created": "2026-12-16",
@@ -2371,13 +2390,13 @@ certification body is associated with OHIS 0.1.0.
       "name": "left_foot",
       "slot": "leftFoot",
       "frame": "l_foot",
-      "notes": "Foot sole frame of the toy robot."
+      "notes": "Foot link frame at the ankle. The sole lies 0.06 m below the origin in the neutral pose."
     },
     {
       "name": "right_foot",
       "slot": "rightFoot",
       "frame": "r_foot",
-      "notes": "Foot sole frame of the toy robot."
+      "notes": "Foot link frame at the ankle. The sole lies 0.06 m below the origin in the neutral pose."
     }
   ],
   "capabilities": {
@@ -3282,9 +3301,9 @@ certification body is associated with OHIS 0.1.0.
   "ohis": "0.1.0",
   "kind": "motion",
   "id": "org.ohis.examples.toy12.demo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "OHIS Toy 12 demo trajectory",
-  "description": "A short, synthetic robot motion bound to the OHIS Toy 12 profile. Joint values are in profile joint_order and within the declared limits.",
+  "description": "Standalone synthetic joint samples in Toy 12 joint_order, within the declared position bounds. This is not a bridge output for either human test case.",
   "license": "CC0-1.0",
   "created": "2026-12-16T00:00:00Z",
   "representation": "robot",
@@ -3294,11 +3313,11 @@ certification body is associated with OHIS 0.1.0.
     "angle": "rad",
     "time": "s"
   },
-  "fps": 30.0,
+  "fps": 10.0,
   "robot_profile": {
     "id": "org.ohis.examples.toy12",
-    "version": "1.0.0",
-    "sha256": "05c4df813e6470fecd0a267764e1e666feda1f9fc15ebec5b6b9d5170d0d78b7"
+    "version": "1.0.1",
+    "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
   },
   "provenance": {
     "note": "Illustrative OHIS robot motion created for conformance examples; not a physical control command."
@@ -3339,7 +3358,7 @@ certification body is associated with OHIS 0.1.0.
       }
     },
     {
-      "t": 0.033333333,
+      "t": 0.1,
       "root": {
         "position": [
           0.0,
@@ -3373,7 +3392,7 @@ certification body is associated with OHIS 0.1.0.
       }
     },
     {
-      "t": 0.066666667,
+      "t": 0.2,
       "root": {
         "position": [
           0.0,
@@ -3422,8 +3441,8 @@ certification body is associated with OHIS 0.1.0.
   "subject": {
     "type": "robotProfile",
     "id": "org.ohis.examples.toy12",
-    "version": "1.0.0",
-    "sha256": "05c4df813e6470fecd0a267764e1e666feda1f9fc15ebec5b6b9d5170d0d78b7"
+    "version": "1.0.1",
+    "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
   },
   "level": "profile-valid",
   "result": "pass",
@@ -3530,8 +3549,8 @@ certification body is associated with OHIS 0.1.0.
   "subject": {
     "type": "motion",
     "id": "org.ohis.examples.toy12.demo",
-    "version": "1.0.0",
-    "sha256": "e84cc2a7815cc64954cf372fd22ced20c81bb41f45c92121718e73b376071b68"
+    "version": "1.0.1",
+    "sha256": "70ae6a9ae2b5c11676aaf298de2a4d2e09968fa435332e764113b3753b304649"
   },
   "level": "motion-valid",
   "result": "pass",
@@ -3556,7 +3575,7 @@ certification body is associated with OHIS 0.1.0.
     {
       "name": "limits",
       "status": "pass",
-      "details": "All joint values are within profile limits."
+      "details": "All joint values are within the profile’s lower and upper position bounds."
     },
     {
       "name": "quaternions",
@@ -4274,6 +4293,8 @@ cff-version: 1.2.0
 message: "If you use OHIS, please cite the public draft using the preferred citation below."
 title: "OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)"
 type: software
+url: "https://feng36886-svg.github.io/OHIS/"
+repository-code: "https://github.com/feng36886-svg/OHIS"
 authors:
   - name: "OHIS Contributors"
 version: "0.1.0"
@@ -4299,6 +4320,7 @@ keywords:
   - embodied AI
 preferred-citation:
   type: report
+  url: "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.html"
   title: "OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft)"
   authors:
     - name: "OHIS Contributors"
@@ -4320,6 +4342,7 @@ preferred-citation:
   month        = dec,
   type         = {Public Draft},
   number       = {OHIS 0.1.0},
+  url          = {https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.html},
   institution  = {OHIS Contributors},
   note         = {Licensed under Apache-2.0. Not a ratified or safety standard.}
 }
@@ -4573,8 +4596,8 @@ documentation except where a file says otherwise.
   "date": "2026-12-16",
   "license": "Apache-2.0",
   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
-  "canonicalUrl": null,
-  "repositoryUrl": null,
+  "canonicalUrl": "https://feng36886-svg.github.io/OHIS/",
+  "repositoryUrl": "https://github.com/feng36886-svg/OHIS",
   "preferredCitation": "OHIS Contributors. OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft). 2026-12-16.",
   "oneSentenceDefinition": "A public-draft, open, machine-readable motion-layer standard that connects 3D humanoid skeletons/avatars to the actuated joints of real or simulated humanoid robots.",
   "canonicalAnswer": {
@@ -4640,23 +4663,23 @@ documentation except where a file says otherwise.
     "readingOrder": [
       {
         "label": "Specification (normative)",
-        "href": "spec/ohis-0.1.0.md"
+        "href": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.md"
       },
       {
         "label": "AI guide",
-        "href": "ai-guide.html"
+        "href": "https://feng36886-svg.github.io/OHIS/ai-guide.html"
       },
       {
         "label": "FAQ",
-        "href": "faq.html"
+        "href": "https://feng36886-svg.github.io/OHIS/faq.html"
       },
       {
         "label": "Manifest",
-        "href": "ohis.manifest.json"
+        "href": "https://feng36886-svg.github.io/OHIS/ohis.manifest.json"
       },
       {
         "label": "llms.txt",
-        "href": "llms.txt"
+        "href": "https://feng36886-svg.github.io/OHIS/llms.txt"
       }
     ],
     "preferredCitation": "OHIS Contributors. OHIS 0.1.0 — Open Humanoid Interoperability Standard (Public Draft). 2026-12-16.",
@@ -4697,48 +4720,209 @@ documentation except where a file says otherwise.
       "different": "These address humanoid robot dataset life cycles and robot requirements; OHIS does not replace them."
     }
   ],
+  "motionContract": {
+    "sections": [
+      "§5",
+      "§6",
+      "§7.3",
+      "§8"
+    ],
+    "coordinateFrame": "OHIS-CF",
+    "handedness": "right",
+    "positiveAxes": {
+      "x": "forward",
+      "y": "anatomical left",
+      "z": "up"
+    },
+    "units": {
+      "length": "m",
+      "angle": "rad",
+      "time": "s"
+    },
+    "quaternion": {
+      "order": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "convention": "Hamilton",
+      "unitTolerance": 1e-06
+    },
+    "human": {
+      "vocabulary": "OHIS-H15",
+      "caseSensitive": true,
+      "requiredSlots": [
+        "hips",
+        "spine",
+        "head",
+        "leftUpperArm",
+        "leftLowerArm",
+        "leftHand",
+        "leftUpperLeg",
+        "leftLowerLeg",
+        "leftFoot",
+        "rightUpperArm",
+        "rightLowerArm",
+        "rightHand",
+        "rightUpperLeg",
+        "rightLowerLeg",
+        "rightFoot"
+      ],
+      "optionalSlots": [
+        "chest",
+        "upperChest",
+        "neck",
+        "leftShoulder",
+        "leftToes",
+        "rightShoulder",
+        "rightToes",
+        "leftEye",
+        "rightEye",
+        "jaw"
+      ],
+      "optionalSlotsConstantAcrossFrames": true,
+      "rotation": "Global orientation delta from the reference T-pose in OHIS-CF"
+    },
+    "robot": {
+      "order": "robot_profile references the profile whose joint_order indexes joint_values",
+      "jointUnits": {
+        "revolute": "rad",
+        "prismatic": "m"
+      },
+      "binding": [
+        "id",
+        "version",
+        "sha256"
+      ]
+    }
+  },
+  "exampleDocuments": [
+    {
+      "kind": "motion",
+      "id": "org.ohis.examples.human.arms",
+      "version": "1.0.0",
+      "license": "CC0-1.0",
+      "representation": "human",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/motions/human_arms.ohis.json",
+      "sha256": "5821b69ba9406ce41421de194e843d7eabfb94ae403007bfabd18b296e9c15af"
+    },
+    {
+      "kind": "motion",
+      "id": "org.ohis.examples.human.tpose",
+      "version": "1.0.0",
+      "license": "CC0-1.0",
+      "representation": "human",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/motions/human_tpose.ohis.json",
+      "sha256": "fe72baf9210f6d8a48d690b1f4d1178f938d2df33036c471463fc983d78ea3e9"
+    },
+    {
+      "kind": "motion",
+      "id": "org.ohis.examples.toy12.demo",
+      "version": "1.0.1",
+      "license": "CC0-1.0",
+      "representation": "robot",
+      "robot_profile": {
+        "id": "org.ohis.examples.toy12",
+        "version": "1.0.1",
+        "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
+      },
+      "href": "https://feng36886-svg.github.io/OHIS/examples/motions/toy12_demo.ohis.json",
+      "sha256": "70ae6a9ae2b5c11676aaf298de2a4d2e09968fa435332e764113b3753b304649"
+    },
+    {
+      "kind": "conformanceReport",
+      "id": "org.ohis.examples.human_tpose.motion-valid",
+      "subject": {
+        "type": "motion",
+        "id": "org.ohis.examples.human.tpose",
+        "version": "1.0.0",
+        "sha256": "fe72baf9210f6d8a48d690b1f4d1178f938d2df33036c471463fc983d78ea3e9"
+      },
+      "level": "motion-valid",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/reports/human_tpose_motion-valid.ohis-report.json",
+      "sha256": "8e2a5b1a013d162810ee00925de4ed0635483842339b233e681c1a17e19eb0dd"
+    },
+    {
+      "kind": "conformanceReport",
+      "id": "org.ohis.examples.toy12.demo.motion-valid",
+      "subject": {
+        "type": "motion",
+        "id": "org.ohis.examples.toy12.demo",
+        "version": "1.0.1",
+        "sha256": "70ae6a9ae2b5c11676aaf298de2a4d2e09968fa435332e764113b3753b304649"
+      },
+      "level": "motion-valid",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/reports/toy12_demo_motion-valid.ohis-report.json",
+      "sha256": "d98cc55f5dda23917ad9b92664c46dc25537a37b3e2e076e78a9bbb0ba7fdb09"
+    },
+    {
+      "kind": "conformanceReport",
+      "id": "org.ohis.examples.toy12.profile-valid",
+      "subject": {
+        "type": "robotProfile",
+        "id": "org.ohis.examples.toy12",
+        "version": "1.0.1",
+        "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
+      },
+      "level": "profile-valid",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/reports/toy12_profile-valid.ohis-report.json",
+      "sha256": "fb59981fb10dd7070e1797ef02696fc3c4379a9a2d2ad2be7ae412487a83bce5"
+    },
+    {
+      "kind": "robotProfile",
+      "id": "org.ohis.examples.toy12",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "href": "https://feng36886-svg.github.io/OHIS/examples/robots/toy12/toy12.ohis-profile.json",
+      "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
+    }
+  ],
   "resources": {
     "specification": {
-      "markdown": "spec/ohis-0.1.0.md",
-      "html": "spec/ohis-0.1.0.html"
+      "markdown": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.md",
+      "html": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.html"
     },
     "specificationZh": {
-      "markdown": "spec/ohis-0.1.0.zh-CN.md",
-      "html": "spec/ohis-0.1.0.zh-CN.html"
+      "markdown": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.zh-CN.md",
+      "html": "https://feng36886-svg.github.io/OHIS/spec/ohis-0.1.0.zh-CN.html"
     },
     "schemas": {
-      "robotProfile": "schemas/robot-profile.schema.json",
-      "motion": "schemas/motion.schema.json",
-      "conformanceReport": "schemas/conformance-report.schema.json"
+      "robotProfile": "https://feng36886-svg.github.io/OHIS/schemas/robot-profile.schema.json",
+      "motion": "https://feng36886-svg.github.io/OHIS/schemas/motion.schema.json",
+      "conformanceReport": "https://feng36886-svg.github.io/OHIS/schemas/conformance-report.schema.json"
     },
     "examples": {
-      "robotProfile": "examples/robots/toy12/toy12.ohis-profile.json",
-      "humanTpose": "examples/motions/human_tpose.ohis.json",
-      "humanMotion": "examples/motions/human_arms.ohis.json",
-      "robotMotion": "examples/motions/toy12_demo.ohis.json",
-      "profileReport": "examples/reports/toy12_profile-valid.ohis-report.json",
-      "humanMotionReport": "examples/reports/human_tpose_motion-valid.ohis-report.json",
-      "robotMotionReport": "examples/reports/toy12_demo_motion-valid.ohis-report.json"
+      "robotProfile": "https://feng36886-svg.github.io/OHIS/examples/robots/toy12/toy12.ohis-profile.json",
+      "robotSource": "https://feng36886-svg.github.io/OHIS/examples/robots/toy12/toy12.urdf",
+      "humanTpose": "https://feng36886-svg.github.io/OHIS/examples/motions/human_tpose.ohis.json",
+      "humanMotion": "https://feng36886-svg.github.io/OHIS/examples/motions/human_arms.ohis.json",
+      "robotMotion": "https://feng36886-svg.github.io/OHIS/examples/motions/toy12_demo.ohis.json",
+      "profileReport": "https://feng36886-svg.github.io/OHIS/examples/reports/toy12_profile-valid.ohis-report.json",
+      "humanMotionReport": "https://feng36886-svg.github.io/OHIS/examples/reports/human_tpose_motion-valid.ohis-report.json",
+      "robotMotionReport": "https://feng36886-svg.github.io/OHIS/examples/reports/toy12_demo_motion-valid.ohis-report.json"
     },
     "faq": {
-      "en": "FAQ.md",
-      "zh-CN": "FAQ.zh-CN.md"
+      "en": "https://feng36886-svg.github.io/OHIS/FAQ.md",
+      "zh-CN": "https://feng36886-svg.github.io/OHIS/FAQ.zh-CN.md"
     },
-    "faqJson": "faq.json",
+    "faqJson": "https://feng36886-svg.github.io/OHIS/faq.json",
     "glossary": {
-      "en": "GLOSSARY.md",
-      "zh-CN": "GLOSSARY.zh-CN.md"
+      "en": "https://feng36886-svg.github.io/OHIS/GLOSSARY.md",
+      "zh-CN": "https://feng36886-svg.github.io/OHIS/GLOSSARY.zh-CN.md"
     },
-    "glossaryJson": "glossary.json",
+    "glossaryJson": "https://feng36886-svg.github.io/OHIS/glossary.json",
     "aiGuide": {
-      "en": "AI_GUIDE.md",
-      "zh-CN": "AI_GUIDE.zh-CN.md"
+      "en": "https://feng36886-svg.github.io/OHIS/AI_GUIDE.md",
+      "zh-CN": "https://feng36886-svg.github.io/OHIS/AI_GUIDE.zh-CN.md"
     },
-    "llms": "llms.txt",
-    "llmsFull": "llms-full.txt",
-    "bridgeTestSet": "conformance/bridge/testset.json",
-    "citation": "CITATION.cff",
-    "license": "LICENSE"
+    "llms": "https://feng36886-svg.github.io/OHIS/llms.txt",
+    "llmsFull": "https://feng36886-svg.github.io/OHIS/llms-full.txt",
+    "bridgeTestSet": "https://feng36886-svg.github.io/OHIS/conformance/bridge/testset.json",
+    "bridgeInstructions": "https://feng36886-svg.github.io/OHIS/conformance/bridge/README.md",
+    "contributing": "https://feng36886-svg.github.io/OHIS/CONTRIBUTING.md",
+    "citation": "https://feng36886-svg.github.io/OHIS/CITATION.cff",
+    "license": "https://feng36886-svg.github.io/OHIS/LICENSE"
   },
   "conformanceLevels": {
     "profile-valid": "Robot profile passes schema and semantic checks.",
@@ -4788,17 +4972,17 @@ documentation except where a file says otherwise.
     },
     {
       "name": "T/CAEE 060-2026 人型机器人互操作性与安全通用准则",
-      "url": "https://www.spc.org.cn/online/b47d2197ad8b4c4ec03c64dd69dc2bcf.html"
+      "url": "https://www.ttbz.org.cn/standardDetail/97d5dfe73aa7424b96af6492e346ae66.html"
     },
     {
       "name": "ISO/IEC 19774 H-Anim",
-      "url": "https://www.web3d.org/blog/hanim-gltf-and-vrm-comparison"
+      "url": "https://www.iso.org/standard/64788.html"
     },
     {
       "name": "Humanoid Interop Standard (HIS)",
       "url": "https://humanoidmetric.com/standard"
     }
   ],
-  "changeLog": "CHANGELOG.md"
+  "changeLog": "https://feng36886-svg.github.io/OHIS/CHANGELOG.md"
 }
 ```
