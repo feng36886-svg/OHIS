@@ -2,9 +2,9 @@
   "ohis": "0.1.0",
   "kind": "motion",
   "id": "org.ohis.examples.toy12.demo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "OHIS Toy 12 demo trajectory",
-  "description": "A short, synthetic robot motion bound to the OHIS Toy 12 profile. Joint values are in profile joint_order and within the declared limits.",
+  "description": "Standalone synthetic joint samples in Toy 12 joint_order, within the declared position bounds. This is not a bridge output for either human test case.",
   "license": "CC0-1.0",
   "created": "2026-12-16T00:00:00Z",
   "representation": "robot",
@@ -14,11 +14,11 @@
     "angle": "rad",
     "time": "s"
   },
-  "fps": 30.0,
+  "fps": 10.0,
   "robot_profile": {
     "id": "org.ohis.examples.toy12",
-    "version": "1.0.0",
-    "sha256": "05c4df813e6470fecd0a267764e1e666feda1f9fc15ebec5b6b9d5170d0d78b7"
+    "version": "1.0.1",
+    "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
   },
   "provenance": {
     "note": "Illustrative OHIS robot motion created for conformance examples; not a physical control command."
@@ -59,7 +59,7 @@
       }
     },
     {
-      "t": 0.033333333,
+      "t": 0.1,
       "root": {
         "position": [
           0.0,
@@ -93,7 +93,7 @@
       }
     },
     {
-      "t": 0.066666667,
+      "t": 0.2,
       "root": {
         "position": [
           0.0,

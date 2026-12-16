@@ -3,7 +3,7 @@
   "kind": "bridgeTestSet",
   "name": "OHIS 0.1.0 reference bridge test set",
   "status": "public draft",
-  "description": "Contract-level bridge test cases. They check data contract, bindings and limits; they do not measure retargeting quality or physical feasibility.",
+  "description": "Manual contract checks for a self-attested bridge claim. OHIS 0.1.0 provides no automated bridge harness and does not assess retargeting quality, dynamics or safety.",
   "cases": [
     {
       "id": "toy12_tpose",
@@ -12,10 +12,11 @@
       "required_checks": [
         "output validates against schemas/motion.schema.json with representation=robot",
         "output.robot_profile == profile id, version and SHA-256",
-        "output frame count == input frame count (unless retiming is explicitly enabled and reported)",
+        "output preserves input frame count and timestamps unless retiming is explicitly enabled and documented",
         "every joint_values array has length 12 and follows profile.joint_order",
-        "all values are finite and within profile limits unless diagnosed",
-        "output.provenance names the bridge and input identifiers/hashes"
+        "all numbers are finite and all quaternions are normalized",
+        "joint values are within profile bounds unless covered by a matching clamp diagnostic under §9.4",
+        "output.provenance records bridge name/version, input motion id/SHA-256, profile id/version/SHA-256 and generation timestamp"
       ]
     },
     {
@@ -25,10 +26,11 @@
       "required_checks": [
         "output validates against schemas/motion.schema.json with representation=robot",
         "output.robot_profile == profile id, version and SHA-256",
-        "output frame count == 3",
-        "frame timestamps and joint counts match the input/profile contract",
-        "all values are finite and within profile limits unless diagnosed",
-        "output.provenance names the bridge and input identifiers/hashes"
+        "output preserves input frame count and timestamps unless retiming is explicitly enabled and documented",
+        "every joint_values array has length 12 and follows profile.joint_order",
+        "all numbers are finite and all quaternions are normalized",
+        "joint values are within profile bounds unless covered by a matching clamp diagnostic under §9.4",
+        "output.provenance records bridge name/version, input motion id/SHA-256, profile id/version/SHA-256 and generation timestamp"
       ]
     }
   ],

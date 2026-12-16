@@ -5,8 +5,8 @@
   "subject": {
     "type": "robotProfile",
     "id": "org.ohis.examples.toy12",
-    "version": "1.0.0",
-    "sha256": "05c4df813e6470fecd0a267764e1e666feda1f9fc15ebec5b6b9d5170d0d78b7"
+    "version": "1.0.1",
+    "sha256": "52a9ed7b0fe3855001bf1d453e35df95eed81f65ea79f95f4e7682b39a28609f"
   },
   "level": "profile-valid",
   "result": "pass",

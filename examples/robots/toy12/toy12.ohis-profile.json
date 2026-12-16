@@ -3,7 +3,7 @@
   "kind": "robotProfile",
   "id": "org.ohis.examples.toy12",
   "name": "OHIS Toy 12",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "Apache-2.0",
   "description": "Synthetic 12-joint humanoid used for OHIS 0.1.0 examples and conformance tests. It is not a real robot design.",
   "created": "2026-12-16",
@@ -344,13 +344,13 @@
       "name": "left_foot",
       "slot": "leftFoot",
       "frame": "l_foot",
-      "notes": "Foot sole frame of the toy robot."
+      "notes": "Foot link frame at the ankle. The sole lies 0.06 m below the origin in the neutral pose."
     },
     {
       "name": "right_foot",
       "slot": "rightFoot",
       "frame": "r_foot",
-      "notes": "Foot sole frame of the toy robot."
+      "notes": "Foot link frame at the ankle. The sole lies 0.06 m below the origin in the neutral pose."
     }
   ],
   "capabilities": {

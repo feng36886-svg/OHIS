@@ -1,42 +1,54 @@
 # OHIS 0.1.0 bridge test set
 
-This directory contains the minimum contract-level test set for a bridge claiming
-`OHIS 0.1.0 bridge-conformant (self-declared)`. OHIS 0.1.0 has no automated
-bridge harness or auditor; the claim is a self-attestation supported by this
-test set and must not be read as proof of retargeting quality, dynamics or safety.
+The [minimum test set](testset.json) lists human motions, robot profiles and
+contract checks for [sections 9 and 10](../../spec/ohis-0.1.0.md).
+Input paths in the JSON are relative to this directory.
 
-A test case gives:
+A bridge claim is a self-attestation. Use the exact form from §10.3 and
+fill in the profiles and test cases covered by the claim.
 
-- a robot profile;
-- an OHIS human motion;
-- structural checks for the bridge output.
+`OHIS 0.1.0 bridge-conformant (self-declared, profiles: ..., test set: ...)`
 
-The checks do **not** measure pose fidelity, balance, dynamics, self-collision or
-safety. Those are out of scope for OHIS 0.1.0. See
-[`testset.json`](testset.json) for the exact cases.
+OHIS 0.1.0 provides no automated bridge harness or independent audit.
+These checks do not assess pose fidelity, balance, dynamics, self-collision
+or safety.
 
-## How to run a bridge
+## Manual checks
 
-There is no normative bridge executable in 0.1.0. A bridge is any implementation
-that exposes its own interface. For a manual check:
+Run the commands from the repository root. Repeat the checks for each case
+in the declared scope. The commands below use `toy12_tpose` as an example.
 
-1. Run the bridge on the human motion and robot profile in a case.
-2. Save the robot motion as an `*.ohis.json` document.
-3. Validate the result:
+1. Validate the case inputs.
 
-```bash
-python -m ohis validate-motion output.ohis.json \
-  --profile ../../examples/robots/toy12/toy12.ohis-profile.json
-```
+   ```bash
+   python -m ohis validate-profile examples/robots/toy12/toy12.ohis-profile.json
+   python -m ohis validate-motion examples/motions/human_tpose.ohis.json
+   ```
 
-The output profile binding must use the profile file's SHA-256. The validator
-checks this when `--profile` is supplied.
+2. Run your bridge on those inputs and save a separate output for each
+   case. Check that the output has `representation: "robot"` and validate
+   it against the same profile.
 
-4. Add a conformance report using `schemas/conformance-report.schema.json`, with
-   `level: "bridge-conformant"`, `subject.type: "bridge"`, the test set and
-   outputs listed in `tests`, a non-empty `scope`, and `implementation` metadata.
-5. Include bridge name/version and input hashes in the output's `provenance`.
+   ```bash
+   python -m ohis validate-motion output.ohis.json --profile examples/robots/toy12/toy12.ohis-profile.json
+   ```
 
-A bridge may support only a declared subset of profiles. The report's `scope`
-must state the profile/test scope. OHIS conformance is self-declared; no
-certification body is associated with OHIS 0.1.0.
+3. Review each case's `required_checks` against the inputs and output.
+   Compare frame counts and timestamps unless you explicitly enabled and
+   documented retiming. Check the declared mappings, joint order and
+   diagnostics (§9.4). Verify that `provenance` identifies the bridge and
+   version, input motion ID and SHA-256, profile ID, version and SHA-256,
+   and generation timestamp (§9.2). Motion validation alone cannot verify
+   these bridge obligations.
+
+4. Record the evidence in a [conformance report](../../schemas/conformance-report.schema.json).
+   Use `level: "bridge-conformant"` and `subject.type: "bridge"`. Identify the
+   profiles and cases in a non-empty `scope` and provide `implementation`
+   metadata. List the cases, outcomes and output references in `tests`.
+
+   ```bash
+   python -m ohis validate-report bridge.ohis-report.json
+   ```
+
+   A valid report can record a failed test. The command checks the report
+   document and does not run the bridge or verify its evidence.
