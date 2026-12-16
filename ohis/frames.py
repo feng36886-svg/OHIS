@@ -7,6 +7,7 @@ The glTF 2.0 / VRM 1.0 / SOMA character frame is right-handed with +X left,
 
 from __future__ import annotations
 
+import math
 from typing import Iterable, Sequence
 
 # Row-major rotation matrix mapping a Y-up source vector into OHIS-CF.
@@ -23,10 +24,18 @@ Q_YUP_RH_TO_OHIS = (0.5, 0.5, 0.5, 0.5)
 def quat_normalize(q: Sequence[float]) -> tuple[float, float, float, float]:
     if len(q) != 4:
         raise ValueError("a quaternion must have four components")
-    x, y, z, w = (float(v) for v in q)
-    n = (x * x + y * y + z * z + w * w) ** 0.5
-    if n == 0.0:
+    try:
+        values = tuple(float(v) for v in q)
+    except OverflowError as exc:
+        raise ValueError("quaternion components must be finite floats") from exc
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError("quaternion components must be finite")
+    # Scale first so even a very large or subnormal input has a usable norm.
+    scale = max(abs(v) for v in values)
+    if scale == 0.0:
         raise ValueError("zero quaternion")
+    x, y, z, w = (v / scale for v in values)
+    n = math.hypot(x, y, z, w)
     return (x / n, y / n, z / n, w / n)
 
 
@@ -103,8 +112,11 @@ def orientation_delta_yup_to_ohis(
 
 
 def validate_unit_quaternion(q: Iterable[float], tolerance: float = 1e-6) -> bool:
-    values = tuple(float(v) for v in q)
+    try:
+        values = tuple(float(v) for v in q)
+    except (TypeError, ValueError, OverflowError):
+        return False
     if len(values) != 4:
         return False
-    x, y, z, w = values
-    return abs((x * x + y * y + z * z + w * w) ** 0.5 - 1.0) <= tolerance
+    norm = math.hypot(*values)
+    return math.isfinite(norm) and 1.0 - tolerance <= norm <= 1.0 + tolerance
