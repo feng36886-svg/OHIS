@@ -6,7 +6,7 @@
     "type": "motion",
     "id": "org.ohis.examples.toy12.demo",
     "version": "1.0.0",
-    "sha256": "1be89b1cffc91096bc8a5ee2e92974ef378a801bf073acdc248f3573fbd8fbca"
+    "sha256": "e84cc2a7815cc64954cf372fd22ced20c81bb41f45c92121718e73b376071b68"
   },
   "level": "motion-valid",
   "result": "pass",

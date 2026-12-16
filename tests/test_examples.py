@@ -14,6 +14,17 @@ def sha256(path: Path) -> str:
 
 
 class ExampleIntegrityTests(unittest.TestCase):
+    def test_examples_use_lf_line_endings(self):
+        paths = [URDF_PATH, PROFILE_PATH]
+        paths += sorted((EXAMPLES / "motions").glob("*.ohis.json"))
+        paths += sorted((EXAMPLES / "reports").glob("*.ohis-report.json"))
+        for path in paths:
+            self.assertNotIn(
+                b"\r\n",
+                path.read_bytes(),
+                f"{path.name}: normalize to LF before computing or verifying hashes",
+            )
+
     def test_profile_source_hash(self):
         profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(profile["source"]["sha256"], sha256(URDF_PATH))

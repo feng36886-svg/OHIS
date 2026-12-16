@@ -16,7 +16,7 @@
   "source": {
     "format": "urdf",
     "uri": "toy12.urdf",
-    "sha256": "8c25199147f9d2c538cb521c4eb993c6834abede1b34c165254f8f07c2a1c60d",
+    "sha256": "00bdbc00a0a4dd582b0ef5b6957996fd9609efc544e01b9f3e280d34c7d264bb",
     "units": "m",
     "source_to_ohis": {
       "rotation_xyzw": [

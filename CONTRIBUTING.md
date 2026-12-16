@@ -40,6 +40,16 @@ python -m pip install -r requirements-dev.txt
 python tools/build_site.py
 ```
 
+## Line endings and hash integrity
+
+Example profiles, motions and conformance reports bind each other with SHA-256.
+Git stores repository text with LF line endings (`.gitattributes` uses `eol=lf`).
+Compute and verify those hashes on the LF-normalized files as committed, not on a
+CRLF working copy. `.editorconfig` requests LF; if a Windows tool rewrites files
+with CRLF, convert them to LF before recomputing hashes. The test suite fails if
+an example file contains CRLF, and `python -m ohis validate-examples` checks the
+hash chain. Run both before pushing; CI runs the same checks.
+
 ## Changing the specification
 
 1. Open an issue describing the problem and affected sections.

@@ -6,7 +6,7 @@
     "type": "motion",
     "id": "org.ohis.examples.human.tpose",
     "version": "1.0.0",
-    "sha256": "f4f402b76cf88ba9cacd6ad1a1f0ca67167194b3b337dafc0ff6beb468fe0010"
+    "sha256": "fe72baf9210f6d8a48d690b1f4d1178f938d2df33036c471463fc983d78ea3e9"
   },
   "level": "motion-valid",
   "result": "pass",

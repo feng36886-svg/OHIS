@@ -2043,7 +2043,7 @@ certification body is associated with OHIS 0.1.0.
   "source": {
     "format": "urdf",
     "uri": "toy12.urdf",
-    "sha256": "8c25199147f9d2c538cb521c4eb993c6834abede1b34c165254f8f07c2a1c60d",
+    "sha256": "00bdbc00a0a4dd582b0ef5b6957996fd9609efc544e01b9f3e280d34c7d264bb",
     "units": "m",
     "source_to_ohis": {
       "rotation_xyzw": [
@@ -3298,7 +3298,7 @@ certification body is associated with OHIS 0.1.0.
   "robot_profile": {
     "id": "org.ohis.examples.toy12",
     "version": "1.0.0",
-    "sha256": "f6a35e6f3f16b08d09476fd96ec981d15f85bf98a6b77ea45ea9285a900e8f86"
+    "sha256": "05c4df813e6470fecd0a267764e1e666feda1f9fc15ebec5b6b9d5170d0d78b7"
   },
   "provenance": {
     "note": "Illustrative OHIS robot motion created for conformance examples; not a physical control command."
@@ -3423,7 +3423,7 @@ certification body is associated with OHIS 0.1.0.
     "type": "robotProfile",
     "id": "org.ohis.examples.toy12",
     "version": "1.0.0",
-    "sha256": "f6a35e6f3f16b08d09476fd96ec981d15f85bf98a6b77ea45ea9285a900e8f86"
+    "sha256": "05c4df813e6470fecd0a267764e1e666feda1f9fc15ebec5b6b9d5170d0d78b7"
   },
   "level": "profile-valid",
   "result": "pass",
@@ -3477,7 +3477,7 @@ certification body is associated with OHIS 0.1.0.
     "type": "motion",
     "id": "org.ohis.examples.human.tpose",
     "version": "1.0.0",
-    "sha256": "f4f402b76cf88ba9cacd6ad1a1f0ca67167194b3b337dafc0ff6beb468fe0010"
+    "sha256": "fe72baf9210f6d8a48d690b1f4d1178f938d2df33036c471463fc983d78ea3e9"
   },
   "level": "motion-valid",
   "result": "pass",
@@ -3531,7 +3531,7 @@ certification body is associated with OHIS 0.1.0.
     "type": "motion",
     "id": "org.ohis.examples.toy12.demo",
     "version": "1.0.0",
-    "sha256": "1be89b1cffc91096bc8a5ee2e92974ef378a801bf073acdc248f3573fbd8fbca"
+    "sha256": "e84cc2a7815cc64954cf372fd22ced20c81bb41f45c92121718e73b376071b68"
   },
   "level": "motion-valid",
   "result": "pass",

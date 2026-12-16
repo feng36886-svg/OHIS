@@ -18,7 +18,7 @@
   "robot_profile": {
     "id": "org.ohis.examples.toy12",
     "version": "1.0.0",
-    "sha256": "f6a35e6f3f16b08d09476fd96ec981d15f85bf98a6b77ea45ea9285a900e8f86"
+    "sha256": "05c4df813e6470fecd0a267764e1e666feda1f9fc15ebec5b6b9d5170d0d78b7"
   },
   "provenance": {
     "note": "Illustrative OHIS robot motion created for conformance examples; not a physical control command."
